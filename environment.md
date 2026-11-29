@@ -116,15 +116,9 @@ setting and never editable from a web page.
 | `models.supply.finish_grace_usd` | `FOLDRUN_RUN_FINISH_GRACE_USD` | `1` | How far past zero bought credit a run already using foldrun's models may go to finish, per run, in dollars. A new run is still refused at zero; this only lets one that has started end instead of being cut off, charged in full: the balance goes negative until the next purchase. 0: every call stops at zero. Owners only. Asks for a reason when raised. |
 
 The hosted build adds its own (prices, billing, the Stripe catalogue —
-`FOLDRUN_MARGIN`, `FOLDRUN_BILLING`, `STRIPE_PRICE_*` and the rest); an
-install built from the public repositories has none of them. Among them is
-`signup.paid` (`FOLDRUN_PAID_SIGNUP`, default off, owners only, asks for a
-reason when turned on): strangers may open an account by choosing a plan.
-It is in effect only when billing is enforced, Stripe's key and webhook
-secret are set, a plan in the catalogue is marked purchasable and the paid
-sign-up flow exists; the operator console shows each sign-up switch as set
-and as in effect, with why not. On a public build there is no paid sign-up
-and `GET /v1/signup` always answers `paid: false`.
+`FOLDRUN_MARGIN`, `FOLDRUN_BILLING`, `STRIPE_PORTAL_CONFIG` and the rest); an
+install built from the public repositories has none of them. There is no
+paid sign-up on either: `GET /v1/signup` always answers `paid: false`.
 
 `FOLDRUN_PLATFORM_KEY_ACCOUNTS` is not a setting but, on the hosted
 platform, a per-account lever: an account may use the platform's own model
