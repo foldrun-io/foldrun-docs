@@ -255,6 +255,7 @@ self-hosted install reads the variable as before.
 | `FOLDRUN_DATABASE_URL` | Postgres — sessions, audit log, ledger, run queue. Unset: files |
 | `FOLDRUN_DATABASE_PASSWORD` | the Postgres password, kept out of the URL so the URL can be logged |
 | `FOLDRUN_DATABASE_POOL` | connections per process, default 8. Replicas × this is what Postgres sees |
+| `FOLDRUN_DATABASE_DIRECT_URL` | the database itself, when `FOLDRUN_DATABASE_URL` is a transaction pooler (PgBouncer): LISTEN, session advisory locks, migrations and the records bridge need one connection held across statements and go here. Unset: the same as `FOLDRUN_DATABASE_URL`. Per process that is a fixed count, never one per caller: LISTEN 1, the records bridge (`FOLDRUN_RECORDS_POOL`, default 2), one connection that holds every named lock, at most one cancel; a migration's own connection only at boot, before LISTEN |
 | `FOLDRUN_MIGRATIONS_DIR` | where the migration files are. Default: the platform's `drizzle/` beside the web server's working directory, the same rule the docs use. Set it only for a layout that differs; a directory with no files fails boot loudly rather than starting with no tables |
 | `FOLDRUN_REDIS_URL` | Redis — rate limits, leases, caches. Unset: in-process |
 | `FOLDRUN_SEARCH_URL` | a SearXNG instance for the `web` tool's search, answer and monitor when per-account search is off. With it on, the worker replaces this with the account's own pod for every step that searches, and a step whose pod the cluster will not give fails — there is no fallback to this address |
