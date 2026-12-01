@@ -59,6 +59,8 @@ setting and never editable from a web page.
 | `pods.search_max` | `FOLDRUN_SEARCH_MAX_PODS` | `3` | The most search pods one account's pool grows to. |
 | `pods.browser_max` | `FOLDRUN_BROWSER_MAX_PODS` | `4` | The most browser pods one account's pool grows to. |
 | `pods.browser_vcpu` | `FOLDRUN_BROWSER_VCPU` | `1` | vCPU a browser pod (an account's pool pod and the per-step browse pod) holds: its request and its limit, always equal, and what its seconds are billed at. A pod keeps the size it was made with. Owners only. |
+| `pods.code_timeout_s` | `FOLDRUN_CODE_TIMEOUT_S` | `300` | The time limit a [code_run](api-usage#server-tool-code-in-a-cloud-sandbox) call gets when it names none, in seconds (at most 900). The server tool always uses it; `POST /v1/code` may ask for less or more up to 900. The hold is the size × this time at the compute prices; the charge is the seconds it ran. |
+| `pods.code_jobs_max` | `FOLDRUN_CODE_JOBS_MAX` | `20` | How many code_run calls may be live at once across the install (being admitted, queued or running); past it a new call is a `429`. Owners only. |
 | `pods.browser_memory_gib` | `FOLDRUN_BROWSER_MEMORY_GIB` | `3` | GiB of memory a browser pod holds (request = limit, and billed at). Chromium needs about 1.5 GiB at the least. Owners only. |
 | `pods.browser_disk_gib` | `FOLDRUN_BROWSER_DISK_GIB` | `4` | GiB of scratch disk a browser pod is allowed (request = limit, and billed at). Owners only. |
 | `pods.search_vcpu` | `FOLDRUN_SEARCH_VCPU` | `0.25` | vCPU a search pod holds (request = limit, and billed at). Owners only. |
