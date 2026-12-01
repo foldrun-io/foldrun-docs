@@ -99,7 +99,11 @@ wins.
 
 No more than the agent. A hook runs inside the step's own sandbox, as a child
 of the step, in the agent's directory, with an environment stripped to `PATH`
-and the locale: no secrets, no model key, and a home folder of its own. Its
+and the locale: no model key, a home folder of its own, and no secrets but
+the ones its `hook.md` lists in `secrets:` — names among the step's own
+(`secrets: [TWILIO_AUTH_TOKEN]`, which the agent must hold too). That is how
+a `step.start` hook checks a webhook's signature before the model reads a
+word of it ([flows](flows#checking-any-senders-signature)). Its
 code is read when the step starts, so an agent that edits `run.mjs` mid-step
 changes nothing that runs, and a sandbox never writes `hooks/` back.
 
