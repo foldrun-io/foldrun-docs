@@ -880,6 +880,8 @@ What follows from it:
 The limits are the account's to change, in Settings → API keys → Customers,
 with `PATCH /v1/customers`, or `foldrun customers limits --max-open-runs 20
 --daily-model-usd 5` (`default`, or `none` for the spend, puts one back).
+Reading them and the block list (`GET /v1/customers`, `foldrun customers`)
+needs every project too: they are the whole account's.
 A customer is a grouping and a limit, not an access boundary: anyone who may
 start runs in the account may name any customer. To make sure nothing slips
 past the limits by leaving the id out, mark the key your product uses
