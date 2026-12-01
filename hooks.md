@@ -179,7 +179,7 @@ timeout: 1                       # seconds, 1 to 3 (default 1)
 // hooks/twilio-signature/run.mjs
 export default function (req, foldrun) {
   // Twilio: base64 HMAC-SHA1 of the URL, then every form field sorted by name, as name+value
-  const fields = [...req.formPairs].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const fields = [...(req.formPairs ?? [])].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   const signed = req.url + fields.map(([k, v]) => k + v).join("");
   const want = foldrun.hmac("sha1", req.secrets.TWILIO_AUTH_TOKEN, signed, "base64");
   if (!foldrun.equal(want, req.headers["x-twilio-signature"])) return { refuse: "bad signature", status: 403 };
@@ -240,7 +240,7 @@ export default function (req) {
 A reply's `status` is 200–299 or 400–599; its `content-type` is one of
 `text/plain`, `application/json`, `application/xml`, `text/xml` and
 `application/x-www-form-urlencoded`, never a page; other headers are your
-own `x-…` ones. A body that is an object is sent as JSON; at most 64 KB.
+own `x-…` ones (never a proxy's or the platform's: `x-accel-*`, `x-sendfile`, `x-forwarded-*`, `x-middleware-*` and the like are refused), printable ASCII, at most 20. A 204 or 205 carries no body. A body that is an object is sent as JSON; at most 64 KB.
 `nosniff`, `no-store` and a sandboxing `Content-Security-Policy` are added
 to every reply.
 
@@ -254,11 +254,19 @@ idempotency or a throttle still gets its hook's reply. The delivery log
 
 On foldrun's servers, in a JavaScript engine compiled to WebAssembly, on a
 thread of its own that is thrown away after each delivery. It has no
-filesystem, no network, no `process`, no `import` of anything, at most 32 MB
+filesystem, no network, no `process`, no `import` of anything, at most 64 MB
 and its timeout (one second unless `timeout:` says up to three). A hook that
 throws, runs out of time or memory, or answers anything else **refuses the
 delivery**: a broken guard is not an open door. So does a name in `hooks:`
 that resolves to nothing, or to a hook that is not `on: delivery`.
+
+A flow with delivery hooks takes a body of at most 5 MB (`413` past it) and
+300 deliveries a minute (`429`). An account runs at most two delivery hooks
+at once on a server, so one account's slow hook never takes another's turn;
+past that the sender is told `503` with `Retry-After`, which senders retry.
+A GET skips the flow's `signature:` (there is no body to sign) and goes
+straight to its hooks. Text a hook throws is kept in the delivery log with
+the values of its secrets blanked out.
 
 `secrets:` are read from the vault for each delivery. A secret bound to
 sites is never handed to a delivery hook (its promise is that it reaches

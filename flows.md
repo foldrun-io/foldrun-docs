@@ -472,7 +472,7 @@ minutes:
 ```js
 export default function (req, foldrun) {
   const id = req.headers["svix-id"], ts = req.headers["svix-timestamp"];
-  if (!id || Math.abs(Number(foldrun.now()) - Number(ts)) > 300) return { refuse: "stale or unsigned" };
+  if (!id || !(Math.abs(Number(foldrun.now()) - Number(ts)) <= 300)) return { refuse: "stale or unsigned" };
   const key = { base64: req.secrets.RESEND_WEBHOOK_SECRET.replace(/^whsec_/, "") };
   const want = foldrun.hmac("sha256", key, `${id}.${ts}.${req.body}`, "base64");
   const sigs = (req.headers["svix-signature"] ?? "").split(" ").map((s) => s.split(",")[1]);
