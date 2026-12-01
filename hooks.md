@@ -4,6 +4,8 @@ A hook is your own code at the points every step passes through: before a
 tool runs, after it ran, when a step starts and when it ends. It can refuse
 a call, rewrite it, add context, or rewrite the reply, and it does the same
 thing on every model: Claude, or any other provider through the translator.
+A **delivery hook** is the other kind: your code at a flow's webhook, before
+any run exists ([Delivery hooks](#delivery-hooks)).
 
 ```
 workspaces/<name>/hooks/no-force-push/
@@ -31,7 +33,7 @@ rather than run without its hooks.
 
 ```markdown
 ---
-on: tool.call            # tool.call | tool.result | step.start | step.end
+on: tool.call            # tool.call | tool.result | step.start | step.end | delivery
 tool: Bash               # which tools; Write|Edit, mcp__*, a short name like web
 timeout: 30              # seconds, 1-120 (30 for tool.call/step.start, 60 otherwise)
 description: Refuses force pushes and skipped git hooks.
@@ -46,6 +48,7 @@ Why this hook exists, for the next person who reads it.
 | `tool.result` | after a tool ran | see the input and the result; leave a note on the trail |
 | `step.start` | before the model starts | add context to the task, or refuse the step |
 | `step.end` | after the reply | see it, or replace it |
+| `delivery` | a webhook arrives, before any run (a flow's `hooks:`) | refuse it, answer the sender as it expects, start the run — see [Delivery hooks](#delivery-hooks) |
 
 ## run.mjs
 
@@ -137,7 +140,132 @@ foldrun check
 
 `foldrun hook test` runs the hook on your machine exactly as a step runs it.
 `POST /v1/workspaces/<ws>/hooks/<name>/test` does the same on the platform
-(see [API](api)).
+(see [API](api)). A delivery hook's event is a request — `{"method": "POST",
+"url": "…", "headers": {…}, "body": "…", "secrets": {"NAME": "test value"}}`
+— and its Test runs in the same engine on your machine, in the dashboard and
+on the platform.
+
+## Delivery hooks
+
+A delivery hook runs at a flow's webhook, before any run exists. foldrun
+has no rule per sender — no Twilio, no Meta, no Shopify inside it. Whatever a
+sender needs at the door, you write once as a delivery hook:
+
+- **a signature check** in the sender's own scheme;
+- **a URL check**: a sender that verifies the URL with a GET and expects its
+  challenge back (the GET reaches the flow only through a delivery hook);
+- **the reply the sender expects** at once (XML, a JSON body, a status);
+- **which deliveries start a run**, by anything in the request — a header,
+  a form field — and what the run is handed.
+
+```yaml
+# flows/inbound-sms.md
+---
+trigger: webhook
+hooks: [twilio-signature]
+---
+```
+
+```markdown
+<!-- hooks/twilio-signature/hook.md -->
+---
+on: delivery
+secrets: [TWILIO_AUTH_TOKEN]     # from the vault, handed to it as req.secrets
+timeout: 1                       # seconds, 1 to 3 (default 1)
+---
+```
+
+```js
+// hooks/twilio-signature/run.mjs
+export default function (req, foldrun) {
+  // Twilio: base64 HMAC-SHA1 of the URL, then every form field sorted by name, as name+value
+  const fields = [...req.formPairs].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const signed = req.url + fields.map(([k, v]) => k + v).join("");
+  const want = foldrun.hmac("sha1", req.secrets.TWILIO_AUTH_TOKEN, signed, "base64");
+  if (!foldrun.equal(want, req.headers["x-twilio-signature"])) return { refuse: "bad signature", status: 403 };
+  return {
+    start: true,
+    respond: { headers: { "content-type": "text/xml" }, body: "<Response/>" },
+  };
+}
+```
+
+A URL check that echoes a challenge, and starts nothing:
+
+```js
+export default function (req) {
+  if (req.method === "GET") {
+    if (req.query["hub.verify_token"] !== req.secrets.VERIFY_TOKEN) return { refuse: "wrong verify token", status: 403 };
+    return { respond: { body: req.query["hub.challenge"] ?? "" } };
+  }
+  return { start: true };
+}
+```
+
+### What it reads
+
+`run.mjs` exports one function, `(req, foldrun)`, that answers at once.
+
+| `req.` | |
+|---|---|
+| `method` | `GET` or `POST` |
+| `url` | the public URL the sender called, query string included (the hook's `?token=` too — a sender that signs the URL signs it as given) |
+| `path`, `query` | the path, and each query parameter's first value |
+| `headers` | the sender's headers, lower case; foldrun's own (`x-foldrun-*`), cookies and an `Authorization` carrying the hook token are left out |
+| `body` | the body as text; `bodyBase64` holds the exact bytes when they are not UTF-8 |
+| `formPairs`, `form` | a form-encoded body: every field in order, and each name's first value; `null` otherwise |
+| `json` | a JSON body, parsed; `null` otherwise |
+| `secrets` | the secrets its `hook.md` lists, by name |
+
+| `foldrun.` | |
+|---|---|
+| `hmac(alg, key, data, encoding)` | `alg` sha1, sha256 or sha512; `key` and `data` a string, `{base64: "…"}` or `{hex: "…"}`; `encoding` hex (default), base64 or base64url |
+| `hash(alg, data, encoding)` | the same, unkeyed |
+| `equal(a, b)` | compare two strings in constant time — use it for every signature |
+| `toBase64(s)`, `fromBase64(s)` | text to base64 and back |
+| `now()` | the time, in whole seconds (for a timestamp window) |
+
+`console.log` lines show in a Test.
+
+### What it answers
+
+| answer | the sender hears | a run |
+|---|---|---|
+| `{ start: true }` | foldrun's own `{ ok, runId }` | starts |
+| `{ refuse: "why", status: 403 }` | that status (400–499; 401 unsaid) and the reason | none |
+| `{ respond: { status, headers, body } }` | exactly that | none |
+| `{ respond: {…}, start: true }` | exactly that | starts |
+
+`input: "…"` beside `start` hands the run that text in place of the body.
+A reply's `status` is 200–299 or 400–599; its `content-type` is one of
+`text/plain`, `application/json`, `application/xml`, `text/xml` and
+`application/x-www-form-urlencoded`, never a page; other headers are your
+own `x-…` ones. A body that is an object is sent as JSON; at most 64 KB.
+`nosniff`, `no-store` and a sandboxing `Content-Security-Policy` are added
+to every reply.
+
+Several hooks run in the order the flow names them: the first refusal ends
+it, the first reply is the one sent, and the run starts only when every hook
+said `start`. A delivery that becomes no run because of `filter:`,
+idempotency or a throttle still gets its hook's reply. The delivery log
+(`foldrun triggers`) shows `hook-refused` and `answered` beside `accepted`.
+
+### Where it runs
+
+On foldrun's servers, in a JavaScript engine compiled to WebAssembly, on a
+thread of its own that is thrown away after each delivery. It has no
+filesystem, no network, no `process`, no `import` of anything, at most 32 MB
+and its timeout (one second unless `timeout:` says up to three). A hook that
+throws, runs out of time or memory, or answers anything else **refuses the
+delivery**: a broken guard is not an open door. So does a name in `hooks:`
+that resolves to nothing, or to a hook that is not `on: delivery`.
+
+`secrets:` are read from the vault for each delivery. A secret bound to
+sites is never handed to a delivery hook (its promise is that it reaches
+those sites alone, and a hook's reply goes to whoever called), nor is the
+platform's mail sender or a structured secret (an OAuth grant, a file, SSH):
+store the signing key under its own name. A Test never reads the vault:
+it uses the values you type into the sample's `secrets`.
 
 ## Two in the library to copy
 

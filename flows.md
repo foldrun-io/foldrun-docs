@@ -370,6 +370,7 @@ normal outcome, recorded as one.
 | `path` | the `storage/` prefix to watch, for `trigger: storage` |
 | `url` / `every` | what to poll and how often (default 15m), for `trigger: watch` |
 | `signature` / `signing_secret` | `github` \| `stripe` \| `slack` \| `hmac`, and the NAME of the vault entry to check it against — never the value (`foldrun check` warns: [secret/signing-secret-value](checks#secret-signing-secret-value)) |
+| `hooks` | `trigger: webhook` — delivery hooks (`on: delivery`) that answer at the door before any run: refuse, reply as the sender expects (a URL check, a signature, XML), or start — see [Delivery hooks](hooks#delivery-hooks) |
 | `delivery` | `trigger: webhook` — `body` (the default) hands the first step the body; `file` also hands it the whole request (method, URL, headers, exact bytes) at `inputs/webhook.json`, for a signature check of your own — see [Checking any sender's signature](#checking-any-senders-signature) |
 | `filter` | for a `webhook`, `email`, `flow` or `storage` trigger: the fields a delivery must have to start a run — see [Which deliveries start a run](#which-deliveries-start-a-run) |
 | `model` / `effort` | defaults for every step |
@@ -448,9 +449,40 @@ recorded and never fired.
 
 `signature:` checks GitHub, Stripe, Slack and a plain `hmac` at the door.
 Every other sender signs its own way — Twilio, Resend (through Svix),
-Shopify, a partner's own scheme — and foldrun has no rule per vendor.
-Check those with your own code: `delivery: file` hands the first step the
-whole request at `inputs/webhook.json`, beside the body it always gets.
+Shopify, a partner's own scheme — and foldrun has no rule per vendor. Check
+those with a [delivery hook](hooks#delivery-hooks): your code at the door,
+before any run exists, that refuses a forgery, answers the sender as it
+expects, or starts the run.
+
+```yaml
+---
+trigger: webhook
+hooks: [twilio-signature]
+---
+```
+
+The same hook answers a sender that checks its URL with a GET first and
+expects a challenge back; without a delivery hook a GET is refused.
+
+Resend (Svix) signs `"<svix-id>.<svix-timestamp>.<body>"` with HMAC-SHA256,
+keyed by the base64 part of its `whsec_…` secret; `svix-signature` lists one
+or more `v1,<base64>` values, and the timestamp should be within five
+minutes:
+
+```js
+export default function (req, foldrun) {
+  const id = req.headers["svix-id"], ts = req.headers["svix-timestamp"];
+  if (!id || Math.abs(Number(foldrun.now()) - Number(ts)) > 300) return { refuse: "stale or unsigned" };
+  const key = { base64: req.secrets.RESEND_WEBHOOK_SECRET.replace(/^whsec_/, "") };
+  const want = foldrun.hmac("sha256", key, `${id}.${ts}.${req.body}`, "base64");
+  const sigs = (req.headers["svix-signature"] ?? "").split(" ").map((s) => s.split(",")[1]);
+  return sigs.some((s) => foldrun.equal(want, s)) ? { start: true } : { refuse: "bad signature" };
+}
+```
+
+**`delivery: file`** is for code that must run inside the run: the first
+step is also handed the whole request (method, public URL, the sender's
+headers, exact bytes) at `inputs/webhook.json`.
 
 ```json
 {
@@ -461,77 +493,13 @@ whole request at `inputs/webhook.json`, beside the body it always gets.
 }
 ```
 
-- `url` is the address the sender called, with its query string — the
-  hook's `?token=` included, because Twilio signs the URL exactly as you
-  gave it to them.
-- `headers` are the sender's, in lower case. foldrun's own (`x-foldrun-*`),
-  cookies, and an `Authorization` that carries the hook token are left out.
-- `body` is the text; `body_base64` is added with the exact bytes when they
-  are not UTF-8.
-
-The check is a `step.start` [hook](hooks) of yours: it runs before the
-model reads a word of the delivery, from code the step cannot edit, and
-exit 2 refuses the step, so the run stops there. A `verify:` or a script
-the agent runs would come too late — by then the model has read a body a
-forger wrote. The hook is handed the provider's key through its own
-`secrets:`; give the agent that holds it no tools, so it is a gate and
-nothing more, and let the work start at step 2.
-
-```markdown
----
-trigger: webhook
-delivery: file
----
-
-1. [[sms-gate]] — Say who sent the message and what it says.
-2. [[sms-desk]] — Answer the message.
-```
-
-```markdown
-<!-- agents/sms-gate/agent.md -->
----
-name: sms-gate
-tools: []
-secrets: [TWILIO_AUTH_TOKEN]
-hooks: [twilio-signature]
----
-```
-
-```markdown
-<!-- hooks/twilio-signature/hook.md -->
----
-on: step.start
-secrets: [TWILIO_AUTH_TOKEN]
----
-```
-
-```js
-// hooks/twilio-signature/run.mjs — Twilio: base64 HMAC-SHA1 of the URL
-// followed by every form field, sorted by name, as name+value.
-import fs from "node:fs";
-import crypto from "node:crypto";
-const d = JSON.parse(fs.readFileSync("inputs/webhook.json", "utf8"));
-const fields = [...new URLSearchParams(d.body)].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-const signed = d.url + fields.map(([k, v]) => k + v).join("");
-const want = crypto.createHmac("sha1", process.env.TWILIO_AUTH_TOKEN ?? "").update(signed).digest("base64");
-const got = d.headers["x-twilio-signature"] ?? "";
-const ok = want.length === got.length && crypto.timingSafeEqual(Buffer.from(want), Buffer.from(got));
-if (!ok) { console.error("bad Twilio signature"); process.exit(2); }
-console.log("{}");
-```
-
-Resend (Svix) signs `"<svix-id>.<svix-timestamp>.<body>"` with HMAC-SHA256,
-keyed by the base64 part of its `whsec_…` secret; `svix-signature` lists
-one or more `v1,<base64>` values, and the timestamp should be within five
-minutes.
-
-The check runs once the hook URL has answered and the run has started, so a
-forged delivery costs the start of a run, never a model turn; the URL's
-token still keeps out anyone who does not know it. The request is held for
-the run like any [input](runs#inputs) — counted in the project's storage
-while the run is kept, gone when it is deleted — and runs need an isolated
-executor (docker or Kubernetes) to be handed files. The file holds the
-URL's `?token=`, so whoever can read the run's files can read the token.
+`body_base64` is added with the exact bytes when they are not UTF-8. The
+file is held for the run like any [input](runs#inputs), counted in the
+project's storage while the run is kept and gone when it is deleted; runs
+need an isolated executor (docker or Kubernetes) to be handed files. It
+holds the URL's `?token=`, so whoever can read the run's files can read the
+token. A check there runs after the run has started; a delivery hook is the
+place for one that must stop a forgery before anything runs.
 
 ### Which deliveries start a run
 
