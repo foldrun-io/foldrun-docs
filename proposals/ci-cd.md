@@ -1,21 +1,12 @@
 # One CI/CD for every repo
 
-*2–3 Nov 2026. Status: **built**. Owner's goal: every repo has its own
-high-end CI/CD, consistent, DevSecOps, versioned and tagged the way top SaaS
-do it, old images pruned, registries audited. The home box is gone; CI/CD
-runs on hosted services only. Owner's split (2 Nov): **private repos on
-CircleCI** (its free plan), **public repos on GitHub Actions** (free and
-unlimited for them, npm provenance only there, fork-safe).*
-
-> **Now (27 Nov 2026): no CircleCI.** Since 13 Nov 2026 the private repos'
-> jobs and the dev pipeline run on GitHub Actions on foldrun's own EC2 machine,
-> a self-hosted runner (foldrun-infra `ci/`, label `foldrun-ci`). On 27 Nov
-> CircleCI was removed everywhere (FOL-404): each private repo's
-> `.github/workflows/ci.yml` runs the same `checks` and `security` jobs on
-> that runner, generated from foldrun-infra `dev/ci/repo-ci/ci.yml.tmpl`, and
-> the site's and brand's `release` tag job was dropped (nothing read the
-> tags). The CircleCI contexts below are no longer used. The rest of this
-> page is the 3 Nov design.
+*Built 2–3 Nov 2026; moved onto foldrun's own machine 13 Nov 2026. Owner's
+goal: every repo has its own high-end CI/CD, consistent, DevSecOps, versioned
+and tagged the way top SaaS do it, old images pruned, registries audited.
+All of it runs on **GitHub Actions**: the public repos on GitHub's own free
+runners (free, npm provenance, fork-safe), the private repos and the dev
+pipeline on foldrun's own EC2 machine, a self-hosted runner (foldrun-infra
+`ci/`, label `foldrun-ci`). No other CI service is used (FOL-404).*
 
 ## The same gate in every repo
 
@@ -43,17 +34,17 @@ code only, and FSL-1.1 is not.
 
 | Repo | Visibility | CI | CD |
 |---|---|---|---|
-| core, cli | public | GitHub Actions: tests + `security` | npm release (release PR → publish, provenance), GitHub Actions |
-| platform, web, docs | public | GitHub Actions: tests + `security` | ship in the dev release (CircleCI, infra) |
-| admin | private | CircleCI: `checks` (hosted build) + `security` | ships in the dev release |
-| site, brand | private | CircleCI: `checks` + `security` + `release` | Cloudflare Pages |
-| deck | private | CircleCI: `checks` (secrets) + `security` | — |
-| infra | private | CircleCI: `checks` (its checks.sh, terraform validate, IaC scan, gitleaks) | the dev pipeline, CircleCI |
+| core, cli | public | GitHub Actions (GitHub's runners): tests + `security` | npm release (release PR → publish, provenance) |
+| platform, web, docs | public | GitHub Actions (GitHub's runners): tests + `security` | ship in the dev release (`dev-deploy.yml`, infra) |
+| admin | private | GitHub Actions (`foldrun-ci`): `checks` (hosted build) + `security` | ships in the dev release |
+| site, brand | private | GitHub Actions (`foldrun-ci`): `checks` + `security` | Cloudflare Pages |
+| deck, extract | private | GitHub Actions (`foldrun-ci`): `checks` + `security` | — |
+| infra | private | GitHub Actions (`foldrun-ci`): `checks` (its checks.sh, terraform validate, IaC scan, gitleaks) | the dev pipeline, `dev-deploy.yml` |
 
-Private repos' `.circleci/config.yml` is generated from one template
-(`dev/ci/repo-ci/circleci.yml.tmpl`). Secrets live in two CircleCI contexts:
-`foldrun-dev` (the deploy, restricted to foldrun-infra on `main`) and
-`foldrun-ci` (restricted to the four private repos' projects).
+Each private repo's `.github/workflows/ci.yml` is generated from one template
+(foldrun-infra `dev/ci/repo-ci/ci.yml.tmpl`, `dev/ci/repo-ci/sync.sh`).
+Secrets live in AWS Secrets Manager (`foldrun/ci/job/*`), read on the CI
+machine by foldrun-infra `dev/ci/gha/secrets.sh` through its instance role.
 
 GitHub access is the **foldrun-bot GitHub App**, not a person's token
 (3 Nov 2026). Each step mints an installation token (`contents: write`, one
@@ -61,21 +52,24 @@ hour, `dev/ci/gh-app-token.sh`), and git asks for it through a credential
 helper, so no token sits in a remote URL. The token carries `contents` and
 `workflows: write` (a tag over changed workflow files needs the latter). The
 one thing the App cannot do is push to GHCR, which takes no App token: that
-login alone uses `FOLDRUN_GHCR_TOKEN` in `foldrun-dev`.
-AWS is OIDC (no keys); images are signed keyless (CircleCI OIDC).
+login alone uses a GHCR packages token from `foldrun/ci/job/*`.
+AWS access is the CI machine's own instance role (no keys); images are
+signed keyless with GitHub Actions' OIDC identity (`dev-deploy.yml` on main).
 Fork pull requests to public repos run with no
 secrets.
 
-## The dev pipeline (foldrun-infra, CircleCI)
+## The dev pipeline (foldrun-infra, `dev-deploy.yml`)
 
 One serialized `deploy` job does the whole transaction: decide (the six
 repos' main against the pin) → every suite, both end to end runs, the scan,
 the migration guard → images built, scanned (Trivy), tagged, published,
-signed (cosign keyless, CircleCI OIDC) and SBOM-attested → the pin pushed →
+signed (cosign keyless, GitHub Actions OIDC) and SBOM-attested → the pin pushed →
 Cloudflare, the guarded apply over SSM (deferred while runs are live), the
 smoke → `deployed/<v>` and `dev/applied` — or the roll back. An `apply` job
-takes a person's own overlay pushes and the daily drift check. Schedules: a
-tick every 30 min, the drift check at 20:23 UTC.
+takes a person's own overlay pushes and the daily drift check. Schedules (crons
+in `dev-deploy.yml`): a tick every six hours (each sibling push also
+dispatches a build), the drift check at 20:23 UTC, the base images at 03:17
+UTC.
 
 ## Versions and tags
 
