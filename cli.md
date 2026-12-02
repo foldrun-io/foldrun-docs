@@ -1176,8 +1176,8 @@ the copy; copies older than three days are removed the next time koder starts.
 A file a message names that is gone with no copy, at the prompt or sent into
 a running turn, is said when the message is sent (`… was deleted before it
 was sent … only its path goes with this message: drop or paste it again`),
-never passed over without a word; a path inside backquotes is an example and
-is not checked.
+never passed over without a word; a path inside backquotes is taken for an
+example and is not reported as gone.
 
 #### How a reply is drawn
 
