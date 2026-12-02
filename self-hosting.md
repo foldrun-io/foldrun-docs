@@ -197,11 +197,13 @@ the change while running, when:
   host. Raising someone to editor or admin is refused while it is off; a
   viewer may always join.
 
-A running worker also asks again, at most every 30 seconds, before it
-claims a run: if anything above has become true since it started (a setting
-changed outside the console, the acknowledgment turned off, people moved into
-the database), it claims nothing and logs `isolation.in_process_refused`
-with the reason until it is fixed.
+A running worker also asks again, fresh each time, before it claims a run,
+resumes one, or runs a hook's test: if anything above has become true since
+it started (a setting changed outside the console, the acknowledgment turned
+off, people moved into the database), it starts nothing and logs
+`isolation.in_process_refused` with the reason until it is fixed. When this
+check refuses at boot, it logs the same event and reason before the worker
+stops.
 
 Local `foldrun run` on your machine is not affected.
 
