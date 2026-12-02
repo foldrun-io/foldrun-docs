@@ -1170,7 +1170,7 @@ A screenshot dragged from macOS's floating thumbnail arrives as a path in a
 folder macOS empties within seconds (`…/TemporaryItems/NSIRD_screencaptureui_…`),
 usually before Enter. koder copies such a file the moment its path reaches the
 line, at the prompt or while a turn runs, into
-`~/.local/state/foldrun/dropped/` (`$XDG_STATE_HOME/foldrun/dropped/` when
+`~/.local/state/foldrun-dropped/` (`$XDG_STATE_HOME/foldrun-dropped/` when
 that is set to a full path). A message sent from the prompt is read from the
 copy (a dropped file still there when it is sent is copied then); a message
 sent into a running turn gives the agent the copy's path in place of the one
