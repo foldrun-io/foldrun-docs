@@ -119,6 +119,9 @@ begins.
 | `on-fail:` | another agent takes the step over, with the failure as context — and, for a gated step, the person's approval and answer, which it acts within. The rescuer owes what the step owed: its `verify:`, its `output:`, and a `loop:` step's `until:` marker (a loop that runs out of cycles goes to its rescuer too). A `verify:` that accepts `BLOCKED` never fails, so it never reaches the rescuer. A step refused by the model supply itself — a spent usage window, a credential refused — is not handed to a rescuer on the same supply (the same `provider:`, or both on the project's): it would be refused the same way, and the issue is filed as the cap or the credential |
 | `delegate:` | the step's agent picks who runs next, from this set |
 | `run:` | the step runs this shell command in its agent's sandbox and calls **no model** — see [Command steps](#command-steps) |
+| `context: inputs` | the step is handed its instruction and the files its `inputs:` names, not the earlier steps' results or data (`all`, the default, hands them on) — see [Reusing an answer](#reusing-an-answer) |
+| `inputs:` | the project files the step works from, `workspace/…` paths or globs, comma-separated, or `none` — named in its prompt, and pinned by `reuse:` |
+| `reuse: true` | a read-only checker given exactly the same as an earlier run (same instruction, files, agent and model) takes that run's answer instead of running: nothing is charged — see [Reusing an answer](#reusing-an-answer) |
 
 ### What is retried without a `retry:`
 
@@ -347,6 +350,63 @@ command, and the step passes when it exits 0:
 
 On the canvas it is the **Command** block; from a terminal, `foldrun flow add
 <flow> command --step <n> --run "<command>"` (`--off` takes it off).
+
+### Reusing an answer
+
+A flow that checks a site page by page asks the same question about the same
+page on every run, and pays for it each time. `reuse: true` lets a step take
+the answer an earlier run gave when it was given exactly the same thing:
+
+```markdown
+1. [[checker]] — Check the pricing page against the plan.
+   inputs: workspace/storage/site/pricing/**, workspace/knowledge/plan.md
+   context: inputs
+   reuse: true
+   verify: matches: ^PASS
+2. [[checker]] — Check the about page.
+   inputs: workspace/storage/site/about/**
+   context: inputs
+   reuse: true
+```
+
+If only the about page changed since the last run, step 1 is answered from
+the kept answer, at no cost, and step 2 runs. The run page shows a reused
+step as **Reused**, with the run it came from.
+
+- **`inputs:` says what the step reads.** Those files, the agent's own folder
+  (`agents/<name>/`, without `outputs/` and `inputs/`) and the project's
+  `AGENTS.md` are pinned: their bytes and times go into the key, and those
+  files, exactly as hashed, are **all the step's sandbox is given**. Nothing
+  else of the project or the library is there. A file the step should read
+  belongs in `inputs:`.
+- **`context: inputs`** keeps an earlier step's prose out of the prompt, so the
+  answer depends on the files and not on how another step happened to word
+  its summary. It works on any step, not only a reused one; `foldrun check`
+  warns when it has no `inputs:` beside it.
+- **The key** is everything the answer depends on: the project, the agent,
+  its whole system prompt (the date is in it), the instruction, the model,
+  provider, effort, `max_output_tokens:`, `max_turns:`, `limits:`, the pinned
+  files, the sandbox image and size, and the step's `verify:` and `output:`.
+  Change any of them and the step runs.
+- **Only a read-only checker may reuse.** Its agent has `tools: [read]` and
+  `disallowedTools: [install]`, no `secrets:`, `hooks:`, `runtime:`,
+  `mcpServers:`, `apis:`, `remotes:`, `agents:`, `subagents:` or `scripts:`,
+  and the step has no `approve`, `ask:`, `wait:`, `delegate:`, `loop:`,
+  `until:`, `each:`, `run:` or `[[flow:…]]`, and only a `verify:` that reads
+  the reply (`contains:`, `not-contains:`, `matches:`), checked again on the
+  kept answer. `foldrun check` names what stands in the way. A step that
+  cannot reuse runs as an ordinary step and says why on its trail.
+- **Kept for 7 days**, from the run that produced it, and only when that
+  attempt finished cleanly: no fallback provider, no message from a person
+  mid-step, no refused write, not a test run. A reused answer is never kept
+  again, so its age never renews.
+- **Only in a sandbox, on an ordinary run**: not a test run, a conversation
+  turn, an A2A or end-customer run, a run on a sent folder or one with
+  uploaded files, a delegated job or a rescue.
+- **A loop that winds back runs the step again**: a loop asks again by design.
+- **To run everything fresh**, start the run with `fresh` (`foldrun run
+  <flow> --fresh`, the run dialog's **Run fresh**, or `"fresh": true` on `POST
+  /v1/workspaces/<ws>/flows/<flow>/run`). Its answers are kept for the next run.
 
 ### Verification is where arithmetic goes
 
