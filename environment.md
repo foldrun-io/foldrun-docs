@@ -67,6 +67,7 @@ setting and never editable from a web page.
 | `pods.search_memory_gib` | `FOLDRUN_SEARCH_MEMORY_GIB` | `0.75` | GiB of memory a search pod holds (request = limit, and billed at). Owners only. |
 | `assistant.account_cap` | `FOLDRUN_ASSISTANT_ACCOUNT_CAP` | `3` | Assistant replies of one account running at once across every assistant pod. |
 | `grade.account_limit` | `FOLDRUN_GRADE_ACCOUNT_LIMIT` | `4` | Runs a grader eval grades for one account in one pass. |
+| `runner.in_process_ack` | `FOLDRUN_IN_PROCESS_ACK` | off | Only without step isolation (`FOLDRUN_RUN_ISOLATION` unset): on, people besides the owner may write agents, which run with the worker's filesystem and vault; off, making an editor or admin is refused and the platform will not start with one ([without step isolation](self-hosting.md#without-step-isolation)). Owners only; turning it on asks for a reason. |
 | `runner.cpus` | `FOLDRUN_RUNNER_CPUS` | `2` | A default-size step's cores: its limit and its billing weight. Owners only. |
 | `runner.memory` | `FOLDRUN_RUNNER_MEMORY` | `2g` | A default-size step's memory, e.g. 6Gi: a hard ceiling and a billing weight. Owners only. |
 | `runner.cpus_small` | `FOLDRUN_RUNNER_CPUS_SMALL` | `1` | size: small — cores. Owners only. |
@@ -161,7 +162,8 @@ self-hosted install reads the variable as before.
 
 | variable | |
 |---|---|
-| `FOLDRUN_RUN_ISOLATION` | `container` (one box) or `k8s` (a cluster). Unset runs steps in-process — one account only |
+| `FOLDRUN_RUN_ISOLATION` | `container` (one box) or `k8s` (a cluster). Unset runs steps in-process: one account, closed sign-up, and the owner as the only writer unless `FOLDRUN_IN_PROCESS_ACK` is set ([without step isolation](self-hosting.md#without-step-isolation)) |
+| `FOLDRUN_IN_PROCESS_ACK` | `1`: without step isolation, people besides the owner may still write agents; the operator trusts them as themselves on this host. [Operator setting](#operator-settings) `runner.in_process_ack` |
 | `FOLDRUN_RUNNER_RUNTIME` | the `RuntimeClass` for run pods, e.g. `gvisor` |
 | `FOLDRUN_RUNNER_IMAGE` | the image a step executes in — the full one, browsers included. Both runner images are built by core from one Dockerfile (`foldrun-core/src/run-container.ts`) on Debian 13 (`node:22-trixie-slim`, pinned by digest, so a tag always names the same bytes), with Python 3.13, uv, git and the Playwright client |
 | `FOLDRUN_RUNNER_SLIM_IMAGE` | the same image without browsers (a quarter of the size), for a step that plainly cannot launch one. It carries fonts for text drawn without a browser (resvg, sharp): DejaVu, Symbola for emoji, WenQuanYi Micro Hei for Chinese, Japanese and Korean, Lohit for Devanagari and Loma for Thai. A step gets the full image if it grants browsing, has an MCP server started by `command:`, has a script tool whose source names `playwright`, `puppeteer`, `chromium`, `chrome`, `selenium` or `webdriver` (or whose source cannot be read), has a `runtime:` that installs one, or grants Bash with a prompt that names one; the step's log says which. A step whose **only** reason is that it browses runs slim when the account's browser pod is up for it, and every browse call renders in the pod — not an outward step, a test run, a step naming a browser vendor, or one whose `web.browse` block asks for `live`, `extensions`, `lightpanda` or `obscura` ([slim steps and a lost pod](tools#slim-steps-and-a-lost-pod)). The run record says which image each step ran on (`image`). Unset or empty: every step runs `FOLDRUN_RUNNER_IMAGE` |
