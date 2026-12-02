@@ -1171,8 +1171,11 @@ folder macOS empties within seconds (`…/TemporaryItems/NSIRD_screencaptureui_�
 usually before Enter. koder copies such a file the moment its path reaches the
 line, at the prompt or while a turn runs, into
 `~/.local/state/foldrun/dropped/` (`$XDG_STATE_HOME/foldrun/dropped/` when
-that is set to a full path), and a message sent from the prompt is read from
-the copy; copies older than three days are removed the next time koder starts.
+that is set to a full path). A message sent from the prompt is read from the
+copy (a dropped file still there when it is sent is copied then); a message
+sent into a running turn gives the agent the copy's path in place of the one
+macOS empties. Copies older than three days are removed the next time koder
+starts.
 A file a message names that is gone with no copy, at the prompt or sent into
 a running turn, is said when the message is sent (`… was deleted before it
 was sent … only its path goes with this message: drop or paste it again`),
