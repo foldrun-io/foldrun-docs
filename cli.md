@@ -1170,12 +1170,14 @@ A screenshot dragged from macOS's floating thumbnail arrives as a path in a
 folder macOS empties within seconds (`…/TemporaryItems/NSIRD_screencaptureui_…`),
 usually before Enter. koder copies such a file the moment its path reaches the
 line, at the prompt or while a turn runs, into
-`~/.local/state/foldrun/dropped/` (or under `$XDG_STATE_HOME`), and a
-message sent from the prompt is read from the copy; copies go after three
-days. A file the message
-names that is gone with no copy is said when the message is sent (`… was
-deleted before it was sent … drop or paste it again`), never passed over
-without a word.
+`~/.local/state/foldrun/dropped/` (`$XDG_STATE_HOME/foldrun/dropped/` when
+that is set to a full path), and a message sent from the prompt is read from
+the copy; copies older than three days are removed the next time koder starts.
+A file a message names that is gone with no copy, at the prompt or sent into
+a running turn, is said when the message is sent (`… was deleted before it
+was sent … only its path goes with this message: drop or paste it again`),
+never passed over without a word; a path inside backquotes is an example and
+is not checked.
 
 #### How a reply is drawn
 
