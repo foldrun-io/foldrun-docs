@@ -379,10 +379,18 @@ step as **Reused**, with the run it came from.
   files, exactly as hashed, are **all the step's sandbox is given**. Nothing
   else of the project or the library is there. A file the step should read
   belongs in `inputs:`.
-- **`context: inputs`** keeps an earlier step's prose out of the prompt, so the
-  answer depends on the files and not on how another step happened to word
-  its summary. It works on any step, not only a reused one; `foldrun check`
-  warns when it has no `inputs:` beside it.
+- **`context: inputs`** keeps the earlier steps' results and data out of the
+  step (its prompt, a command step's `$FOLDRUN_PREVIOUS_FILE` and stdin), and
+  the earlier turns of a conversation too, so the answer depends on the files
+  and not on how another step happened to word its summary. A rescuer
+  (`on-fail:`) and a step it delegates to are held the same way. What the
+  step itself asks for still reaches it: the body a `wait: event` received, a
+  person's answer to its `ask:` or gate, and a message sent to it while it
+  runs. It works on any step, not only a reused one; `foldrun check` warns
+  when it has no `inputs:` beside it, and refuses it with `each: items` or
+  `each: lines` (each instance would be handed a piece of the earlier results:
+  use `each: rows of` a file in `inputs:`) and on a `[[flow:…]]` step (set it
+  on that flow's steps).
 - **The key** is everything the answer depends on: the project, the agent,
   its whole system prompt (the date is in it), the instruction, the model,
   provider, effort, `max_output_tokens:`, `max_turns:`, `limits:`, the pinned
