@@ -177,6 +177,27 @@ echo "FOLDRUN_BIND=127.0.0.1" >> .env
 docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 ```
 
+### Without step isolation
+
+Both ways set `FOLDRUN_RUN_ISOLATION=container`: each step runs in its own
+hardened container. A platform started without it runs agents inside the
+worker, with the worker's filesystem and vault. It boots like that only
+while one person could have written every agent, and says so once in its log
+("Agents run with this worker's filesystem and vault access. Run only code
+you would execute yourself on this host."). It refuses to start, and refuses
+the change while running, when:
+
+- more than one account exists, or `FOLDRUN_MULTI_TENANT=1`;
+- sign-up is open (`signup.open`), which is also refused while it runs;
+- the account list cannot be read;
+- someone besides the owner may write agents (an editor or admin), unless the
+  operator sets `runner.in_process_ack` (`FOLDRUN_IN_PROCESS_ACK=1`) to say
+  they trust everyone who can write an agent as they trust themselves on this
+  host. Raising someone to editor or admin is refused while it is off; a
+  viewer may always join.
+
+Local `foldrun run` on your machine is not affected.
+
 ## Your machine
 
 ```sh
