@@ -187,14 +187,21 @@ while one person could have written every agent, and says so once in its log
 you would execute yourself on this host."). It refuses to start, and refuses
 the change while running, when:
 
-- more than one account exists, or `FOLDRUN_MULTI_TENANT=1`;
+- more than one account exists, or `FOLDRUN_MULTI_TENANT=1` (making a second
+  account is refused while it runs, a sign-up link included);
 - sign-up is open (`signup.open`), which is also refused while it runs;
-- the account list cannot be read;
+- the account list or the operator settings cannot be read;
 - someone besides the owner may write agents (an editor or admin), unless the
   operator sets `runner.in_process_ack` (`FOLDRUN_IN_PROCESS_ACK=1`) to say
   they trust everyone who can write an agent as they trust themselves on this
   host. Raising someone to editor or admin is refused while it is off; a
   viewer may always join.
+
+A running worker also asks again, at most every 30 seconds, before it
+claims a run: if anything above has become true since it started (a setting
+changed outside the console, the acknowledgment turned off, people moved into
+the database), it claims nothing and logs `isolation.in_process_refused`
+with the reason until it is fixed.
 
 Local `foldrun run` on your machine is not affected.
 
