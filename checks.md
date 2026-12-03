@@ -496,8 +496,9 @@ no sandbox until someone answers, costs nothing while it waits, and the answer
 reaches the step's prompt ([flows](flows#every-step-option)). Keep `ask` in
 `tools:` for the rare question that only comes up halfway through, with a
 short `ask: {timeout}`. Each use is said where it runs: a flow step without
-`ask:` on its own line, a `delegate:` pick on the step that picks (the
-chooser's `ask:` does not cover it), and an agent no flow runs on its own
+`ask:` on its own line, its `on-fail:` rescuer (gated as the step is), a
+`delegate:` pick on the step that picks (the chooser's `ask:` and `timeout:`
+do not cover it), and an agent no flow runs on its own
 `ask:` line. A `run:` command step and a `[[flow:…]]` step make no model
 calls and are not checked.
 
