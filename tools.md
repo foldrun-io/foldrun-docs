@@ -341,7 +341,7 @@ conversation the tool call cannot hold) and `foldrun check` says so.
 | field | |
 |---|---|
 | `target` | `host:port` of the server (443 when left out). TLS unless `plaintext: true` |
-| `proto` | `.proto` files beside the tool file (in its folder), never a path outside it; imports between them are followed, and the well-known `google/protobuf/*` types are built in |
+| `proto` | `.proto` files beside the tool file (in its folder), never a path outside it; imports between them are followed (a file reached only by Edition 2024's `import option` is read and checked, never offered), and the well-known `google/protobuf/*` types are built in. A file that cannot be read or does not parse, or two methods whose tool names would be the same, and the tool offers nothing until it is fixed; so does a tool name another tool of the step already has |
 | `reflection` | `true` instead of `proto:` — the server describes itself (gRPC server reflection, v1 then v1alpha): the agent gets `<tool>_methods`, which lists what the server offers, and `<tool>_call`, which calls one of them by name |
 | `services` · `methods` | only these: `services:` by name, `methods:` as `Method`, `Service/Method` or `pkg.Service/Method`. The key written at all — even empty — means only these, and a list that resolves nothing leaves the tool with no tools, never every method |
 | `headers` | the call's metadata: `${SECRET}` resolved host-side, and a secret bound to the target's host never enters the sandbox — the egress proxy fills it. Lower-case names; `grpc-*`, `content-type`, `te` and the HTTP/2 pseudo-headers are refused |
