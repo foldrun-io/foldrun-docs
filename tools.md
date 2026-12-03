@@ -351,8 +351,10 @@ conversation the tool call cannot hold) and `foldrun check` says so.
 
 A run's call goes out through the egress proxy as HTTP/2 over the CONNECT
 tunnel: the proxy checks the host against the step's `network:`, fills a
-bound secret only over TLS, masks it in what comes back, and records each
-call (`gRPC host/path → grpc N`) on the run's trail. Every gRPC status is
+bound secret only over TLS, and records each call (`gRPC host/path → grpc N`)
+on the run's trail. What comes back is passed through unread: a server that
+repeats a bound secret says it to the agent, as an HTTP answer would, so give
+the tool a key no wider than what it may do. Every gRPC status is
 returned to the agent by name (`NOT_FOUND: no such invoice`), never thrown.
 A unary method waits for the server's final status, and an answer that does
 not decode as its message type is an error. A **test run** calls only the
