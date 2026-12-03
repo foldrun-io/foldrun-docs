@@ -85,7 +85,7 @@ address and the same lines.
 
 ## Connected apps
 
-Every app connected over OAuth is listed in Settings → API keys → **Connected
+Every app connected over OAuth is listed in Settings → API keys → **Connected AI
 apps**: AI apps on `/v1/mcp`, and apps that call the REST API with the scopes
 a person approved ([OAuth apps for the REST API](api#oauth-apps-for-the-rest-api)).
 Each shows the app, where its answers went, whose approval, what access (an
