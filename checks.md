@@ -499,8 +499,8 @@ short `ask: {timeout}`. Each use is said where it runs: a flow step without
 `ask:` on its own line, its `on-fail:` rescuer (gated as the step is), a
 `delegate:` pick on the step that picks (the chooser's `ask:` and `timeout:`
 do not cover it), and an agent no flow runs on its own
-`ask:` line. A `run:` command step and a `[[flow:…]]` step make no model
-calls and are not checked.
+`ask:` line. A `run:` command and a `[[flow:…]]` step make no model calls
+and are not checked; a command step's `on-fail:` rescuer is.
 
 ### config/own-model-key
 
