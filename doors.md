@@ -28,7 +28,7 @@ and never runs an agent.
 | A2A | flows: Yes, agents: No | flows: Yes, agents: No | flows: Yes, agents: No | flows: Yes, agents: No | flows: Yes, agents: No |
 | Webhook | flows: Yes, agents: No | No | flows: Yes, agents: No | No | flows: Yes, agents: No |
 | Email | flows: Yes, agents: No | No | flows: Yes, agents: No | No | flows: Yes, agents: No |
-| Run socket | Planned | Planned | Planned | Planned | Planned |
+| Run socket | Yes | Yes | Yes | Yes | Yes |
 | `/v1/messages` | — | — | — | — | — |
 
 ## REST API
@@ -93,15 +93,15 @@ and never runs an agent.
 
 ## Run socket
 
-one WebSocket per caller. WebSocket (RFC 6455). Planned (FOL-687): start, follow, answer and approve over one live connection.
+`/v1/workspaces/<ws>/socket` (subprotocol `foldrun.runs.v1`), an API key or an OAuth app's token. WebSocket (RFC 6455). For a program that keeps one connection open: start, follow, answer, approve and stop runs over it; each frame is the REST route it names, with that route's checks.
 
 | | Flows | Agents | How, or why not |
 |---|---|---|---|
-| Start | Planned | Planned | Planned (FOL-687), built on its own branch and not merged yet. |
-| Follow live | Planned | Planned | Planned (FOL-687), built on its own branch and not merged yet. |
-| Result | Planned | Planned | Planned (FOL-687), built on its own branch and not merged yet. |
-| Cancel | Planned | Planned | Planned (FOL-687), built on its own branch and not merged yet. |
-| Sent twice, one run | Planned | Planned | Planned (FOL-687), built on its own branch and not merged yet. |
+| Start | Yes | Yes | A `start` frame names a flow or an agent; it is the REST run route, and the run is followed at once. |
+| Follow live | Yes | Yes | A `follow` frame sends the run's events as they happen; `after` picks up from the last cursor after a reconnect. |
+| Result | Yes | Yes | The followed run ends with `done`; a `get` frame reads the run's record at any time. |
+| Cancel | Yes | Yes | A `stop` frame stops the run, as `POST …/runs/<id>/stop` does. |
+| Sent twice, one run | Yes | Yes | Every frame that changes something carries an `idempotencyKey`, sent as the route's `Idempotency-Key`: the same start twice is one run. |
 
 ## `/v1/messages`
 
