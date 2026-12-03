@@ -313,7 +313,7 @@ claude.ai or Claude Code there, nor any MCP configuration on disk.
 | `--backup <id>` | `backups request`: the snapshot to restore from, by its id (optional; `--at` names the point either way) |
 | `--csv` | `billing statement`: the CSV instead of the table |
 | `--csv` (audit) | `audit`: the log as CSV, for an auditor — `--file <path>` saves it |
-| `--threshold`, `--amount` | `billing wallet set auto-top-up`: refill `--amount` (5–500 USD) when the balance falls below `--threshold` |
+| `--threshold`, `--amount` | `billing wallet set auto-top-up`: refill `--amount` (at least the platform's least top-up, $5 by default; no top limit unless the operator sets one) when the balance falls below `--threshold` |
 | `--name`, `--abn`, `--address`, `--email` | `billing details set`: the legal name, the ABN, `"line1, city, state, postcode, AU"` (the last part is the two-letter country), the receipt email |
 | `--clear-address`, `--clear-email`, `--clear-abn` | `billing details set`: drop that one from the invoice details, the rest kept |
 | `--clear-name`, `--clear-description`, `--clear-examples` | `a2a publish`, `a2a unpublish`: drop that one from the card, the rest of `a2a:` kept |
