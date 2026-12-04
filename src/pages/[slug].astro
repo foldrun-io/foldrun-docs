@@ -1,4 +1,5 @@
 ---
+import { BRAND_NAME } from "../lib/brand.ts";
 // One doc, rendered from the repo's own docs/*.md.
 //
 // Same files, same words, no second copy to drift — and no server: every doc
@@ -30,7 +31,7 @@ const summary = docSummary(raw);
 const { Content, headings } = await render(entry);
 ---
 
-<Docs title={`${title} — foldrun docs`} description={summary} slug={entry.id} headings={headings}>
+<Docs title={`${title} — ${BRAND_NAME} docs`} description={summary} slug={entry.id} headings={headings}>
   <!-- The markdown's own H1 is the page heading. Rendering `title` here too
        would print it twice; the dashboard strips the H1 instead, which it
        can do because it renders from the raw string. -->

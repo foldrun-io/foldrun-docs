@@ -7,9 +7,12 @@
 // default — written once, here — is production: dash.foldrun.io (the Pages
 // project sets the same since 13 Nov 2026).
 
-export const DOCS_URL = import.meta.env.PUBLIC_DOCS_URL ?? "https://docs.foldrun.io";
-export const SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? "https://foldrun.io";
-export const APP_URL = (import.meta.env.PUBLIC_APP_URL ?? "https://dash.foldrun.io").replace(/\/+$/, "");
+import { BRAND } from "./brand.ts";
+
+const CA = BRAND === "cloudagent";
+export const DOCS_URL = import.meta.env.PUBLIC_DOCS_URL ?? (CA ? "https://docs.cloudagent.ir" : "https://docs.foldrun.io");
+export const SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? (CA ? "https://cloudagent.ir/en" : "https://foldrun.io");
+export const APP_URL = (import.meta.env.PUBLIC_APP_URL ?? (CA ? "https://dash.cloudagent.ir" : "https://dash.foldrun.io")).replace(/\/+$/, "");
 /** The dashboard's host, for words. */
 export const APP_HOST = new URL(APP_URL).host;
 
@@ -34,10 +37,12 @@ export const NAV = [
   { href: "/flows/", label: "Flows" },
   { href: "/cli/", label: "CLI" },
   { href: "/api/", label: "API" },
-  { href: SITE_URL, label: "foldrun.io" },
+  { href: SITE_URL, label: CA ? "cloudagent.ir" : "foldrun.io" },
 ];
 
-export const FOOTER = [
+/** Pages only foldrun.io has; CloudAgent's site does not, so its footer leaves them out. */
+const FOLDRUN_ONLY = ["/changelog/", "/status/", "/blog/", "/security/", "/subprocessors/"];
+const FOOTER_ALL = [
   {
     title: "Docs",
     links: [
@@ -74,3 +79,7 @@ export const FOOTER = [
     ],
   },
 ];
+
+export const FOOTER = CA
+  ? FOOTER_ALL.map((c) => ({ ...c, links: c.links.filter((l) => !FOLDRUN_ONLY.some((p) => l.href.endsWith(p))) }))
+  : FOOTER_ALL;
