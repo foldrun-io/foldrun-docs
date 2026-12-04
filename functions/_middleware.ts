@@ -16,6 +16,14 @@ const ALIASES: Record<string, string> = {
 };
 const CANONICAL = new Set(Object.values(ALIASES));
 
+// docs.cloudagent.ir reaches visitors through ArvanCloud, then Cloudflare for
+// SaaS on the foldrun.io zone, then the cloudagent-edge Worker, which fetches
+// this project's pages.dev address and marks the request with this header. A
+// request so marked is served as its canonical domain: no redirect (it would
+// loop) and no noindex. Anyone can send the header; all it gets them is the
+// same public page without the redirect.
+const EDGE_HEADER = "x-cloudagent-edge";
+
 // The shape of a Pages Function's context, spelled out here rather than
 // pulled from @cloudflare/workers-types: two fields are all this uses.
 type Context = { request: Request; next: () => Promise<Response> };
@@ -23,6 +31,7 @@ type Context = { request: Request; next: () => Promise<Response> };
 export const onRequest = async ({ request, next }: Context): Promise<Response> => {
   const url = new URL(request.url);
   const canonical = ALIASES[url.hostname];
+  if (canonical === "docs.cloudagent.ir" && request.headers.get(EDGE_HEADER) === "1") return next();
   if (canonical) {
     url.hostname = canonical;
     url.protocol = "https:";
