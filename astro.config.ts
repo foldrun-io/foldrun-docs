@@ -13,7 +13,7 @@ import tailwind from "@tailwindcss/vite";
 import { docLinks } from "./src/lib/doc-links.ts";
 import { headingIds } from "./src/lib/heading-ids.ts";
 import { brandWords } from "./src/lib/brand.ts";
-import { DOCS_URL } from "./src/lib/site.ts";
+import { DOCS_URL, SITE_URL, APP_URL } from "./src/lib/site.ts";
 
 export default defineConfig({
   site: DOCS_URL,
@@ -22,7 +22,7 @@ export default defineConfig({
     // [[scaling-adr]] in a doc becomes a link to that doc. See doc-links.ts.
     // Headings: GitHub's slug, a "/" read as "-" so checks#config-x resolves.
     // See heading-ids.ts. The brand's name in prose: see brand.ts.
-    processor: satteri({ mdastPlugins: [docLinks(), brandWords()], hastPlugins: [headingIds()] }),
+    processor: satteri({ mdastPlugins: [docLinks(), brandWords({ site: SITE_URL, app: APP_URL, docs: DOCS_URL })], hastPlugins: [headingIds()] }),
     shikiConfig: { themes: { light: "github-light", dark: "github-dark-default" } },
   },
   vite: { plugins: [tailwind()] },

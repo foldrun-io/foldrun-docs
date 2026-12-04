@@ -37,11 +37,15 @@ function commandWords(): string[] {
   return [...words].sort((a, b) => b.length - a.length);
 }
 const VERBS = commandWords().join("|");
-const WORD = new RegExp(`(?<![\\w./@:\`-])[Ff]oldrun(?!\\.[A-Za-z]|[\\w@/\`-]${VERBS ? `| (?:${VERBS})\\b` : ""})`, "g");
+const NOT_PART = "(?<![\\w./@:`-])";
+const NOT_HOST = "(?!\\.[A-Za-z]|[\\w@/`-])";
+// After an article it names the product, never a command ("A foldrun account").
+const AFTER_ARTICLE = new RegExp(`(?<=\\b(?:[Aa]n?|[Tt]he) )${NOT_PART}[Ff]oldrun${NOT_HOST}`, "g");
+const WORD = new RegExp(`${NOT_PART}[Ff]oldrun(?!\\.[A-Za-z]|[\\w@/\`-]${VERBS ? `| (?:${VERBS})\\b` : ""})`, "g");
 
 /** Text with the brand's name in place of "foldrun". */
 export function brandText(text: string, name: string = BRAND_NAME): string {
-  return name === "foldrun" ? text : text.replace(WORD, name);
+  return name === "foldrun" ? text : text.replace(AFTER_ARTICLE, name).replace(WORD, name);
 }
 
 /** A heading's text as written, for its anchor: no doc's heading says
@@ -51,16 +55,29 @@ export function unbrandText(text: string): string {
   return BRAND === "foldrun" ? text : text.replaceAll(BRAND_NAME, "foldrun");
 }
 
-/** foldrun's own pages a doc links to, and where the brand has the same page. */
-const BRAND_LINKS: [RegExp, string][] = [
-  [/^https:\/\/foldrun\.io\/(pricing|features|about|privacy|terms)(\/?)(.*)$/, "https://cloudagent.ir/en/$1/$3"],
-  [/^https:\/\/foldrun\.io\/?$/, "https://cloudagent.ir/en"],
-  [/^https:\/\/dash\.foldrun\.io/, "https://dash.cloudagent.ir"],
-  [/^https:\/\/docs\.foldrun\.io/, "https://docs.cloudagent.ir"],
-];
+/** The brand's own origins, from the build's settings (src/lib/site.ts). */
+export interface BrandOrigins { site: string; app: string; docs: string }
+
+/** foldrun.io's pages the brand's site has too. */
+const SITE_PAGES = new Set(["pricing", "features", "about", "privacy", "terms"]);
+
+/** A link to foldrun's own site, dashboard or docs, pointed at the brand's;
+ *  anything else (another host, a page the brand has not) is left alone. */
+export function brandUrl(url: string, o: BrandOrigins): string {
+  let u: URL;
+  try { u = new URL(url); } catch { return url; }
+  if (u.protocol !== "https:" || u.port) return url;
+  const rest = `${u.search}${u.hash}`;
+  if (u.hostname === "dash.foldrun.io") return `${o.app}${u.pathname === "/" ? "" : u.pathname}${rest}`;
+  if (u.hostname === "docs.foldrun.io") return `${o.docs}${u.pathname === "/" ? "" : u.pathname}${rest}`;
+  if (u.hostname !== "foldrun.io") return url;
+  if (u.pathname === "/" || u.pathname === "") return `${o.site}${rest}`;
+  const page = /^\/([a-z-]+)\/?$/.exec(u.pathname)?.[1];
+  return page && SITE_PAGES.has(page) ? `${o.site}/${page}/${rest}` : url;
+}
 
 /** The same in rendered prose: only `text` nodes, so code and links' targets keep "foldrun". */
-export function brandWords(name: string = BRAND_NAME): MdastPluginDefinition {
+export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME): MdastPluginDefinition {
   return {
     name: "foldrun-brand-words",
     text(node, ctx) {
@@ -70,9 +87,8 @@ export function brandWords(name: string = BRAND_NAME): MdastPluginDefinition {
     },
     link(node, ctx) {
       if (name === "foldrun") return;
-      for (const [from, to] of BRAND_LINKS) {
-        if (from.test(node.url)) return ctx.setProperty(node, "url", node.url.replace(from, to));
-      }
+      const url = brandUrl(node.url, origins);
+      if (url !== node.url) ctx.setProperty(node, "url", url);
     },
   };
 }
