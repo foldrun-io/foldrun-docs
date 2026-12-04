@@ -40,7 +40,7 @@ const VERBS = commandWords().join("|");
 const NOT_PART = "(?<![\\w./@:`-])";
 const NOT_HOST = "(?!\\.[A-Za-z]|[\\w@/`-])";
 // After an article it names the product, never a command ("A foldrun account").
-const AFTER_ARTICLE = new RegExp(`(?<=\\b(?:[Aa]n?|[Tt]he) )${NOT_PART}[Ff]oldrun${NOT_HOST}`, "g");
+const AFTER_ARTICLE = new RegExp(`(?<=\\b(?:[Aa]n?|[Tt]he)\\s+)${NOT_PART}[Ff]oldrun${NOT_HOST}`, "g");
 const WORD = new RegExp(`${NOT_PART}[Ff]oldrun(?!\\.[A-Za-z]|[\\w@/\`-]${VERBS ? `| (?:${VERBS})\\b` : ""})`, "g");
 
 /** Text with the brand's name in place of "foldrun". */
@@ -64,6 +64,8 @@ const SITE_PAGES = new Set(["pricing", "features", "about", "privacy", "terms"])
 /** A link to foldrun's own site, dashboard or docs, pointed at the brand's;
  *  anything else (another host, a page the brand has not) is left alone. */
 export function brandUrl(url: string, o: BrandOrigins): string {
+  const trim = (x: string) => x.replace(/\/+$/, "");
+  o = { site: trim(o.site), app: trim(o.app), docs: trim(o.docs) };
   let u: URL;
   try { u = new URL(url); } catch { return url; }
   if (u.protocol !== "https:" || u.port) return url;
