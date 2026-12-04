@@ -26,7 +26,7 @@ When an agent's cap and the flow's both apply to one step, the tighter one
 wins, and the step's error says which line set it: `budget: in the flow
 file` or `budget: on the writer agent`.
 | **runs at once** | `concurrency: 3` in the account's `AGENTS.md`, or Settings → Policies → Governance | the fourth run waits its turn in the queue — never refused, only later. Empty means the install's share (`FOLDRUN_ACCOUNT_CONCURRENCY`), or no cap. Your own number can lower that, never raise it. On foldrun's hosted platform, with [plan limits](#plan-limits) switched on, the plan's runs at once is the ceiling; before that a ceiling on runs driven together guards against a loop gone wrong |
-| **the queue lane** | the plan's lane (`high` \| `normal` \| `low`); `priority: low` in the account's `AGENTS.md` lowers it, and `high` there counts only with a plan that gives it | when slots are short, accounts take turns, weighted by lane — high 3, normal 2, low 1: every account's first run goes before anyone's second, a fast lane takes three turns to a slow lane's one and never all of them, an account with runs going waits behind one with none, and a run that has waited ten minutes moves up a turn. A flow's own `priority:` orders runs within that. The cap above still holds |
+| **the queue lane** | the plan's lane (`high` \| `normal` \| `low`; with [plan limits](#plan-limits) on, the plan's fast lane is `high` and every other plan's `normal`); `priority: low` in the account's `AGENTS.md` lowers it, and `high` there counts only with a plan that gives it | when slots are short, accounts take turns, weighted by lane — high 3, normal 2, low 1: every account's first run goes before anyone's second, a fast lane takes three turns to a slow lane's one and never all of them, an account with runs going waits behind one with none, and a run that has waited ten minutes moves up a turn. A flow's own `priority:` orders runs within that. The cap above still holds |
 | **compute at once** | the plan's cores, GiB and disk (below); `compute: { vcpu: 4, memory: 8Gi, disk: 40Gi }` in the account's `AGENTS.md`, or Settings → Policies → Governance, lowers it — and a project's and a flow's `compute:` narrow it further ([four levels](#compute-at-four-levels)) | what all the account's running steps may hold together — each step's cores, memory and disk, its `size:` class's or its own `resources:` ([agents](agents#resources--your-own-numbers)). A step that would pass it waits to start, like a full node — `room: waiting to start — 6 of this account's 8 GiB is held by its running steps…` — and starts in turn when one of the account's steps ends ([waiting for room](#waiting-for-room)). A step that **alone** is bigger than the pool, or than the plan's most for one step, fails at once with that message: no step finishing would make room. Without a plan, the install's `FOLDRUN_ACCOUNT_VCPU` / `FOLDRUN_ACCOUNT_MEMORY_GIB` / `FOLDRUN_ACCOUNT_DISK_GIB`, or no cap. Your own number can lower it, never raise it. `foldrun usage compute` shows the pool and what is held now. Enforced on the hosted platform and any k8s install; a self-hosted Docker install caps each step at its class but not the pool |
 | **room to start** | the install's `FOLDRUN_RUN_MEMORY_GIB`, `FOLDRUN_RUN_DISK_GIB` and `FOLDRUN_ACCOUNT_PODS` | a step whose sandbox would not fit, or whose account already has its most sandboxes running, waits to start — `room: waiting to start — …` on its trail — instead of failing. The wait is not billed and has no time limit; the run page's start-up chip shows it as `room` ([waiting for room](#waiting-for-room)) |
 
@@ -375,9 +375,9 @@ are written the same way everywhere: `$1,234.56`, and `−$1.20` below zero.
 Each subscription size also sets how much an account may run at once. An
 account with no subscription has Starter's limits. Once the platform's
 operator switches [plan limits](#plan-limits) on, the plan's compute at once
-and one sandbox's most are those figures instead (`foldrun account limits`);
-disk, projects waiting and the lane stay as below until their own limits
-are built:
+and one sandbox's most are those figures instead, and so is the queue lane
+(`foldrun account limits`); disk and projects waiting stay as below until
+their own limits are built:
 
 | size | compute at once | one step, at most | projects | runs waiting | queue lane |
 |---|---|---|---|---|---|
@@ -485,6 +485,8 @@ limited and every figure reads "not set".
 | **cloud browsers at once** | cloud browser calls with no run behind them (`web_browse` on `/v1/messages`, `POST /v1/browse`, koder's cloud browser) running together; one past it waits for a browser inside its start allowance, and up to two more may wait in line behind them. A browser a run opens is that run's |
 | **vCPU and memory at once** | what all the account's running steps (and code jobs) hold together, by the size each was given; a step past it [waits for room](#waiting-for-room), never fails |
 | **vCPU and memory in one sandbox** | the most one sandbox may hold; a step asking for more fails at once, naming the plan, since waiting could never make room |
+| **one run, active at most** | how long one run may be active, from when a worker first picks it up; time it spends parked — waiting for an approval, a `wait:`, or room to start once it has given its place back — is not counted; a step that waits with its sandbox open (an agent asking you mid-step) is. Past it the run is stopped as if you had stopped it: its running step's sandbox ends, nothing after it starts, and it is settled like any stopped run. The figure is fixed when the run first starts |
+| **fast queue lane** | whether the account's runs take the fast lane (`high`) when slots are short, three turns to a normal lane's two ([the queue lane](#four-caps)); nothing is refused either way |
 
 An account with no plan (wallet only) has the smallest figures. A plan
 whose renewal is being retried (up to three days past its period) keeps its
@@ -509,7 +511,8 @@ flow, order keep firing and the rest wait (their trigger log says why);
 fires closer than the shortest schedule are skipped, never made up later.
 A flow published over A2A on a plan without it takes no new task; tasks
 running finish and its card stays readable. Runs already going always
-finish.
+finish: a run keeps the active time it started with, and a run queued
+before the move takes the new plan's when it starts.
 
 **The "at once" limits make work wait, never fail.** Past runs, cloud
 koder sessions or browsers at once, nothing is refused: the new one keeps
