@@ -37,7 +37,7 @@ const footer = {
 };
 ---
 
-<BaseLayout title={title} description={description} siteUrl={DOCS_URL} signupApi={SIGNUP_API} signupUrl={signUp} pricingUrl={`${SITE_URL}/pricing/`} siteName={BRAND_NAME}>
+<BaseLayout title={title} description={description} siteUrl={DOCS_URL} signupApi={CA ? undefined : SIGNUP_API /* CloudAgent: prod API does not list docs.cloudagent.ir as an origin yet, so no check; the button is a plain link */} signupUrl={signUp} pricingUrl={`${SITE_URL}/pricing/`} siteName={BRAND_NAME}>
   {CA && <link slot="head" rel="icon" href="/cloudagent/favicon.svg" type="image/svg+xml" />}
   {CA ? (
     <Header slot="header" {...header}><BrandMark slot="logo" suffix="docs" /></Header>
