@@ -7,7 +7,10 @@
 import BaseLayout from "@foldrun/ui/layouts/BaseLayout.astro";
 import Header from "@foldrun/ui/components/Header.astro";
 import Footer from "@foldrun/ui/components/Footer.astro";
+import BrandMark from "../components/BrandMark.astro";
 import { DOCS_URL, SITE_URL, signIn, signUp, SIGNUP_API, STATUS_API, CONTACT, NAV, FOOTER } from "../lib/site.ts";
+import { BRAND, BRAND_NAME } from "../lib/brand.ts";
+const CA = BRAND === "cloudagent";
 
 interface Props {
   title: string;
@@ -15,24 +18,36 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+// Each brand renders its own header and footer: a logo slot written behind a
+// condition still counts as filled, and foldrun's mark would vanish.
+const header = {
+  suffix: "docs",
+  name: BRAND_NAME,
+  width: "wide" as const,
+  nav: NAV,
+  actions: [{ href: signIn, label: "Sign in", variant: "outline" as const }, { href: signUp, label: "Get started", signup: "primary" }],
+};
+const footer = {
+  width: "wide" as const,
+  columns: FOOTER,
+  notes: CA ? [`© ${new Date().getFullYear()} ${BRAND_NAME}`] : [`© ${new Date().getFullYear()} foldrun`, "Built in Australia"],
+  contact: CONTACT,
+  statusApi: STATUS_API,
+  statusHref: CA ? undefined : `${SITE_URL}/status/`,
+};
 ---
 
-<BaseLayout title={title} description={description} siteUrl={DOCS_URL} signupApi={SIGNUP_API} signupUrl={signUp} pricingUrl={`${SITE_URL}/pricing/`}>
-  <Header
-    slot="header"
-    suffix="docs"
-    width="wide"
-    nav={NAV}
-    actions={[{ href: signIn, label: "Sign in", variant: "outline" }, { href: signUp, label: "Get started", signup: "primary" }]}
-  />
+<BaseLayout title={title} description={description} siteUrl={DOCS_URL} signupApi={SIGNUP_API} signupUrl={signUp} pricingUrl={`${SITE_URL}/pricing/`} siteName={BRAND_NAME}>
+  {CA && <link slot="head" rel="icon" href="/cloudagent/favicon.svg" type="image/svg+xml" />}
+  {CA ? (
+    <Header slot="header" {...header}><BrandMark slot="logo" suffix="docs" /></Header>
+  ) : (
+    <Header slot="header" {...header} />
+  )}
   <slot />
-  <Footer
-    slot="footer"
-    width="wide"
-    columns={FOOTER}
-    notes={[`© ${new Date().getFullYear()} foldrun`, "Built in Australia"]}
-    contact={CONTACT}
-    statusApi={STATUS_API}
-    statusHref={`${SITE_URL}/status/`}
-  />
+  {CA ? (
+    <Footer slot="footer" {...footer}><BrandMark slot="logo" mark /></Footer>
+  ) : (
+    <Footer slot="footer" {...footer} />
+  )}
 </BaseLayout>

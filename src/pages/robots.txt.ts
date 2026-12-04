@@ -8,10 +8,11 @@
 import type { APIRoute } from "astro";
 import { DOCS_URL, APP_HOST } from "../lib/site.ts";
 
-const PROD_ORIGIN = "https://docs.foldrun.io";
+/** Each brand's production docs (src/lib/brand.ts). */
+const PROD_ORIGINS = ["https://docs.foldrun.io", "https://docs.cloudagent.ir"];
 
 export const GET: APIRoute = () => {
-  const isProd = DOCS_URL === PROD_ORIGIN;
+  const isProd = PROD_ORIGINS.includes(DOCS_URL);
   const body = isProd
     ? [
         "# The docs are the surface a first-time reader finds, so they are",
