@@ -23,5 +23,7 @@ const branded = (g: DocGroup): DocGroup => ({ ...g, title: brandText(g.title), b
 export { allDocs, type DocGroup };
 export const GROUPS: DocGroup[] = INDEX_GROUPS.map(branded);
 export const groupedDocs = (): DocGroup[] => indexGroupedDocs().map(branded);
-export const docTitle = (raw: string, slug: string): string => brandText(indexDocTitle(raw, slug));
-export const docSummary = (raw: string, limit?: number): string => brandText(indexDocSummary(raw, limit));
+// The markdown is branded before the index reads it: a summary strips
+// backticks, and "`foldrun` needs no account" must keep the command's name.
+export const docTitle = (raw: string, slug: string): string => indexDocTitle(brandText(raw), slug);
+export const docSummary = (raw: string, limit?: number): string => indexDocSummary(brandText(raw), limit);

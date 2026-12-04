@@ -7,8 +7,14 @@
 // .pages.dev) and dev (docs.foldrun.dev) keep serving — that is what they
 // are for — but with a header that keeps them out of every index.
 
-const CANONICAL = "docs.foldrun.io";
-const PRODUCTION_ALIAS = "foldrun-docs-f24.pages.dev";
+// Two Pages projects build this repo: foldrun's, and CloudAgent's
+// (PUBLIC_BRAND=cloudagent, docs.cloudagent.ir). Each production alias
+// redirects to its own domain; both domains are indexed.
+const ALIASES: Record<string, string> = {
+  "foldrun-docs-f24.pages.dev": "docs.foldrun.io",
+  "cloudagent-docs.pages.dev": "docs.cloudagent.ir",
+};
+const CANONICAL = new Set(Object.values(ALIASES));
 
 // The shape of a Pages Function's context, spelled out here rather than
 // pulled from @cloudflare/workers-types: two fields are all this uses.
@@ -16,15 +22,16 @@ type Context = { request: Request; next: () => Promise<Response> };
 
 export const onRequest = async ({ request, next }: Context): Promise<Response> => {
   const url = new URL(request.url);
-  if (url.hostname === PRODUCTION_ALIAS) {
-    url.hostname = CANONICAL;
+  const canonical = ALIASES[url.hostname];
+  if (canonical) {
+    url.hostname = canonical;
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
   }
   const res = await next();
   // Anything but the real domain: branch previews and dev (docs.foldrun.dev,
   // 23 Nov 2026 — the foldrun.dev zone also sets this header on every name).
-  if (url.hostname !== CANONICAL) {
+  if (!CANONICAL.has(url.hostname)) {
     const out = new Response(res.body, res);
     out.headers.set("X-Robots-Tag", "noindex, nofollow");
     return out;
