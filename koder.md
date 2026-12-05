@@ -47,7 +47,10 @@ ticked so Enter keeps it, and the first time in a folder which project:
      files. Up to 50 MB a command and 200 MB for each agent's turn (a sub-agent has its own); where the files could
      not be read back as lines (a line over 2,000 characters, NUL bytes, the
      limit reached), the agent gets the start and the end as before, and is
-     told where the files are. **Your
+     told where the files are. A command run outside the sandbox
+     (`bash_outside`) and a sub-agent working on its own copy keep the start
+     and the end only; between turns a conversation keeps up to 400 MB, the oldest
+     turns' output going first. **Your
      sign-in pays:** koder calls models only through your `foldrun login`,
      paid by your plan's allowance and, past it, your wallet (pay as you go).
      No key is made for the computer, asked for, or brought. The sign-in
