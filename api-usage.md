@@ -207,7 +207,7 @@ the same fields beside one string:
 On the API host a few refusals come before the platform reads your
 account — an unknown path, a dashboard-only route, a body over the host's
 limit — and those <!-- brand: foldrun( -->follow the `Foldrun-Version` header alone: send it to keep
-the older body there too<!-- brand: ) cloudagent: answer in the current version's body -->. The model routes (`/v1/…`) answer in Anthropic's
+the older body there too<!-- brand: ) cloudagent: answer in the body of the version the request names, not the account's pin (the current one when it names none) -->. The model routes (`/v1/…`) answer in Anthropic's
 body whatever version is sent.
 
 | Status | `error.type` | Means |
