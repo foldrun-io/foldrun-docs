@@ -6,6 +6,7 @@
 
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { BRAND } from "./lib/brand.ts";
 
 export const collections = {
   docs: defineCollection({
@@ -13,6 +14,15 @@ export const collections = {
     // not pages and have no frontmatter to load. README.md is about building
     // this project, for GitHub; index.ts leaves it out of every list, and
     // without this it was still built as a page and put in the sitemap.
-    loader: glob({ pattern: ["*.md", "!README.md"], base: "." }),
+    // brands/<brand>/*.md: pages for one brand's docs site alone (the first is
+    // brands/cloudagent/claude-code.md, owner 6 Dec 2026; Claude Code through
+    // the platform is never in foldrun.io's docs, owner 11 Nov 2026). Kept out
+    // of the root on purpose: the dashboard, the CLI's copy and the assistant
+    // read only the root's *.md, so nothing else can ever list them.
+    loader: glob({
+      pattern: ["*.md", "!README.md", ...(BRAND === "foldrun" ? [] : [`brands/${BRAND}/*.md`])],
+      base: ".",
+      generateId: ({ entry }) => entry.replace(/^brands\/[^/]+\//, "").replace(/\.md$/, "").toLowerCase(),
+    }),
   }),
 };
