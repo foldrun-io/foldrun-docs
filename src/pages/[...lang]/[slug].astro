@@ -1,0 +1,79 @@
+---
+// One doc, rendered from the repo's own markdown, in each language the build
+// serves (src/i18n/i18n.ts).
+//
+// Same files, same words, no second copy to drift — and no server: every doc
+// is a static page, so this is the surface search engines and a first-time
+// reader see without an account existing.
+//
+// English is the root's *.md (and brands/<brand>/*.md). A Persian page is
+// brands/<brand>/fa/<slug>.md; where a doc has none, its Persian address
+// sends the reader to the English page (old links to it keep working).
+
+import Docs from "../../layouts/Docs.astro";
+import Prose from "@foldrun/ui/components/Prose.astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { docTitle, docSummary } from "../../lib/docs.ts";
+import { shown } from "../../lib/nav-groups.ts";
+import { BRAND_NAME } from "../../lib/brand.ts";
+import { LANGS, strings, fill, langParam, docHref, otherLang, type Lang } from "../../i18n/i18n.ts";
+
+type Entry = CollectionEntry<"docs"> | CollectionEntry<"fa">;
+type PageProps = { lang: Lang; entry: Entry; slug: string; hasOther: boolean; moved?: string };
+
+export async function getStaticPaths() {
+  // Withheld docs get no page (nav-groups.ts, shown).
+  const english = (await getCollection("docs")).filter(shown);
+  const persian = LANGS.includes("fa") ? (await getCollection("fa")).filter(shown) : [];
+  const faSlugs = new Set(persian.map((e) => e.id));
+  const enSlugs = new Set(english.map((e) => e.id));
+  const paths: { params: { lang?: string; slug: string }; props: PageProps }[] = [];
+  for (const lang of LANGS) {
+    if (lang === "en") {
+      for (const entry of english) paths.push({ params: { lang: langParam("en"), slug: entry.id }, props: { lang, entry, slug: entry.id, hasOther: faSlugs.has(entry.id) } });
+    } else {
+      for (const entry of persian) paths.push({ params: { lang: langParam(lang), slug: entry.id }, props: { lang, entry, slug: entry.id, hasOther: enSlugs.has(entry.id) } });
+      for (const entry of english.filter((e) => !faSlugs.has(e.id)))
+        paths.push({ params: { lang: langParam(lang), slug: entry.id }, props: { lang, entry, slug: entry.id, hasOther: true, moved: docHref("en", entry.id) } });
+    }
+  }
+  return paths;
+}
+
+const { lang, entry, slug, hasOther, moved } = Astro.props as PageProps;
+const raw = entry.body ?? "";
+const title = docTitle(raw, slug);
+const summary = docSummary(raw);
+const other = otherLang(lang);
+const alternate = other && hasOther ? docHref(other, slug) : undefined;
+const t = strings(lang);
+// Astro's own heading list — the outline in the sidebar cannot disagree with
+// the page, because it is not a second parse of the same markdown.
+const { Content, headings } = moved ? { Content: null, headings: [] } : await render(entry);
+---
+
+{moved ? (
+  <html lang={lang} dir={lang === "fa" ? "rtl" : undefined}>
+    <head>
+      <meta charset="utf-8" />
+      <meta name="robots" content="noindex" />
+      <!-- The script keeps a bookmarked #section; the refresh is for a browser without scripts. -->
+      <script is:inline define:vars={{ moved }}>location.replace(moved + location.hash);</script>
+      <meta http-equiv="refresh" content={`1; url=${moved}`} />
+      <link rel="canonical" href={moved} />
+      <title>{fill(t.moved.title, { title, name: BRAND_NAME })}</title>
+    </head>
+    <body>
+      <p>{t.moved.body} <a href={moved}>{t.moved.link}</a></p>
+    </body>
+  </html>
+) : (
+  <Docs title={fill(t.docs.pageTitle, { title, name: BRAND_NAME })} description={summary} slug={slug} headings={headings} lang={lang} alternate={alternate}>
+    <!-- The markdown's own H1 is the page heading. Rendering `title` here too
+         would print it twice; the dashboard strips the H1 instead, which it
+         can do because it renders from the raw string. -->
+    <article class="max-w-3xl">
+      <Prose>{Content && <Content />}</Prose>
+    </article>
+  </Docs>
+)}

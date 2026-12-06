@@ -8,6 +8,7 @@
 // project sets the same since 13 Nov 2026).
 
 import { BRAND } from "./brand.ts";
+import { strings, docHref, type Lang } from "../i18n/i18n.ts";
 
 const CA = BRAND === "cloudagent";
 export const DOCS_URL = import.meta.env.PUBLIC_DOCS_URL ?? (CA ? "https://docs.cloudagent.ir" : "https://docs.foldrun.io");
@@ -31,55 +32,65 @@ export const SIGNUP_API = `${API_URL}/signup`;
 export const STATUS_API = import.meta.env.PUBLIC_STATUS_API ?? `${API_URL}/status`;
 export const CONTACT = "hello@foldrun.io";
 
-/** The header: a few doc entry points, then the way back to foldrun.io. */
-export const NAV = [
-  { href: "/getting-started/", label: "Getting started" },
-  { href: "/flows/", label: "Flows" },
-  { href: "/cli/", label: "CLI" },
-  { href: "/api/", label: "API" },
-  { href: SITE_URL, label: CA ? "cloudagent.ir" : "foldrun.io" },
-];
+/** The brand's own site in a language: CloudAgent's Persian pages are at
+ *  cloudagent.ir, its English ones under /en (SITE_URL). */
+export function siteUrl(lang: Lang): string {
+  return CA && lang === "fa" ? SITE_URL.replace(/\/en\/?$/, "") : SITE_URL;
+}
+
+/** The header: a few doc entry points, then the way back to the brand's site. */
+export function nav(lang: Lang) {
+  const t = strings(lang).nav, d = (slug: string) => docHref(lang, slug);
+  return [
+    { href: d("getting-started"), label: t.gettingStarted },
+    { href: d("flows"), label: t.flows },
+    { href: d("cli"), label: t.cli },
+    { href: d("api"), label: t.api },
+    { href: siteUrl(lang), label: CA ? "cloudagent.ir" : "foldrun.io" },
+  ];
+}
 
 /** Pages only foldrun.io has; CloudAgent's site does not, so its footer leaves them out. */
 const FOLDRUN_ONLY = ["/changelog/", "/status/", "/blog/", "/security/", "/subprocessors/"];
-const FOOTER_ALL = [
-  {
-    title: "Docs",
-    links: [
-      { href: "/getting-started/", label: "Getting started" },
-      { href: "/how-it-works/", label: "How it works" },
-      { href: "/cli/", label: "CLI reference" },
-      { href: "/api/", label: "API reference" },
-    ],
-  },
-  {
-    title: "Product",
-    links: [
-      { href: `${SITE_URL}/features/`, label: "Features" },
-      { href: `${SITE_URL}/pricing/`, label: "Pricing" },
-      { href: `${SITE_URL}/changelog/`, label: "Changelog" },
-      { href: `${SITE_URL}/status/`, label: "Status" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { href: `${SITE_URL}/about/`, label: "About" },
-      { href: `${SITE_URL}/blog/`, label: "Blog" },
-      { href: `${SITE_URL}/security/`, label: "Security" },
-      { href: `mailto:${CONTACT}`, label: "Contact" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { href: `${SITE_URL}/privacy/`, label: "Privacy" },
-      { href: `${SITE_URL}/terms/`, label: "Terms" },
-      { href: `${SITE_URL}/subprocessors/`, label: "Subprocessors" },
-    ],
-  },
-];
 
-export const FOOTER = CA
-  ? FOOTER_ALL.map((c) => ({ ...c, links: c.links.filter((l) => !FOLDRUN_ONLY.some((p) => l.href.endsWith(p))) }))
-  : FOOTER_ALL;
+export function footer(lang: Lang) {
+  const t = strings(lang).footer, d = (slug: string) => docHref(lang, slug), site = siteUrl(lang);
+  const all = [
+    {
+      title: t.docs,
+      links: [
+        { href: d("getting-started"), label: t.gettingStarted },
+        { href: d("how-it-works"), label: t.howItWorks },
+        { href: d("cli"), label: t.cliReference },
+        { href: d("api"), label: t.apiReference },
+      ],
+    },
+    {
+      title: t.product,
+      links: [
+        { href: `${site}/features/`, label: t.features },
+        { href: `${site}/pricing/`, label: t.pricing },
+        { href: `${site}/changelog/`, label: t.changelog },
+        { href: `${site}/status/`, label: t.status },
+      ],
+    },
+    {
+      title: t.company,
+      links: [
+        { href: `${site}/about/`, label: t.about },
+        { href: `${site}/blog/`, label: t.blog },
+        { href: `${site}/security/`, label: t.security },
+        { href: `mailto:${CONTACT}`, label: t.contact },
+      ],
+    },
+    {
+      title: t.legal,
+      links: [
+        { href: `${site}/privacy/`, label: t.privacy },
+        { href: `${site}/terms/`, label: t.terms },
+        { href: `${site}/subprocessors/`, label: t.subprocessors },
+      ],
+    },
+  ];
+  return CA ? all.map((c) => ({ ...c, links: c.links.filter((l) => !FOLDRUN_ONLY.some((p) => l.href.endsWith(p))) })) : all;
+}

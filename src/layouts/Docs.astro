@@ -17,8 +17,8 @@ import Icon from "@foldrun/ui/components/Icon.astro";
 import DocsNav from "../components/DocsNav.astro";
 import DocsToc from "../components/DocsToc.astro";
 import PrevNext from "../components/PrevNext.astro";
-import { groupedDocs, docTitle } from "../lib/docs.ts";
-import { getCollection } from "astro:content";
+import { navGroups } from "../lib/nav-groups.ts";
+import { strings, docHref, DEFAULT_LANG, type Lang } from "../i18n/i18n.ts";
 
 interface Props {
   title: string;
@@ -27,20 +27,14 @@ interface Props {
   slug?: string;
   /** Astro's own heading list, so the outline cannot disagree with the page. */
   headings?: { depth: number; slug: string; text: string }[];
+  lang?: Lang;
+  /** The same page in the other language (Page.astro). */
+  alternate?: string;
 }
 
-const { title, description, slug, headings = [] } = Astro.props;
-
-const entries = await getCollection("docs");
-const bySlug = new Map(entries.map((e) => [e.id, e]));
-const groups = groupedDocs()
-  .map((g) => ({
-    ...g,
-    docs: g.slugs
-      .filter((s) => bySlug.has(s))
-      .map((s) => ({ slug: s, title: docTitle(bySlug.get(s)!.body ?? "", s) })),
-  }))
-  .filter((g) => g.docs.length);
+const { title, description, slug, headings = [], lang = DEFAULT_LANG, alternate } = Astro.props;
+const t = strings(lang).docs;
+const groups = await navGroups(lang);
 
 // Reading order is the sidebar's order, so "next" means the next thing a
 // person would read rather than the next file alphabetically.
@@ -55,55 +49,57 @@ const group = groups.find((g) => g.docs.some((d) => d.slug === slug));
 const outline = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<Page title={title} description={description}>
+<Page title={title} description={description} lang={lang} alternate={alternate}>
   <div class="container-wide flex gap-10 py-10 lg:py-12">
     <!-- Left: every doc, always. Sticky below the header on wide screens; on
          phones a disclosure, where a permanent tree costs more room than it
          gives. -->
-    <nav aria-label="Docs" class="hidden w-56 shrink-0 lg:block">
-      <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-8 pr-2">
-        <DocsNav groups={groups} current={slug} />
+    <nav aria-label={t.sidebar} class="hidden w-56 shrink-0 lg:block">
+      <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-8 pe-2">
+        <DocsNav groups={groups} current={slug} lang={lang} />
       </div>
     </nav>
 
     <div class="min-w-0 flex-1">
       <Disclosure id="browse-docs" class="mb-8 rounded-xl border bg-surface lg:hidden" buttonClass="px-4 py-3 text-sm font-medium" panelClass="border-t px-4 pt-1 pb-4">
-        <Fragment slot="summary">Browse docs <Icon name="chevron-down" class="size-4 text-fg-muted transition-transform group-aria-expanded:rotate-180" /></Fragment>
-        <DocsNav groups={groups} current={slug} />
+        <Fragment slot="summary">{t.browse}{" "}<Icon name="chevron-down" class="size-4 text-fg-muted transition-transform group-aria-expanded:rotate-180" /></Fragment>
+        <DocsNav groups={groups} current={slug} lang={lang} />
       </Disclosure>
 
       {slug && (
         <p class="mb-6 flex items-center gap-2 text-sm text-fg-muted">
-          <a href="/" class="transition-colors hover:text-fg">Docs</a>
-          {group && <Icon name="arrow-right" class="size-3 text-fg-subtle" />}
+          <a href={docHref(lang)} class="transition-colors hover:text-fg">{t.crumb}</a>
+          {group && <Icon name="arrow-right"class="size-3 text-fg-subtle" />}
           {group && <span>{group.title}</span>}
         </p>
       )}
 
       <slot />
+      <span hidden data-anchor-label={t.anchor}></span>
 
       <script>
         // Astro gives every heading an id; this turns each one into something
-        // a reader can copy a link to.
+        // a reader can copy a link to. Its label is the page's language (data-anchor-label).
+        const label = document.querySelector<HTMLElement>("[data-anchor-label]")?.dataset.anchorLabel ?? "";
         for (const h of document.querySelectorAll(".prose h2[id], .prose h3[id]")) {
           const a = document.createElement("a");
           a.className = "anchor";
           a.href = "#" + h.id;
-          a.setAttribute("aria-label", "Link to this section");
+          a.setAttribute("aria-label", label);
           a.textContent = "#";
           h.prepend(a);
         }
       </script>
 
-      <PrevNext prev={prev} next={next} />
+      <PrevNext prev={prev} next={next} lang={lang} />
     </div>
 
     <!-- Right: the current page's own shape. Only where there is room for it
          and something to show — a two-heading outline is a distraction. -->
     {outline.length > 2 && (
-      <aside aria-label="On this page" class="hidden w-52 shrink-0 xl:block">
+      <aside aria-label={t.onThisPage} class="hidden w-52 shrink-0 xl:block">
         <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-8">
-          <DocsToc headings={outline} />
+          <DocsToc headings={outline} lang={lang} />
         </div>
       </aside>
     )}

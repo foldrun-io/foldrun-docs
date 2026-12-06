@@ -25,4 +25,15 @@ export const collections = {
       generateId: ({ entry }) => entry.replace(/^brands\/[^/]+\//, "").replace(/\.md$/, "").toLowerCase(),
     }),
   }),
+  // A doc's Persian page, for a brand whose docs are Persian first
+  // (docs.cloudagent.ir, owner 6 Dec 2026): brands/<brand>/fa/<slug>.md, the
+  // same slug as the English doc it translates. src/i18n/i18n.ts serves it.
+  fa: defineCollection({
+    loader: glob({
+      // foldrun's build loads CloudAgent's too (an empty pattern warns) and never serves it: LANGS is English only.
+      pattern: `brands/${BRAND === "foldrun" ? "cloudagent" : BRAND}/fa/*.md`,
+      base: ".",
+      generateId: ({ entry }) => entry.replace(/^brands\/[^/]+\/fa\//, "").replace(/\.md$/, "").toLowerCase(),
+    }),
+  }),
 };
