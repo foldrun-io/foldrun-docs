@@ -278,7 +278,14 @@ export function brandUrl(url: string, o: BrandOrigins): string {
 const ONLY_FOLDRUN = /^<!--\s*brand:\s*foldrun\s*-->$/;
 const END = /^<!--\s*\/brand\s*-->$/;
 const ONLY_CLOUDAGENT = /^<!--\s*brand:\s*cloudagent\s*\n([\s\S]*?)\n?\s*-->$/;
-const MARKER = /^<!--\s*(?:brand:\s*(?:foldrun|cloudagent|keep)\b[\s\S]*|\/brand\s*)-->$/;
+const MARKER = /^<!--\s*(?:brand:\s*(?:foldrun|cloudagent|keep)\b[\s\S]*|brand:\s*\)[\s\S]*|\/brand\s*)-->$/;
+//   …<!-- brand: foldrun( -->words<!-- brand: ) cloudagent: other words -->…
+//                                  inside one paragraph, list item or table
+//                                  cell: the words between are foldrun's,
+//                                  "other words" CloudAgent's (`code` allowed;
+//                                  no "cloudagent:" part: nothing in their place).
+const OPEN = /^<!--\s*brand:\s*foldrun\(\s*-->$/;
+const CLOSE = /^<!--\s*brand:\s*\)\s*(?:cloudagent:\s*([\s\S]*?))?\s*-->$/;
 //   `foldrun`<!-- brand: keep -->  right after a code span: a value the
 //                                  platform sends or takes as it is (an
 //                                  enum value, a library id), kept on CloudAgent.
@@ -318,7 +325,16 @@ function cloudagentText(raw: string): string {
     .split(/\r?\n\r?\n/)
     .filter((chunk) => !/\S<!--\s*brand:\s*foldrun\s*-->/.test(chunk))
     .join("\n\n")
-    .replace(/<!--\s*brand:\s*cloudagent\s*\r?\n([\s\S]*?)\r?\n-->/g, (_, words: string) => fillFacts(words));
+    .replace(/<!--\s*brand:\s*cloudagent\s*\r?\n([\s\S]*?)\r?\n-->/g, (_, words: string) => fillFacts(words))
+    .replace(/<!--\s*brand:\s*foldrun\(\s*-->[\s\S]*?<!--\s*brand:\s*\)\s*(?:cloudagent:\s*([\s\S]*?))?\s*-->/g, (_, words = "") => fillFacts(words));
+}
+
+/** CloudAgent's words for an inline swap, as text and code spans. */
+function inlineWords(words: string): unknown[] {
+  return words
+    .split(/(`[^`]+`)/)
+    .filter(Boolean)
+    .map((part) => (part.startsWith("`") ? { type: "inlineCode", value: part.slice(1, -1) } : { type: "text", value: part }));
 }
 
 function brandMarkdownOnce(raw: string, name: string): string {
@@ -458,6 +474,21 @@ export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME): Md
           ctx.replaceNode(node, { raw: swapLinks(fillFacts(swap[1])), mdxExpressions: false });
           return;
         }
+        if (OPEN.test(v)) {
+          const parent = ctx.parent(node) as { children: readonly Node[] } | undefined;
+          const at = ctx.indexOf(node);
+          if (!parent || at === undefined) return;
+          let end = at + 1;
+          while (end < parent.children.length && !(parent.children[end].type === "html" && CLOSE.test((parent.children[end].value ?? "").trim()))) end++;
+          if (end >= parent.children.length) throw new Error("brand: a <!-- brand: foldrun( --> has no <!-- brand: ) --> after it in the same paragraph or cell");
+          const words = CLOSE.exec((parent.children[end].value ?? "").trim())![1] ?? "";
+          const close = parent.children[end];
+          for (const n of parent.children.slice(at, end)) ctx.removeNode(n);
+          if (words) ctx.replaceNode(close, inlineWords(fillFacts(words)) as never);
+          else ctx.removeNode(close);
+          return;
+        }
+        if (CLOSE.test(v)) return; // handled with its opening mark
         if (ONLY_FOLDRUN.test(v)) {
           const parent = ctx.parent(node) as Node | undefined;
           if (!parent || BLOCK_PARENTS.has(parent.type)) return dropRange(node as Node, ctx, false);

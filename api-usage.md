@@ -206,13 +206,13 @@ the same fields beside one string:
 
 On the API host a few refusals come before the platform reads your
 account — an unknown path, a dashboard-only route, a body over the host's
-limit — and those follow the `Foldrun-Version` header alone: send it to keep
-the older body there too. The model routes (`/v1/…`) answer in Anthropic's
+limit — and those <!-- brand: foldrun( -->follow the `Foldrun-Version` header alone: send it to keep
+the older body there too<!-- brand: ) cloudagent: answer in the current version's body -->. The model routes (`/v1/…`) answer in Anthropic's
 body whatever version is sent.
 
 | Status | `error.type` | Means |
 |---|---|---|
-| 400 | `invalid_request_error` | the request is malformed, or names an unknown `Foldrun-Version` |
+| 400 | `invalid_request_error` | the request is malformed<!-- brand: foldrun( -->, or names an unknown `Foldrun-Version`<!-- brand: ) --> |
 | 401 | `authentication_error` | no credential, or a revoked one |
 | 402 | `billing_error` | out of credit |
 | 403 | `permission_error` | your role or scope does not cover this |

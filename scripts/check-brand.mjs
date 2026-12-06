@@ -26,7 +26,7 @@ import path from "node:path";
  *  letters, digits and ._-/:@$~ around the word. */
 export const ALLOW = [
   [/^\$?FOLDRUN_(?!(?:TOKEN|URL)$)[A-Z0-9_]+$/, "variables the platform reads or sets in a run (FOLDRUN_REPLY_FILE…); the CLI's own two are KODER_TOKEN/KODER_URL on CloudAgent"],
-  [/^(?:X-Foldrun-[A-Za-z-]+|x-foldrun-(?:[a-z-]+|\*)?|Foldrun-(?:Version|Keepalive)):?$/, "HTTP header names the platform sends and reads (X-Foldrun-Signature, x-foldrun-customer…)"],
+  [/^(?:X-Foldrun-[A-Za-z-]+|x-foldrun-(?:[a-z-]+|\*)?|Foldrun-Keepalive):?$/, "HTTP header names the platform sends and reads (X-Foldrun-Signature, x-foldrun-customer…)"],
   [/^foldrun-(?:signup|pricing)-(?:url|api)$/, "meta names @foldrun/ui's header reads its sign-up and pricing addresses from (never shown)"],
   [/^(?:foldrun-(?:server-tools|media-to-text|call-id):?)$/, "answer and request headers the API names (foldrun-server-tools, foldrun-call-id…)"],
   [/^(?:foldrun-cli|foldrun-webhooks)\/(?:1|&lt;version&gt;)?$/, "the User-Agent the CLI and the platform's webhooks send"],
