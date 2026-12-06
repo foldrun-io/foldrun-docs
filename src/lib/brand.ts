@@ -350,7 +350,7 @@ function inlineWords(words: string): unknown[] {
 
 function brandMarkdownOnce(raw: string, name: string): string {
   // A heading's pinned anchor ({#id}, Persian pages) is not part of its words.
-  const text = fillFacts(cloudagentText(raw)).replace(/<!--[\s\S]*?-->\s*/g, "").replace(/^(#{1,6} .*?)\s*\{#[\w-]+\}[ \t]*$/gm, "$1");
+  const text = fillFacts(cloudagentText(raw)).replace(/<!--[\s\S]*?-->\s*/g, "").replace(/^(#{1,6} .*?)[ \t]*\{#[\w-]+\}[ \t]*$/gm, "$1");
   let out = "";
   let last = 0;
   for (const m of text.matchAll(/(`+)([\s\S]*?[^`])\1(?!`)/g)) {
