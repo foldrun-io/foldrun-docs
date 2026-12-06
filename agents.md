@@ -739,7 +739,7 @@ laptop (`foldrun run`, no container) pip and npm work and apt says it can't.
 provider:
   name: groq
   token: ${GROQ_API_KEY}
-  models: { fast: llama-3.3-70b-versatile }
+  models: { haiku: llama-3.3-70b-versatile }
 ```
 
 A name resolves to the endpoint, its wire format and where the key goes;
