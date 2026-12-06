@@ -345,6 +345,8 @@ Read by `foldrun` on your own machine, not by the platform.
 | variable | |
 |---|---|
 | `FOLDRUN_URL`, `FOLDRUN_TOKEN` | the platform and API key a command uses — the same as `--url` and `--token` |
+| `KODER_TOKEN`, `KODER_URL`, `KODER_TIMEOUT`, `KODER_HOME`, `KODER_NO_AUTO_UPDATE`, `KODER_A2A_KEY`, `KODER_CODE_RESOURCES` | koder's names for `FOLDRUN_TOKEN`, `FOLDRUN_URL`, `FOLDRUN_TIMEOUT`, `FOLDRUN_HOME`, `FOLDRUN_NO_AUTO_UPDATE`, `FOLDRUN_A2A_KEY` and `FOLDRUN_CODE_RESOURCES`: the same meaning. When both names are set, the `KODER_` one wins. A command an agent runs never sees either: koder keeps keys out of the commands it starts by both names<!-- brand: foldrun --> |
+| `KODER_SITE` | the site this computer belongs to, `foldrun.io` or `cloudagent.ir`, over the one the installer or the last sign-in saved; for scripts and CI<!-- brand: foldrun --> |
 | `FOLDRUN_TIMEOUT` | seconds one request to the platform may take (default 30) — the same as `--timeout` |
 | `FOLDRUN_CONNECT_PORT` | the loopback port `foldrun connect` listens on for the OAuth redirect, default 8642 — the same as `--port` |
 | `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` | the OAuth app `foldrun connect` uses, instead of prompting for it |
