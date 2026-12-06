@@ -118,6 +118,7 @@ hooks: [twilio-signature]
 ```
 
 ```markdown
+<!-- hooks/twilio-signature/hook.md -->
 ---
 on: delivery
 secrets: [TWILIO_AUTH_TOKEN]     # from the vault, handed to it as req.secrets

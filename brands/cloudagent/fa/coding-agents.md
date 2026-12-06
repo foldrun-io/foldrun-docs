@@ -80,10 +80,10 @@ api workspaces/$WS/flows/<flow>/run -X POST   # start one
 
 کلید یک نقش (بیننده، ویرایشگر، ادمین) و یک محدوده پروژه دارد که گسترده‌تر از فردی که آن را ساخته نیست. مسیرهای تیم، پروفایل و MFA فقط مال یک فرد هستند و کلید را رد می‌کنند. مرجع کامل با شکل درخواست و پاسخ، `docs/api.md` پلتفرم است.
 
-اشکال‌زدایی یک اجرای ناموفق معمولاً این‌طور است: `koder runs --status failed`، `CloudAgent
+اشکال‌زدایی یک اجرای ناموفق معمولاً این‌طور است: `koder runs --status failed`، `koder
 report <id>` برای خواندن اینکه کدام مرحله ناموفق شد و چقدر هزینه داشت، اصلاح markdown، `koder deploy`، سپس `koder rerun <id> --from <step>`. `koder triggers` به پرسش «چرا هیچ چیز اجرا نشد» پاسخ می‌دهد.
 
-اپی که نمی‌تواند ترمینال اجرا کند (Claude Desktop، چت Cursor)، یا اپی که فراخوانی ابزار را به دستور ترجیح می‌دهد، از طریق [MCP](mcp) به همان حساب می‌رسد: `claude mcp add koder -- CloudAgent mcp` صندوق ورودی، دروازه‌ها و پرسش‌های در انتظار، اجراها، فلوها و فایل‌ها، و تأیید، پاسخ، پیام، شروع و توقف را به آن می‌دهد، هر کدام به همان اندازه که کلید اجازه دارد.
+اپی که نمی‌تواند ترمینال اجرا کند (Claude Desktop، چت Cursor)، یا اپی که فراخوانی ابزار را به دستور ترجیح می‌دهد، از طریق [MCP](mcp) به همان حساب می‌رسد: `claude mcp add koder -- koder mcp` صندوق ورودی، دروازه‌ها و پرسش‌های در انتظار، اجراها، فلوها و فایل‌ها، و تأیید، پاسخ، پیام، شروع و توقف را به آن می‌دهد، هر کدام به همان اندازه که کلید اجازه دارد.
 
 ## ارتباط با نشست‌های koder {#talking-to-koder-sessions}
 
@@ -181,7 +181,7 @@ resources: { memory: 4Gi }  # optional: cpu, memory, disk in numbers, over the s
 tools: [web, read, ask, peers, text, my-folder-tool]  # built-ins and your own tools/, one list; `ask` lets it ask you mid-step, `peers` lets it message the steps running beside it, `text` reads images, PDFs, office files and recordings as text, `docs` reads a library's current docs, `video` renders Remotion video
 second_model: openai/gpt-5.5         # with tools: [debate, review]: another provider's model argues an idea or reviews code, in koder and cloud steps; only what the agent sends it leaves
 disallowedTools: [Bash]     # subtract from what it would otherwise have
-skills: [house-style]       # from skills/, the library, or the platform's gallery (modern-website, xlsx, pdf, data-analysis, … — `koder gallery` lists them; by name only)
+skills: [house-style]         # from skills/, the library, or the platform's gallery (modern-website, xlsx, pdf, data-analysis, … — `koder gallery` lists them; by name only)
 hooks: [no-force-push]      # from hooks/ or the library: code at every tool call
 scripts: [summarise.py]     # from scripts/, each becomes a callable tool
 apis: [{ name: crm }]       # an HTTP API, as a tool
@@ -194,7 +194,7 @@ secrets: [CRM_TOKEN]        # keys the agent uses itself; a tool's own come with
 limits: {web.search: 40, crm: 20, calls: 300}  # per step; a call past a limit is refused, never run
 network: [api.example.com]  # sites its sandbox may reach, added to the trusted list; open | trusted | none
 timezone: Australia/Sydney  # the calendar it works to — IANA name or UTC+10
-provider: {}                # BYOK for this agent, where the platform allows own keys (models.byok); account-wide: `koder account model set`
+provider: {}                  # BYOK for this agent, where the platform allows own keys (models.byok); account-wide: `koder account model set`
 permissionMode: plan        # plan = read-only, whatever else is granted
 runtime:                    # only if scripts need packages
   packages: [requests]

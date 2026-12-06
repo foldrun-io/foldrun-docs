@@ -79,6 +79,7 @@ koder check --rules                # every rule, its level, what it guards again
 یک توضیح (comment) در خط پیش از یافته، یا در همان خط، بگذارید که نام قاعده را ببرد و دلیل را بگوید:
 
 ```markdown
+<!-- foldrun-ignore secret/hardcoded: a revoked key, kept to show the format -->
 ```
 
 ```sh
