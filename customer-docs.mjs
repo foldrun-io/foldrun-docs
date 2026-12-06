@@ -24,10 +24,10 @@ import path from "node:path";
  *  the assistant, the dashboard's docs pages. */
 export function withoutBrandMarks(text) {
   return text
-    .replace(/(?<=^|\n)<!--\s*brand:\s*foldrun\s*-->\n\n/g, "")
-    .replace(/\n\n<!--\s*\/brand\s*-->/g, "")
+    .replace(/(?<=^|\n)<!--\s*brand:\s*foldrun\s*-->\r?\n\r?\n/g, "")
+    .replace(/\r?\n\r?\n<!--\s*\/brand\s*-->/g, "")
     .replace(/<!--\s*brand:\s*(?:foldrun|keep)\s*-->/g, "")
-    .replace(/\n+<!--\s*brand:\s*cloudagent\s*\n[\s\S]*?\n-->/g, "");
+    .replace(/(?:\r?\n)+<!--\s*brand:\s*cloudagent\s*\r?\n[\s\S]*?\r?\n-->/g, "");
 }
 
 export const SKIP = new Set(["README.md", "LICENSING.md", "environment.md"]);

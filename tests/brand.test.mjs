@@ -48,6 +48,8 @@ test("raw readers (the CLI's copy, the assistant, the dashboard) get foldrun's t
     "Intro.\n\n<!-- brand: foldrun -->\n\nA paragraph.\n\n<!-- /brand -->\n<!-- brand: cloudagent\nCloudAgent's own words, {{cli}}.\n-->\n\n" +
     "Tail `foldrun`<!-- brand: keep --> here.<!-- brand: foldrun -->\n\n<!-- brand: cloudagent\nIts other words.\n-->\n\nEnd.\n";
   assert.equal(withoutBrandMarks(marked), plain);
+  const crlf = (t) => t.replace(/\n/g, "\r\n");
+  assert.equal(withoutBrandMarks(crlf(marked)), crlf(plain));
 });
 
 test("no doc keeps a mark the raw readers would show", async () => {

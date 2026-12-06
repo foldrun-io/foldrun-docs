@@ -16,7 +16,7 @@ import type { MdastPluginDefinition } from "satteri";
 import Slugger from "github-slugger";
 import { KODER_VERBS } from "./koder-verbs.ts";
 // Plain JavaScript, shared with the CLI and the dashboard (customer-docs.mjs).
-import { DROP_SECTIONS } from "../../customer-docs.mjs";
+import { DROP_SECTIONS, withoutBrandMarks } from "../../customer-docs.mjs";
 
 export type Brand = "foldrun" | "cloudagent";
 // Read from the build's environment: the config file sees process.env, pages see import.meta.env.
@@ -301,7 +301,7 @@ const branded = new Map<string, string>();
 /** A title or summary in this build's words; the nav asks for every doc's on
  *  every page, so each is worked out once. */
 export function brandMarkdown(raw: string, name: string = BRAND_NAME): string {
-  if (name === "foldrun") return raw;
+  if (name === "foldrun") return (withoutBrandMarks as (t: string) => string)(raw);
   const key = `${name}\0${raw}`;
   const hit = branded.get(key);
   if (hit !== undefined) return hit;
@@ -310,8 +310,19 @@ export function brandMarkdown(raw: string, name: string = BRAND_NAME): string {
   return out;
 }
 
+/** The text as CloudAgent's pages read it, for a title or summary: foldrun's
+ *  blocks and marked paragraphs out, CloudAgent's words in. */
+function cloudagentText(raw: string): string {
+  return raw
+    .replace(/(?<=^|\n)<!--\s*brand:\s*foldrun\s*-->\r?\n[\s\S]*?\r?\n<!--\s*\/brand\s*-->/g, "")
+    .split(/\r?\n\r?\n/)
+    .filter((chunk) => !/\S<!--\s*brand:\s*foldrun\s*-->/.test(chunk))
+    .join("\n\n")
+    .replace(/<!--\s*brand:\s*cloudagent\s*\r?\n([\s\S]*?)\r?\n-->/g, (_, words: string) => fillFacts(words));
+}
+
 function brandMarkdownOnce(raw: string, name: string): string {
-  const text = fillFacts(raw).replace(/<!--[\s\S]*?-->\s*/g, "");
+  const text = fillFacts(cloudagentText(raw)).replace(/<!--[\s\S]*?-->\s*/g, "");
   let out = "";
   let last = 0;
   for (const m of text.matchAll(/(`+)([\s\S]*?[^`])\1(?!`)/g)) {

@@ -1,5 +1,7 @@
 # Status and incidents
 
+<!-- brand: foldrun -->
+
 Is it us or is it you? The platform answers that itself, in three places
 that read the same record:
 
@@ -15,6 +17,20 @@ that read the same record:
   script). Plain `foldrun status`, which compares your folder with what is
   deployed, now opens with one line saying whether the platform is
   operational and lists any live incident.
+
+<!-- /brand -->
+<!-- brand: cloudagent
+Is it us or is it you? The platform answers that itself, in two places that
+read the same record:
+
+- **The dashboard banner** — an amber line across every page during
+  maintenance or a minor incident, red during a major one, with the latest
+  update. It goes when the incident is resolved.
+- **`{{cli}} status --platform`** — the same, in a terminal (`--json` for a
+  script). Plain `{{cli}} status`, which compares your folder with what is
+  deployed, now opens with one line saying whether the platform is
+  operational and lists any live incident.
+-->
 
 ## What each component means
 
