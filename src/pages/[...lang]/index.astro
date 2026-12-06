@@ -1,0 +1,64 @@
+---
+// The docs landing, one per language (src/i18n/i18n.ts): public, indexable,
+// and the same files the dashboard shows to people who have signed up.
+//
+// It sits in the docs shell rather than beside it, so the tree on the left is
+// the same one every page has. What is left in the middle is the part an index
+// should be: the fastest path to running something, then the map.
+//
+// The grouping is editorial and comes from the docs index (index.ts); the titles and
+// summaries are read out of the markdown itself, so adding docs/foo.md puts a
+// card here with no code change.
+
+import Docs from "../../layouts/Docs.astro";
+import CodePanel from "@foldrun/ui/components/CodePanel.astro";
+import Card from "@foldrun/ui/components/Card.astro";
+import { BRAND_NAME } from "../../lib/brand.ts";
+import { navGroups } from "../../lib/nav-groups.ts";
+import { LANGS, strings, fill, langParam, docHref, otherLang, type Lang } from "../../i18n/i18n.ts";
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang: langParam(lang) }, props: { lang } }));
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const t = strings(lang).home;
+const groups = await navGroups(lang);
+const other = otherLang(lang);
+
+// A heading id from a group title: lowercase words joined by hyphens; Persian titles keep their letters.
+const slugOf = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+
+// The commands are what a reader types, the same in every language; the
+// comments explaining them come from the language file.
+const [made, checked, ran] = t.quickstart;
+const quickstart = `npm install -g foldrun
+
+foldrun init my-workspace     # ${made}
+foldrun check                 # ${checked}
+foldrun run publish           # ${ran}`;
+const lead = fill(t.lead, { name: BRAND_NAME });
+---
+
+<Docs title={fill(t.title, { name: BRAND_NAME })} description={lead} lang={lang} alternate={other ? docHref(other) : undefined}>
+  <div class="max-w-3xl">
+    <h1 class="t-display text-4xl sm:text-5xl">{t.heading}</h1>
+    <p class="t-lead mt-5">{lead}</p>
+
+    <CodePanel class="mt-8" tabs={[{ id: "start", label: t.terminal, code: quickstart }]} title={t.start} />
+
+    {t.englishOnly && <p class="mt-8 text-sm leading-relaxed text-fg-muted">{t.englishOnly}</p>}
+
+    {groups.map((group) => (
+      <section class="mt-14" aria-labelledby={`group-${slugOf(group.title)}`}>
+        <h2 id={`group-${slugOf(group.title)}`} class="text-xl font-semibold tracking-[-0.02em]">{group.title}</h2>
+        <p class="mt-1.5 leading-relaxed text-fg-muted">{group.blurb}</p>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          {group.docs.map((doc) => (
+            <li class="min-w-0" lang={doc.english ? "en" : undefined} dir={doc.english ? "ltr" : undefined}><Card href={doc.href} title={doc.title} body={doc.summary} /></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Docs>

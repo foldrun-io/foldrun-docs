@@ -36,7 +36,8 @@ const REPO_URL = "https://github.com/foldrun-io/foldrun-docs";
 
 // Annotated as the plugin type so `text`'s node and context are typed by the
 // pipeline rather than by a hand-written guess at its shape.
-export function docLinks(): MdastPluginDefinition {
+/** base: where the English docs are served ("" or "/en", astro.config.ts). */
+export function docLinks(base = ""): MdastPluginDefinition {
   const shipped = new Set(allDocs());
 
   return {
@@ -56,7 +57,7 @@ export function docLinks(): MdastPluginDefinition {
         if (m.index > last) out.push({ type: "text", value: node.value.slice(last, m.index) });
         out.push({
           type: "link",
-          url: `/${slug}/`,
+          url: `${base}/${slug}/`,
           title: null,
           children: [{ type: "text", value: slug }],
         });
@@ -73,7 +74,7 @@ export function docLinks(): MdastPluginDefinition {
       // same file in every foldrun repo) is not a page here; on GitHub it is.
       if (REPO_FILE.test(node.url)) return ctx.setProperty(node, "url", `${REPO_URL}/blob/main/${node.url}`);
       const m = RELATIVE_DOC.exec(node.url);
-      if (m && shipped.has(m[1])) ctx.setProperty(node, "url", `/${m[1]}/${m[2] ?? ""}`);
+      if (m && shipped.has(m[1])) ctx.setProperty(node, "url", `${base}/${m[1]}/${m[2] ?? ""}`);
     },
   };
 }
