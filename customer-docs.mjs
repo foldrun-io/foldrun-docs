@@ -26,7 +26,8 @@ export function withoutBrandMarks(text) {
   return text
     .replace(/(?<=^|\n)<!--\s*brand:\s*foldrun\s*-->\r?\n\r?\n/g, "")
     .replace(/\r?\n\r?\n<!--\s*\/brand\s*-->/g, "")
-    .replace(/<!--\s*brand:\s*(?:foldrun|keep)\s*-->/g, "")
+    .replace(/<!--\s*brand:\s*(?:foldrun\(?|keep)\s*-->/g, "")
+    .replace(/<!--\s*brand:\s*\)[^]*?-->/g, "")
     .replace(/(?:\r?\n)+<!--\s*brand:\s*cloudagent\s*\r?\n[\s\S]*?\r?\n-->/g, "");
 }
 
