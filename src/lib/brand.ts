@@ -297,8 +297,20 @@ export function fillFacts(text: string, f: BrandFacts = CLOUDAGENT): string {
 
 /** A doc's raw markdown (a title or summary read from it) in the brand's
  *  words: code spans as code, the rest as prose, comments gone. */
+const branded = new Map<string, string>();
+/** A title or summary in this build's words; the nav asks for every doc's on
+ *  every page, so each is worked out once. */
 export function brandMarkdown(raw: string, name: string = BRAND_NAME): string {
   if (name === "foldrun") return raw;
+  const key = `${name}\0${raw}`;
+  const hit = branded.get(key);
+  if (hit !== undefined) return hit;
+  const out = brandMarkdownOnce(raw, name);
+  branded.set(key, out);
+  return out;
+}
+
+function brandMarkdownOnce(raw: string, name: string): string {
   const text = fillFacts(raw).replace(/<!--[\s\S]*?-->\s*/g, "");
   let out = "";
   let last = 0;

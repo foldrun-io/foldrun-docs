@@ -8,12 +8,13 @@
 
 import { defineConfig } from "astro/config";
 import { existsSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { satteri } from "@astrojs/markdown-satteri";
 import sitemap from "@astrojs/sitemap";
 import tailwind from "@tailwindcss/vite";
 import { docLinks } from "./src/lib/doc-links.ts";
 import { headingIds } from "./src/lib/heading-ids.ts";
-import { brandWords, BRAND } from "./src/lib/brand.ts";
+import { brandWords, BRAND, CLOUDAGENT } from "./src/lib/brand.ts";
 import { DOCS_URL, SITE_URL, APP_URL } from "./src/lib/site.ts";
 
 // docs.cloudagent.ir is Persian at the root and English under /en/
@@ -35,7 +36,9 @@ export default defineConfig({
   // CloudAgent's build keeps its own cache of rendered pages: one checkout
   // builds both (npm run check), and a page rendered for foldrun must never
   // be served from cache to CloudAgent's build, or the other way round.
-  ...(BRAND === "cloudagent" ? { cacheDir: "./node_modules/.astro-cloudagent" } : {}),
+  // CloudAgent's facts (hosts, gateway) live inside the markdown plugin,
+  // where Astro's cache key does not see them: a cache per set of facts.
+  ...(BRAND === "cloudagent" ? { cacheDir: `./node_modules/.astro-cloudagent-${createHash("sha256").update(JSON.stringify(CLOUDAGENT)).digest("hex").slice(0, 12)}` } : {}),
   integrations: [sitemap({ filter: inSitemap })],
   markdown: {
     // [[scaling-adr]] in a doc becomes a link to that doc. See doc-links.ts.
