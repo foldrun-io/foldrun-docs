@@ -9,7 +9,7 @@ repo_checks() {
   step "astro check" npx --no-install astro check
   step "astro build (to a temp dir) + every link lands" astro_build
   step "CloudAgent's docs build, say no foldrun, every link lands" npm run --silent check:brand
-  step "unit tests (tests/)" node --test tests/
+  step "unit tests (tests/)" node --test tests/*.test.mjs
 }
 # The build, then every link inside it lands (scripts/check-links.mjs).
 astro_build() { local d rc; d=$(mktemp -d); npx --no-install astro build --outDir "$d/out" && node scripts/check-links.mjs "$d/out"; rc=$?; rm -rf "$d"; return $rc; }

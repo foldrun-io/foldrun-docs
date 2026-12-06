@@ -78,6 +78,12 @@ export interface BrandFacts {
 }
 
 const CA_SITE = "https://cloudagent.ir";
+/** Where this build is served: the docs address it was given, a preview's
+ *  *.pages.dev included (robots.txt keeps anything but production out of
+ *  indexes), not the CloudAgent name its links use. */
+export const BUILT_DOCS_URL = (env("PUBLIC_DOCS_URL") ?? (BRAND === "cloudagent" ? "https://docs.cloudagent.ir" : "https://docs.foldrun.io")).replace(/\/+$/, "");
+/** CloudAgent's English pages on its site (PUBLIC_SITE_URL, kept to CloudAgent's domain). */
+export const CLOUDAGENT_SITE_EN = own("PUBLIC_SITE_URL", `${CA_SITE}/en`);
 export const CLOUDAGENT: BrandFacts = {
   cli: "koder",
   env: "KODER",

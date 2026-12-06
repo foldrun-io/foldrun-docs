@@ -19,6 +19,7 @@
 // and nothing in them is shown.
 
 import fs from "node:fs";
+import { pathToFileURL } from "node:url";
 import path from "node:path";
 
 /** [pattern for one whole token, why it stays]. A token is the run of
@@ -104,4 +105,4 @@ function main() {
   console.log(`check-brand: CloudAgent's docs say no foldrun (${files.length} files; allowed protocol names: scripts/check-brand.mjs ALLOW)`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

@@ -37,6 +37,7 @@ const quickstart = BRAND === "cloudagent"
   ? `${CLOUDAGENT.install}
 
 ${CLOUDAGENT.cli} init my-workspace       # ${made}
+cd my-workspace
 ${CLOUDAGENT.cli} check                   # ${checked}
 ${CLOUDAGENT.cli} run publish             # ${ran}`
   : `npm install -g foldrun

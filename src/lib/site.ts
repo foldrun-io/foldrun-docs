@@ -7,14 +7,14 @@
 // default — written once, here — is production: dash.foldrun.io (the Pages
 // project sets the same since 13 Nov 2026).
 
-import { BRAND, CLOUDAGENT } from "./brand.ts";
+import { BRAND, CLOUDAGENT, CLOUDAGENT_SITE_EN } from "./brand.ts";
 import { strings, docHref, type Lang } from "../i18n/i18n.ts";
 
 const CA = BRAND === "cloudagent";
 // CloudAgent's own names come from brand.ts (CLOUDAGENT): a PUBLIC_* value off
 // cloudagent.ir is not used there, so no CloudAgent page links to foldrun.
 export const DOCS_URL = CA ? CLOUDAGENT.docs : (import.meta.env.PUBLIC_DOCS_URL ?? "https://docs.foldrun.io");
-export const SITE_URL = CA ? `${CLOUDAGENT.site}/en` : (import.meta.env.PUBLIC_SITE_URL ?? "https://foldrun.io");
+export const SITE_URL = CA ? CLOUDAGENT_SITE_EN : (import.meta.env.PUBLIC_SITE_URL ?? "https://foldrun.io");
 export const APP_URL = CA ? CLOUDAGENT.app : (import.meta.env.PUBLIC_APP_URL ?? "https://dash.foldrun.io").replace(/\/+$/, "");
 /** The dashboard's host, for words. */
 export const APP_HOST = new URL(APP_URL).host;
