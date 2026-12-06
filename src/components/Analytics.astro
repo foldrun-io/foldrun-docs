@@ -1,0 +1,8 @@
+---
+// Starts PostHog on every page (src/lib/analytics.ts). Astro bundles this
+// script into the site's own /_astro/ files: no inline code, no outside tag.
+---
+<script>
+  import { startAnalytics } from "../lib/analytics.ts";
+  startAnalytics();
+</script>

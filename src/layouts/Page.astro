@@ -8,6 +8,7 @@ import BaseLayout from "@foldrun/ui/layouts/BaseLayout.astro";
 import Header from "@foldrun/ui/components/Header.astro";
 import Footer from "@foldrun/ui/components/Footer.astro";
 import BrandMark from "../components/BrandMark.astro";
+import Analytics from "../components/Analytics.astro";
 import { DOCS_URL, SITE_URL, signIn, signUp, SIGNUP_API, STATUS_API, CONTACT, NAV, FOOTER } from "../lib/site.ts";
 import { BRAND, BRAND_NAME } from "../lib/brand.ts";
 const CA = BRAND === "cloudagent";
@@ -45,6 +46,7 @@ const footer = {
     <Header slot="header" {...header} />
   )}
   <slot />
+  <Analytics />
   {CA ? (
     <Footer slot="footer" {...footer}><BrandMark slot="logo" mark /></Footer>
   ) : (
