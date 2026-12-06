@@ -9,3 +9,4 @@ dist/
 sbom/
 visual-report/
 .visual-site/
+.brand-live/
