@@ -23,7 +23,13 @@ There are three ways in, and they serve the same tools:
 
 In claude.ai: **Settings → Connectors → Add custom connector**, name it
 foldrun, and give it the MCP address on your dashboard's address (where
-you sign in — `https://dash.foldrun.dev/v1/mcp` on dev):
+you sign in — `https://dash.foldrun.dev/v1/mcp` on dev):<!-- brand: foldrun -->
+
+<!-- brand: cloudagent
+In claude.ai: **Settings → Connectors → Add custom connector**, name it
+{{cli}}, and give it the MCP address on your dashboard's address (where
+you sign in):
+-->
 
 ```
 https://<your dashboard>/v1/mcp
@@ -31,7 +37,13 @@ https://<your dashboard>/v1/mcp
 
 An app that signs in must use the dashboard's address: the sign-in and the
 token are issued there. With an API key in a header, the API's address
-(`https://api.foldrun.dev/v1/mcp`) works too.
+(`https://api.foldrun.dev/v1/mcp`) works too.<!-- brand: foldrun -->
+
+<!-- brand: cloudagent
+An app that signs in must use the dashboard's address: the sign-in and the
+token are issued there. With an API key in a header, the API's address
+(`{{api}}/v1/mcp`) works too.
+-->
 
 Leave the OAuth client ID and secret empty — claude.ai registers itself. When
 you click **Connect**, it sends you to foldrun: sign in if you are not, and a

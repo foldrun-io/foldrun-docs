@@ -32,6 +32,10 @@ const inSitemap = (page: string) => {
 
 export default defineConfig({
   site: DOCS_URL,
+  // CloudAgent's build keeps its own cache of rendered pages: one checkout
+  // builds both (npm run check), and a page rendered for foldrun must never
+  // be served from cache to CloudAgent's build, or the other way round.
+  ...(BRAND === "cloudagent" ? { cacheDir: "./node_modules/.astro-cloudagent" } : {}),
   integrations: [sitemap({ filter: inSitemap })],
   markdown: {
     // [[scaling-adr]] in a doc becomes a link to that doc. See doc-links.ts.

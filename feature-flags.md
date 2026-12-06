@@ -88,4 +88,4 @@ there: every flag runs at its registry default.
 A flag is added by a line in `foldrun-platform/src/flags.ts` and asked with
 `flagOn(account, "<name>")`. Retire it by deleting the line and the code
 that asks, once it is on for everyone; a row left behind for a name the
-code no longer registers is ignored.
+code no longer registers is ignored.<!-- brand: foldrun -->

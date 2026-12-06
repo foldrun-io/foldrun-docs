@@ -97,6 +97,11 @@ jobs:
         run: npx --no-install astro build --outDir "$GITHUB_WORKSPACE/.ci-build-out"
       - name: every link inside the build lands (scripts/check-links.mjs)
         run: node scripts/check-links.mjs "$GITHUB_WORKSPACE/.ci-build-out"
+      - name: unit tests (tests/)
+        run: node --test tests/
+      - name: CloudAgent's docs build, say no foldrun, every link lands (scripts/check-brand.mjs)
+        # The Pages project's own setting today (PUBLIC_APP_URL=https://dash.foldrun.io): the build must not print it.
+        run: npm run check:brand
 
       # The version the deploy gate pins (foldrun-infra dev/ci/scan.sh), as
       # the release binary checked against its published sha256. The range is

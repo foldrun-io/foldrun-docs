@@ -18,6 +18,18 @@
 import fs from "node:fs";
 import path from "node:path";
 
+/** The text with the CloudAgent brand marks taken out (src/lib/brand.ts
+ *  says what they are): foldrun's words exactly as they read before a mark
+ *  was added, for everything that reads these files raw — the CLI's copy,
+ *  the assistant, the dashboard's docs pages. */
+export function withoutBrandMarks(text) {
+  return text
+    .replace(/(?<=^|\n)<!--\s*brand:\s*foldrun\s*-->\n\n/g, "")
+    .replace(/\n\n<!--\s*\/brand\s*-->/g, "")
+    .replace(/<!--\s*brand:\s*(?:foldrun|keep)\s*-->/g, "")
+    .replace(/\n+<!--\s*brand:\s*cloudagent\s*\n[\s\S]*?\n-->/g, "");
+}
+
 export const SKIP = new Set(["README.md", "LICENSING.md", "environment.md"]);
 export const DROP_SECTIONS = { "api.md": ["Operations"] };
 
@@ -38,7 +50,7 @@ export function customerDocs(dir) {
   const files = {};
   for (const name of fs.readdirSync(dir).sort()) {
     if (!name.endsWith(".md") || SKIP.has(name) || name.endsWith("-adr.md")) continue;
-    let text = fs.readFileSync(path.join(dir, name), "utf8");
+    let text = withoutBrandMarks(fs.readFileSync(path.join(dir, name), "utf8"));
     if (DROP_SECTIONS[name]) text = dropSections(text, DROP_SECTIONS[name]);
     files[name] = text;
   }

@@ -13,20 +13,20 @@
 در macOS، لینوکس یا WSL، در ترمینال:
 
 ```sh
-curl -fsSL https://foldrun.ir/claude-code.sh | bash
+curl -fsSL {{claudeCodeSh}} | bash
 ```
 
 در ویندوز، در PowerShell:
 
 ```powershell
-irm https://foldrun.ir/claude-code.ps1 | iex
+irm {{claudeCodePs1}} | iex
 ```
 
 اسکریپت می‌پرسد که Claude Code، Claude Desktop یا هر دو را راه‌اندازی کند. سپس مرورگر را باز می‌کند تا ورود را تأیید کنید (حداکثر تا پنج دقیقه) و پس از آن:
 
 1. یک کلید درگاه روی اشتراک شما می‌سازد؛
 2. کلید و نشانی درگاه را در تنظیمات Claude Code (`~/.claude/settings.json`) می‌نویسد و خط نمایش مصرف را زیر کادر ورودی اضافه می‌کند؛
-3. برای Claude Desktop فایل `~/Downloads/foldrun-claude-desktop.json` را برای وارد کردن ذخیره می‌کند (مراحل در ادامه آمده است) و پس از تأیید شما آن را پاک می‌کند؛
+3. برای Claude Desktop فایل `~/Downloads/cloudagent-claude-desktop.json` را برای وارد کردن ذخیره می‌کند (مراحل در ادامه آمده است) و پس از تأیید شما آن را پاک می‌کند؛
 4. اگر Claude Code راه‌اندازی شده باشد، یک پیام آزمایشی می‌فرستد و نتیجه را اعلام می‌کند.
 
 پس از پایان کار، Claude Code را کاملاً ببندید و دوباره باز کنید؛ این برنامه تنظیمات را فقط هنگام شروع می‌خواند.
@@ -38,7 +38,7 @@ irm https://foldrun.ir/claude-code.ps1 | iex
 1. اگر با حساب Claude.ai وارد شده‌اید، ابتدا خارج شوید (منوی حساب ← Log out).
 2. **Help ← Troubleshooting ← Enable Developer Mode**
 3. **Developer ← Configure Third-Party Inference…**
-4. از انتخابگر پیکربندی (بالا سمت راست) گزینه **Import configuration…** را بزنید و فایل `foldrun-claude-desktop.json` را از پوشه Downloads انتخاب کنید.
+4. از انتخابگر پیکربندی (بالا سمت راست) گزینه **Import configuration…** را بزنید و فایل `cloudagent-claude-desktop.json` را از پوشه Downloads انتخاب کنید.
 5. **Apply Changes** و سپس **Save & Restart** را بزنید.
 6. در صفحه ورود، با همین پیکربندی وارد شوید، نه با گزینه «Sign in with Claude.ai».
 
@@ -46,13 +46,13 @@ irm https://foldrun.ir/claude-code.ps1 | iex
 
 ## نشانی درگاه
 
-Claude Code همه درخواست‌ها را به یک نشانی، یعنی `ANTHROPIC_BASE_URL`، می‌فرستد. در ایران این نشانی باید نشانی CloudFront پلتفرم باشد:
+Claude Code همه درخواست‌ها را به یک نشانی، یعنی `ANTHROPIC_BASE_URL`، می‌فرستد. در ایران این نشانی باید نشانی درگاه CloudAgent باشد:
 
 ```
-https://d3c69doqudkyqv.cloudfront.net
+{{gateway}}
 ```
 
-نشانی `https://api.foldrun.io` بیرون از ایران هم کار می‌کند، اما در ایران درخواست‌های بزرگ به آن بدون VPN متوقف می‌شوند (صفحه باز می‌شود ولی پاسخ هیچ‌وقت نمی‌رسد). اسکریپت راه‌اندازی، از هر شبکه‌ای که اجرا شود، نشانی CloudFront را می‌نویسد.
+اسکریپت راه‌اندازی، از هر شبکه‌ای که اجرا شود، همین نشانی را می‌نویسد. نشانی دیگری شاید بیرون از ایران کار کند، اما در ایران درخواست‌های بزرگ به آن بدون VPN متوقف می‌شوند (صفحه باز می‌شود ولی پاسخ هیچ‌وقت نمی‌رسد).
 
 ### بررسی نشانی
 
@@ -72,33 +72,18 @@ Select-String BASE_URL (Join-Path $(if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CO
 
 ### اصلاح دستی
 
-اگر نشانی `https://api.foldrun.io` یا `https://dash.foldrun.io` را دیدید، آن را به نشانی CloudFront تغییر دهید؛ کلید شما همان می‌ماند. دستور زیر فقط مقدار `ANTHROPIC_BASE_URL` را در فایل تنظیمات تغییر می‌دهد و به بقیه تنظیمات دست نمی‌زند (Node.js را اسکریپت راه‌اندازی نصب کرده است).
+اگر نشانی دیگری دیدید، اسکریپت راه‌اندازی را دوباره اجرا کنید؛ نشانی درگاه و یک کلید تازه را می‌نویسد. یا همان یک خط را خودتان در بخش `env` فایل تنظیمات به این شکل تغییر دهید:
 
-در macOS، لینوکس یا WSL:
-
-```sh
-node -e '
-const fs = require("fs"), f = process.argv[1], s = JSON.parse(fs.readFileSync(f, "utf8"));
-if (["https://api.foldrun.io", "https://dash.foldrun.io"].includes(s.env?.ANTHROPIC_BASE_URL)) {
-  s.env.ANTHROPIC_BASE_URL = "https://d3c69doqudkyqv.cloudfront.net";
-  fs.writeFileSync(f, JSON.stringify(s, null, 2) + "\n"); console.log("changed");
-} else console.log("left as it is:", s.env?.ANTHROPIC_BASE_URL);
-' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
+```json
+"ANTHROPIC_BASE_URL": "{{gateway}}"
 ```
 
-در ویندوز (PowerShell):
-
-```powershell
-$f = Join-Path $(if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$env:USERPROFILE\.claude" }) "settings.json"
-node -e "const fs=require('fs'),f=process.argv[1],s=JSON.parse(fs.readFileSync(f,'utf8'));if(['https://api.foldrun.io','https://dash.foldrun.io'].includes(s.env&&s.env.ANTHROPIC_BASE_URL)){s.env.ANTHROPIC_BASE_URL='https://d3c69doqudkyqv.cloudfront.net';fs.writeFileSync(f,JSON.stringify(s,null,2)+'\n');console.log('changed')}else console.log('left as it is:',s.env&&s.env.ANTHROPIC_BASE_URL)" $f
-```
-
-سپس Claude Code را ببندید و دوباره باز کنید. در Claude Desktop همین نشانی را در فیلد gateway base URL وارد کنید و Apply Changes و Save & Restart را بزنید.
+کلید شما همان می‌ماند. سپس Claude Code را ببندید و دوباره باز کنید. در Claude Desktop همین نشانی را در فیلد gateway base URL وارد کنید و Apply Changes و Save & Restart را بزنید.
 
 برای امتحان یک نشانی فقط در یک جلسه، بدون تغییر فایل:
 
 ```sh
-ANTHROPIC_BASE_URL=https://d3c69doqudkyqv.cloudfront.net claude
+ANTHROPIC_BASE_URL={{gateway}} claude
 ```
 
 اگر در فایل پروفایل شل (`~/.zshrc`، `~/.bashrc` و مانند آن) خطی با `ANTHROPIC_BASE_URL`، `ANTHROPIC_AUTH_TOKEN` یا `ANTHROPIC_API_KEY` دارید، آن را حذف کنید؛ این خطوط بر فایل تنظیمات مقدم هستند.
@@ -114,10 +99,10 @@ ANTHROPIC_BASE_URL=https://d3c69doqudkyqv.cloudfront.net claude
 
 | چه می‌بینید | چه کنید |
 |---|---|
-| «No response from the gateway» یا پاسخی که هیچ‌وقت نمی‌رسد | [نشانی درگاه](#بررسی-نشانی) را بررسی کنید؛ در ایران باید نشانی CloudFront باشد. |
-| در ورود، «code expired» یا «could not reach dash.foldrun.io» | صفحه ورود در ایران به VPN نیاز دارد؛ VPN را روشن کنید و اسکریپت را دوباره اجرا کنید. |
+| «No response from the gateway» یا پاسخی که هیچ‌وقت نمی‌رسد | [نشانی درگاه](#بررسی-نشانی) را بررسی کنید؛ در ایران باید همان نشانی درگاه بالا باشد. |
+| در ورود، «code expired» یا صفحه ورود باز نمی‌شود | صفحه ورود در ایران به VPN نیاز دارد؛ VPN را روشن کنید و اسکریپت را دوباره اجرا کنید. |
 | خطای `402` یا «move up to a bigger plan» | اعتبار اشتراک شما تمام شده یا مدل در اشتراک شما نیست؛ اشتراک را ارتقا دهید یا کیف پول را شارژ کنید. |
 | خطای `401` | کلید باطل یا جایگزین شده است؛ اسکریپت را دوباره اجرا کنید. |
-| هر مشکل دیگر | دستور `foldrun doctor` را اجرا کنید؛ مسیر ارتباط از همین کامپیوتر را بررسی می‌کند و علت و راه‌حل را می‌گوید. |
+| هر مشکل دیگر | دستور `{{cli}} doctor` را اجرا کنید؛ مسیر ارتباط از همین کامپیوتر را بررسی می‌کند و علت و راه‌حل را می‌گوید. |
 
 اجرای دوباره اسکریپت همیشه بی‌خطر است و کلید و تنظیمات را از نو می‌نویسد. کلید قبلی تا وقتی آن را از صفحه کلیدهای API در پنل حذف نکنید، معتبر می‌ماند.

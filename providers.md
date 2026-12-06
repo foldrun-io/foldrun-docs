@@ -109,7 +109,12 @@ Not on self-hosted installs: there the account brings its own key.
 What `provider: { name: … }` resolves to. Mirrors `foldrun-core/src/providers.ts`,
 checked against each provider's own documentation on 2026-09-02 and again on
 2026-09-06; the table below is what the runtime believes, and
-`tests/providers.test.ts` fails if a name exists in the code and not here.
+`tests/providers.test.ts` fails if a name exists in the code and not here.<!-- brand: foldrun -->
+
+<!-- brand: cloudagent
+What `provider: { name: … }` resolves to: the table below is what the
+runtime believes.
+-->
 
 **Three formats.** `anthropic` endpoints are spoken to directly. `openai`
 endpoints (Chat Completions) and `responses` endpoints (OpenAI's newer

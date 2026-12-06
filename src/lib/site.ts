@@ -7,13 +7,15 @@
 // default — written once, here — is production: dash.foldrun.io (the Pages
 // project sets the same since 13 Nov 2026).
 
-import { BRAND } from "./brand.ts";
+import { BRAND, CLOUDAGENT } from "./brand.ts";
 import { strings, docHref, type Lang } from "../i18n/i18n.ts";
 
 const CA = BRAND === "cloudagent";
-export const DOCS_URL = import.meta.env.PUBLIC_DOCS_URL ?? (CA ? "https://docs.cloudagent.ir" : "https://docs.foldrun.io");
-export const SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? (CA ? "https://cloudagent.ir/en" : "https://foldrun.io");
-export const APP_URL = (import.meta.env.PUBLIC_APP_URL ?? (CA ? "https://dash.cloudagent.ir" : "https://dash.foldrun.io")).replace(/\/+$/, "");
+// CloudAgent's own names come from brand.ts (CLOUDAGENT): a PUBLIC_* value off
+// cloudagent.ir is not used there, so no CloudAgent page links to foldrun.
+export const DOCS_URL = CA ? CLOUDAGENT.docs : (import.meta.env.PUBLIC_DOCS_URL ?? "https://docs.foldrun.io");
+export const SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? (CA ? `${CLOUDAGENT.site}/en` : "https://foldrun.io");
+export const APP_URL = CA ? CLOUDAGENT.app : (import.meta.env.PUBLIC_APP_URL ?? "https://dash.foldrun.io").replace(/\/+$/, "");
 /** The dashboard's host, for words. */
 export const APP_HOST = new URL(APP_URL).host;
 
@@ -21,16 +23,26 @@ export const APP_HOST = new URL(APP_URL).host;
  *  /v1/<route> (23 Nov 2026). Sign-up switches, prices and status are open
  *  reads, so no session is needed. Dev's builds set
  *  PUBLIC_API_URL=https://api.foldrun.dev. */
-export const API_URL = `${(import.meta.env.PUBLIC_API_URL ?? "https://api.foldrun.io").replace(/\/+$/, "")}/v1`;
+export const API_URL = `${CA ? CLOUDAGENT.api : (import.meta.env.PUBLIC_API_URL ?? "https://api.foldrun.io").replace(/\/+$/, "")}/v1`;
 
 export const signIn = `${APP_URL}/login`;
 export const signUp = `${APP_URL}/signup`;
+/** Whether the header offers sign-in and sign-up: always on foldrun; on
+ *  CloudAgent once its dashboard answers on its own name (PUBLIC_APP_URL set
+ *  to https://dash.cloudagent.ir on prod day, plan §4 step 11). Until then a
+ *  CloudAgent page sends no one to a dashboard that is not there, nor to foldrun's. */
+export const APP_OPEN = !CA || CLOUDAGENT.appLive;
 
 /** GET <api>/signup: whether sign-up is open; buttons marked signup follow it. */
 export const SIGNUP_API = `${API_URL}/signup`;
 /** The platform's status, for the footer's dot. */
-export const STATUS_API = import.meta.env.PUBLIC_STATUS_API ?? `${API_URL}/status`;
-export const CONTACT = "hello@foldrun.io";
+/** CloudAgent: only once its API answers on its own name (PUBLIC_API_URL set
+ *  to https://api.cloudagent.ir, plan §4 step 11); until then no status dot. */
+export const STATUS_API = CA
+  ? (CLOUDAGENT.apiLive ? `${API_URL}/status` : undefined)
+  : (import.meta.env.PUBLIC_STATUS_API ?? `${API_URL}/status`);
+/** foldrun's mailbox; CloudAgent has a contact page instead (CLOUDAGENT.support). */
+export const CONTACT = CA ? undefined : "hello@foldrun.io";
 
 /** The brand's own site in a language: CloudAgent's Persian pages are at
  *  cloudagent.ir, its English ones under /en (SITE_URL). */
@@ -48,6 +60,11 @@ export function nav(lang: Lang) {
     { href: d("api"), label: t.api },
     { href: siteUrl(lang), label: CA ? "cloudagent.ir" : "foldrun.io" },
   ];
+}
+
+/** CloudAgent's contact page in a language (cloudagent.ir/contact, /en/contact). */
+function contactPage(lang: Lang): string {
+  return `${siteUrl(lang)}/contact/`;
 }
 
 /** Pages only foldrun.io has; CloudAgent's site does not, so its footer leaves them out. */
@@ -80,7 +97,7 @@ export function footer(lang: Lang) {
         { href: `${site}/about/`, label: t.about },
         { href: `${site}/blog/`, label: t.blog },
         { href: `${site}/security/`, label: t.security },
-        { href: `mailto:${CONTACT}`, label: t.contact },
+        { href: CONTACT ? `mailto:${CONTACT}` : contactPage(lang), label: t.contact },
       ],
     },
     {

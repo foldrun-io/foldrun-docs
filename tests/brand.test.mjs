@@ -1,0 +1,61 @@
+// The CloudAgent check (scripts/check-brand.mjs) and the koder verbs the
+// CloudAgent docs print (src/lib/koder-verbs.ts). The whole build is checked
+// by `npm run check:brand`; these pin the pieces it stands on.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { findings } from "../scripts/check-brand.mjs";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+
+test("check-brand fails on the name, a host, a command and an unfilled fact", () => {
+  const page = `<p>Install foldrun with <code>npm i -g foldrun</code>, then <code>foldrun deploy</code>.</p>
+<a href="https://dash.foldrun.io/login">Sign in</a> <a href="mailto:hello@foldrun.io">mail</a> <p>{{api}}</p>`;
+  const tokens = findings(page).map(([t]) => t);
+  assert.deepEqual(tokens, ["foldrun", "foldrun", "foldrun", "https://dash.foldrun.io/login", "mailto:hello@foldrun.io", "{{api}}"]);
+});
+
+test("check-brand lets anchors, protocol names and kept values through", () => {
+  const page = `<h2 id="foldruns-models">CloudAgent's models</h2><a href="/en/providers/#foldruns-models">x</a>
+<code>$FOLDRUN_REPLY_FILE</code> <code>X-Foldrun-Signature</code> <code>mcp__foldrun_ask__ask_person</code>
+<code>~/.foldrun/credentials.json</code> <code>@foldrun/core</code> <code data-brand="keep">foldrun</code>`;
+  assert.deepEqual(findings(page), []);
+});
+
+test("KODER_TOKEN and KODER_URL are not on the allow-list's FOLDRUN_ side by accident", () => {
+  // FOLDRUN_TOKEN is allowed as a variable name only because the build never prints it (brand.ts maps it).
+  assert.deepEqual(findings("<code>koder deploy</code> <code>KODER_TOKEN</code>"), []);
+});
+
+test("the koder verbs the docs print are koder's own (foldrun-cli src/koder-args.mjs)", async (t) => {
+  const cli = [process.env.FOLDRUN_CLI_DIR, path.join(here, "../../foldrun-cli"), path.join(here, "../../../foldrun-cli")]
+    .filter(Boolean)
+    .find((d) => fs.existsSync(path.join(d, "src/koder-args.mjs")));
+  if (!cli) return t.skip("no foldrun-cli beside this checkout");
+  const { PLATFORM_VERBS } = await import(path.join(cli, "src/koder-args.mjs"));
+  const src = fs.readFileSync(path.join(here, "../src/lib/koder-verbs.ts"), "utf8");
+  const ours = new Set([...src.matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]));
+  assert.deepEqual([...ours].sort(), [...PLATFORM_VERBS].sort());
+});
+
+test("raw readers (the CLI's copy, the assistant, the dashboard) get foldrun's text exactly, marks gone", async () => {
+  const { withoutBrandMarks } = await import("../customer-docs.mjs");
+  const plain = "Intro.\n\nA paragraph.\n\nTail `foldrun` here.\n\nEnd.\n";
+  const marked =
+    "Intro.\n\n<!-- brand: foldrun -->\n\nA paragraph.\n\n<!-- /brand -->\n<!-- brand: cloudagent\nCloudAgent's own words, {{cli}}.\n-->\n\n" +
+    "Tail `foldrun`<!-- brand: keep --> here.<!-- brand: foldrun -->\n\n<!-- brand: cloudagent\nIts other words.\n-->\n\nEnd.\n";
+  assert.equal(withoutBrandMarks(marked), plain);
+});
+
+test("no doc keeps a mark the raw readers would show", async () => {
+  const { withoutBrandMarks } = await import("../customer-docs.mjs");
+  const root = path.join(here, "..");
+  for (const f of fs.readdirSync(root).filter((n) => n.endsWith(".md"))) {
+    const out = withoutBrandMarks(fs.readFileSync(path.join(root, f), "utf8"));
+    assert.doesNotMatch(out, /<!--\s*(?:brand:|\/brand)/, `${f} keeps a brand mark`);
+    assert.doesNotMatch(out, /\{\{(?:cli|env|site|api|app|docs|support|install|gateway|claudeCodeSh|claudeCodePs1)\}\}/, `${f} shows a CloudAgent fact`);
+  }
+});

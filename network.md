@@ -151,7 +151,7 @@ network. The step does not start when this cannot be made: Docker older than
 28 (it needs an isolated gateway), a proxy named anything but
 `host.docker.internal`, or an operator's own `FOLDRUN_RUNNER_NETWORK`, which
 foldrun cannot check is walled in. Open and report-only steps keep the shared
-bridge, as on a cluster.
+bridge, as on a cluster.<!-- brand: foldrun -->
 
 ### DNS
 
@@ -250,7 +250,14 @@ Each only switches it on. A project cannot turn off what its account
 turned on, and nothing in an account turns off the install's. Settings →
 Policies → Guardrail, on the account's and a project's Settings, has the switch, and so does
 `foldrun account set network_enforce on` / `foldrun project set
-network_enforce on --to <workspace>`.
+network_enforce on --to <workspace>`.<!-- brand: foldrun -->
+
+<!-- brand: cloudagent
+Each only switches it on. A project cannot turn off what its account
+turned on. Settings → Policies → Guardrail, on the account's and a
+project's Settings, has the switch, and so does
+`{{cli}} account set network_enforce on` for the account.
+-->
 
 Until one of them says so, the proxy only **reports**: a site off the list
 is allowed, and the trace names it once per step —
@@ -321,7 +328,7 @@ curl -X POST "$FOLDRUN_URL/v1/workspaces/$WS/flows/build/run" \
   hosts** (`runs.held_hosts`, off by default). Off, a start with
   `allowedHosts`, and a rerun of a held run, is a `409` (`held_runs_off`)
   and nothing starts. Turn it on only once every worker runs a release that
-  holds such runs. Before rolling back to one that does not:
+  holds such runs. Before rolling back to one that does not:<!-- brand: foldrun -->
   1. turn it off;
   2. write down the web and worker pods by UID, then restart both
      deployments and wait until both rollouts finish, and until **none of

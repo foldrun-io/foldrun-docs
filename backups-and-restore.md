@@ -17,7 +17,7 @@ it takes **no nightly backup**. Run records, `state/`, storage's index and
 the vault are on its data volume and are not copied anywhere on a schedule.
 The last full archive is from 7 October 2026 (`foldrun-data-20261007-0330`,
 in Cloudflare R2), encrypted with [age](https://age-encryption.org) to a key
-the server does not hold.
+the server does not hold.<!-- brand: foldrun -->
 
 What remains is the **database dump taken before every deploy that runs a
 new migration**. It is checked with `pg_restore --list` before it is kept,
@@ -40,7 +40,7 @@ It holds the database only, not the data volume.
 A self-hosted install backs up however its operator set it up; this page
 describes the hosted platform. `foldrun-infra/dev/ci/premigrate-backup.sh`
 is the pre-migration dump, if you want the same for yours: it needs `age` and
-`FOLDRUN_BACKUP_RECIPIENT` (your age public key) and will not run without them.
+`FOLDRUN_BACKUP_RECIPIENT` (your age public key) and will not run without them.<!-- brand: foldrun -->
 
 ## Seeing your snapshots
 
@@ -146,4 +146,4 @@ does not roll back anyone else.
 The AWS production design (`foldrun-infra/prod`) backs up differently —
 database point-in-time recovery, nightly EFS snapshots kept 35 days, both
 copied to a second region. It has not been built yet; this page will change
-when it is.
+when it is.<!-- brand: foldrun -->

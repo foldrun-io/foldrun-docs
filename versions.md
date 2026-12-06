@@ -56,11 +56,13 @@ Both are in the release notes.
 Pre-releases, like `1.5.0-rc.1`, are published under npm's `next` tag. So
 `npm install -g foldrun` gets the last stable release, and
 `npm install -g foldrun@next` gets the pre-release. A stable CLI never
-suggests updating to a pre-release.
+suggests updating to a pre-release.<!-- brand: foldrun -->
 
 `npm install -g foldrun@^1` stays within 1.x, so nothing that works breaks
 under it. Every release is listed in each package's `CHANGELOG.md` and on
-GitHub Releases.
+GitHub Releases.<!-- brand: foldrun -->
+
+<!-- brand: foldrun -->
 
 ## Rollback and the database
 
@@ -86,6 +88,8 @@ refused:
 -- migration-guard: contract api_keys.label unread since v2026.09.30.1
 ALTER TABLE "api_keys" DROP COLUMN "label";
 ```
+
+<!-- /brand -->
 
 ## Where to see it
 
@@ -149,7 +153,7 @@ A CLI installed with `npm i -g foldrun` updates itself:
 - A command run in a terminal (not help or the version flags) looks for a
   newer release when the last look was more than a day ago. The look runs in the background and never holds
   the command up. It asks npm for `foldrun@latest`, so your own registry,
-  proxy and certificates apply.
+  proxy and certificates apply.<!-- brand: foldrun -->
 - A newer **minor or patch** release is installed beside the one you run,
   in `updates/` under `~/.foldrun` (or `FOLDRUN_HOME`, or the XDG cache
   folder: `foldrun home`), one folder per
@@ -200,6 +204,6 @@ A CLI installed with `npm i -g foldrun` updates itself:
 A self-hosted platform older than the newest CLI may not answer the API
 version that CLI speaks. The CLI then stops and names the version to
 install: `npm i -g foldrun@<version>` with `FOLDRUN_NO_AUTO_UPDATE=1` keeps
-you on it.
+you on it.<!-- brand: foldrun -->
 
 To update by hand: `npm i -g foldrun@latest`.

@@ -12,8 +12,9 @@
     "dev": "astro dev --port 4340",
     "build": "astro build",
     "preview": "astro preview --port 4340",
-    "check": "node scripts/check-i18n.mjs && foldrun-ui-check-native src *.md && foldrun-ui-check-security src && astro check",
-    "prepare": "(test ! -f .githooks/install.sh || sh .githooks/install.sh)"
+    "check": "node scripts/check-i18n.mjs && node --test tests/ && foldrun-ui-check-native src *.md && foldrun-ui-check-security src && astro check && npm run check:brand",
+    "prepare": "(test ! -f .githooks/install.sh || sh .githooks/install.sh)",
+    "check:brand": "rm -rf .brand-check node_modules/.astro-cloudagent && PUBLIC_BRAND=cloudagent PUBLIC_APP_URL=https://dash.foldrun.io astro build --outDir .brand-check && node scripts/check-brand.mjs .brand-check && node scripts/check-links.mjs .brand-check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

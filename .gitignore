@@ -2,6 +2,8 @@
 node_modules/
 dist/
 .astro/
+# CloudAgent's build that npm run check:brand reads (scripts/check-brand.mjs)
+.brand-check/
 
 # SBOMs the security gate writes (.githooks/security.sh); CI keeps them as artifacts
 sbom/
