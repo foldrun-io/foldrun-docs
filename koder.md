@@ -7,6 +7,29 @@ needs no model key of its own. This page is everything about it: where it
 works, cloud jobs, running it from a script, and the session itself. The
 rest of the CLI is in the [CLI reference](cli).
 
+## Installing it
+
+<!-- brand: foldrun -->
+
+`npm i -g foldrun` installs it (the package keeps foldrun's name and gives
+you the `koder` command), and so does `curl -fsSL https://foldrun.io/install.sh | sh`,
+which also saves the site this computer belongs to. Node.js 22 or newer.
+A koder installed from cloudagent.ir comes from there instead, never from
+npm's registry: the site serves the release as one file with every
+dependency inside (its `koder.json` names the version and its sha256), npm
+installs it offline, and koder's daily update follows the same site.
+
+<!-- /brand -->
+<!-- brand: cloudagent
+`curl -fsSL {{site}}/install.sh | sh` (macOS, Linux) or
+`irm {{site}}/install.ps1 | iex` (Windows PowerShell) installs koder from
+{{site}} itself, never from npm's registry: the release is one file with
+every dependency inside, checked against its sha256 before it is installed,
+and koder's daily update comes from the same place. It needs Node.js 22 or
+newer. In a script, `KODER_TOKEN` is the API key a command uses and
+`KODER_URL` the address, the same as `--token` and `--url`.
+-->
+
 ## Where the agent works
 
 `foldrun code` asks where each new session works, with last time's answer
