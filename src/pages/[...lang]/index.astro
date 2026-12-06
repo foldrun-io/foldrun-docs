@@ -13,7 +13,7 @@
 import Docs from "../../layouts/Docs.astro";
 import CodePanel from "@foldrun/ui/components/CodePanel.astro";
 import Card from "@foldrun/ui/components/Card.astro";
-import { BRAND_NAME } from "../../lib/brand.ts";
+import { BRAND_NAME, BRAND, CLOUDAGENT } from "../../lib/brand.ts";
 import { navGroups } from "../../lib/nav-groups.ts";
 import { LANGS, strings, fill, langParam, docHref, otherLang, type Lang } from "../../i18n/i18n.ts";
 
@@ -32,7 +32,15 @@ const slugOf = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu
 // The commands are what a reader types, the same in every language; the
 // comments explaining them come from the language file.
 const [made, checked, ran] = t.quickstart;
-const quickstart = `npm install -g foldrun
+// CloudAgent's: its installer and `koder` (brand.ts).
+const quickstart = BRAND === "cloudagent"
+  ? `${CLOUDAGENT.install}
+
+${CLOUDAGENT.cli} init my-workspace       # ${made}
+cd my-workspace
+${CLOUDAGENT.cli} check                   # ${checked}
+${CLOUDAGENT.cli} run publish             # ${ran}`
+  : `npm install -g foldrun
 
 foldrun init my-workspace     # ${made}
 foldrun check                 # ${checked}

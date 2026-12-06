@@ -144,6 +144,8 @@ happens, and the agent gets the answer as from a sub-agent here.
 `KODER_CLOUD_AT_MEMORY=90` moves the line; `0` turns it off. With
 **This computer only**, nothing ever goes to the cloud.
 
+<!-- brand: foldrun -->
+
 **koder's mark** (FOL-415). What koder writes for git and GitHub on this
 computer (its turns and sub-agents) and in the cloud carries its name, as
 other coding agents carry theirs. In the cloud the instruction is in the
@@ -163,6 +165,26 @@ attribution off` turns the commit, pull-request, issue and export marks off
 for you in every folder, from the next turn; `on` puts them back. The
 User-Agent and the MCP client name always say koder. No mark names another
 product.
+
+<!-- /brand -->
+<!-- brand: cloudagent
+**koder's mark** (FOL-415). What koder writes for git and GitHub on this
+computer (its turns and sub-agents) and in the cloud carries its name, as
+other coding agents carry theirs. In the cloud the instruction is in the
+project's `agents/coder/agent.md`, which koder writes: a coder still
+exactly as an earlier koder wrote it is brought up to date at the
+next turn, and one you edited is left as it is (take the lines out of the
+file to leave the mark off there). A commit message it writes ends
+with a `Co-Authored-By: koder` trailer, and a pull request or issue body
+ends with koder's logo and a "Generated with koder" line. An exported
+conversation (`/export`) ends with the logo and an "Exported from koder"
+line. Requests carry koder's own User-Agent, and MCP servers see the
+client `koder`. `/status
+attribution off` turns the commit, pull-request, issue and export marks off
+for you in every folder, from the next turn; `on` puts them back. The
+User-Agent and the MCP client name always say koder. No mark names another
+product.
+-->
 
 **Starting is not asked** by default (owner, 26 Nov 2026). `/permissions
 cloud ask` makes every call ask first, one question for the whole call: how
@@ -717,7 +739,7 @@ Every title is in [What each tool is called](tools#what-each-tool-is-called).
   started while it is off; the web from this computer
   (`/where web here`);
 - `cloud`: search, fetch, extract and docs lookups the gateway runs (foldrun's
-  own docs included, `docs_read` with library `foldrun`), the
+  own docs included, `docs_read` with library `foldrun`<!-- brand: keep -->), the
   cloud browser, starting **and waiting for** cloud jobs (a local wait
   included), a cloud sub-agent, and the a2a tools.
 

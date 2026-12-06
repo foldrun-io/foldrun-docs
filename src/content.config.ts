@@ -6,7 +6,7 @@
 
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
-import { BRAND } from "./lib/brand.ts";
+import { BRAND, WITHHELD } from "./lib/brand.ts";
 
 export const collections = {
   docs: defineCollection({
@@ -20,7 +20,8 @@ export const collections = {
     // of the root on purpose: the dashboard, the CLI's copy and the assistant
     // read only the root's *.md, so nothing else can ever list them.
     loader: glob({
-      pattern: ["*.md", "!README.md", ...(BRAND === "foldrun" ? [] : [`brands/${BRAND}/*.md`])],
+      // WITHHELD: pages a brand's docs leave out (brand.ts); LICENSING.md is licensing.
+      pattern: ["*.md", "!README.md", ...[...WITHHELD].map((s) => `!${s === "licensing" ? "LICENSING" : s}.md`), ...(BRAND === "foldrun" ? [] : [`brands/${BRAND}/*.md`])],
       base: ".",
       generateId: ({ entry }) => entry.replace(/^brands\/[^/]+\//, "").replace(/\.md$/, "").toLowerCase(),
     }),

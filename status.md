@@ -1,12 +1,14 @@
 # Status and incidents
 
+<!-- brand: foldrun -->
+
 Is it us or is it you? The platform answers that itself, in three places
 that read the same record:
 
 - **The status page** — [foldrun.io/status](https://foldrun.io/status/). A
   static page on the website, not on the platform, so it still loads when
   the platform does not. If it cannot reach the platform it says so: *status
-  unavailable — the platform may be down*, which is itself the answer.
+  unavailable — the platform may be down*, which is itself the answer.<!-- brand: foldrun -->
 - **The dashboard banner** — an amber line across every page during
   maintenance or a minor incident, red during a major one, with the latest
   update. It goes when the incident is resolved. **Status** in the account
@@ -15,6 +17,20 @@ that read the same record:
   script). Plain `foldrun status`, which compares your folder with what is
   deployed, now opens with one line saying whether the platform is
   operational and lists any live incident.
+
+<!-- /brand -->
+<!-- brand: cloudagent
+Is it us or is it you? The platform answers that itself, in two places that
+read the same record:
+
+- **The dashboard banner** — an amber line across every page during
+  maintenance or a minor incident, red during a major one, with the latest
+  update. It goes when the incident is resolved.
+- **`{{cli}} status --platform`** — the same, in a terminal (`--json` for a
+  script). Plain `{{cli}} status`, which compares your folder with what is
+  deployed, now opens with one line saying whether the platform is
+  operational and lists any live incident.
+-->
 
 ## What each component means
 
@@ -61,7 +77,13 @@ What customers see never includes who wrote an update.
 `GET /v1/status` and `GET /v1/status/history?days=90` are open — no key —
 and readable cross-origin from foldrun.io. See [the API](api) for the
 shapes. The answer to `/v1/status` is cached for fifteen seconds and never
-calls a provider per request.
+calls a provider per request.<!-- brand: foldrun -->
+
+<!-- brand: cloudagent
+`GET /v1/status` and `GET /v1/status/history?days=90` are open — no key.
+See [the API](api) for the shapes. The answer to `/v1/status` is cached for
+fifteen seconds and never calls a provider per request.
+-->
 
 ## On your own install
 

@@ -7,12 +7,15 @@
 
 import type { APIRoute } from "astro";
 import { DOCS_URL, APP_HOST } from "../lib/site.ts";
+import { BUILT_DOCS_URL } from "../lib/brand.ts";
 
 /** Each brand's production docs (src/lib/brand.ts). */
 const PROD_ORIGINS = ["https://docs.foldrun.io", "https://docs.cloudagent.ir"];
 
 export const GET: APIRoute = () => {
-  const isProd = PROD_ORIGINS.includes(DOCS_URL);
+  // The address this build is served at, not the one its links name: a
+  // CloudAgent preview's links say docs.cloudagent.ir but it is not production.
+  const isProd = PROD_ORIGINS.includes(DOCS_URL) && PROD_ORIGINS.includes(BUILT_DOCS_URL);
   const body = isProd
     ? [
         "# The docs are the surface a first-time reader finds, so they are",

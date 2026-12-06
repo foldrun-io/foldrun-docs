@@ -20,6 +20,8 @@ handful of routes are a person's alone and refuse a key — see
 
 ## Versions
 
+<!-- brand: foldrun -->
+
 The API is versioned by date, Stripe-style. Send the version your code was
 written against:
 
@@ -28,6 +30,12 @@ Foldrun-Version: 2026-10-01
 ```
 
 Every response says which version answered it, in `Foldrun-Version`.
+
+<!-- /brand -->
+<!-- brand: cloudagent
+The API is versioned by date, Stripe-style: each request is answered in your
+account's version, set below.
+-->
 
 - **No header**: for an API key, your account's pin (**API keys → API**, or
   `PATCH /v1/account/api {"version": "2026-10-01"}`), and with no pin, the
@@ -60,7 +68,15 @@ refuses it, every command stops with exit 1 and says which side is older:
 a platform older than the CLI names the CLI released with it
 (`npm i -g foldrun@<that version>`); a platform that has retired the CLI's
 version says to update (`npm i -g foldrun@latest`). `foldrun version` still
-shows the platform, and warns when its commands would be refused.
+shows the platform, and warns when its commands would be refused.<!-- brand: foldrun -->
+
+<!-- brand: cloudagent
+The CLI sends the version it was built for on every call. When the platform
+refuses it, every command stops with exit 1 and says which side is older. A
+CLI older than the platform allows is updated by running `{{install}}`
+again. `{{cli}} version` shows the platform too, and warns when its commands
+would be refused.
+-->
 
 ### Deprecation policy
 
@@ -221,6 +237,8 @@ curl -H "x-api-key: $FOLDRUN_TOKEN" https://api.foldrun.dev/v1/workspaces
 curl -H "x-api-key: $FOLDRUN_TOKEN" https://api.foldrun.dev/v1/workspaces/my-desk/runs
 ```
 
+<!-- brand: foldrun -->
+
 The path carries the API's generation, `v1`; the `Foldrun-Version` header
 ([Versions](#versions)) carries every dated change inside it, as Stripe's and
 Anthropic's do. Every platform route is named as in the
@@ -234,6 +252,20 @@ names it as `urls.api` (with the dashboard's own address as `urls.app`).
 invitations, approvals and the other pages a person opens stay on the
 dashboard's address; the API host answers those routes with a 404 that
 says so.
+
+<!-- /brand -->
+<!-- brand: cloudagent
+The path carries the API's generation, `v1`; a dated version
+([Versions](#versions)) carries every dated change inside it, as Stripe's and
+Anthropic's do. Every platform route is named as in the
+[reference](api.md); the account's usage is `/v1/account/usage/…`, because
+`/v1/usage` is a key's own spend. The API's address is `{{api}}`. API keys → API shows it, and `GET /v1/version`
+names it as `urls.api` (with the dashboard's own address as `urls.app`).
+`{{cli}} login` moves a machine's calls there by itself. Signing in,
+invitations, approvals and the other pages a person opens stay on the
+dashboard's address; the API host answers those routes with a 404 that
+says so.
+-->
 
 ## Calling models
 
@@ -273,7 +305,7 @@ its calls for end customers.
 
 Every tool is a short name under `/v1`, never the platform's name (29 Nov 2026):
 the older `/v1/foldrun/transcribe`, `/v1/foldrun/browse` and
-`/v1/foldrun/review` were removed and answer `404` with where the route went.
+`/v1/foldrun/review` were removed and answer `404` with where the route went.<!-- brand: foldrun -->
 
 Any Anthropic SDK or client works: `ANTHROPIC_BASE_URL=<gateway>`,
 `ANTHROPIC_AUTH_TOKEN=<key>`. The format is the same whatever runs the call:

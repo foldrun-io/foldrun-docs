@@ -449,6 +449,8 @@ screen. `--json` is exact too: JSON writes control characters as escapes.
 
 ## Reporting a vulnerability
 
+<!-- brand: foldrun -->
+
 Write to **hello@foldrun.io** with "security" in the subject. Do not open a
 public issue. The same address is in `/.well-known/security.txt` on
 foldrun.io and on the platform. Scope, what we will not pursue you for, and
@@ -463,6 +465,12 @@ are listed at [foldrun.io/subprocessors](https://foldrun.io/subprocessors/).
 A data processing agreement is drafted at
 [foldrun.io/dpa](https://foldrun.io/dpa/); it is under legal review and not
 yet offered for signature.
+
+<!-- /brand -->
+<!-- brand: cloudagent
+Write to us through [the contact page]({{support}}) with "security" in the
+subject. Do not open a public issue.
+-->
 
 Whether the platform is up, and any incident, is on the status page — see
 [Status and incidents](status).

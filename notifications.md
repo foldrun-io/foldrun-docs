@@ -486,6 +486,8 @@ address, under your domain's reputation and your inbox's rules. `EMAIL_FROM`
 must be an address the Resend account behind that key may send from (a
 verified domain, or Resend's onboarding sender for testing).
 
+<!-- brand: foldrun -->
+
 An account that has set neither still gets its notifications: they fall
 back to the platform's connection and come from `foldrun <hello@foldrun.io>`.
 An invite, a sign-in code, a password-reset link, an address confirmation,
@@ -494,6 +496,16 @@ always come from foldrun; the platform never sends those through your key
 (each of the first five carries something that signs a person in). Only a
 self-hosted install with no mail sender of its own sends them through the
 account's.
+
+<!-- /brand -->
+<!-- brand: cloudagent
+An account that has set neither still gets its notifications: they fall
+back to the platform's connection and come from the platform's own sender, CloudAgent.
+An invite, a sign-in code, a password-reset link, an address confirmation,
+a security notice and a low-balance warning are the platform's own mail and
+always come from CloudAgent; the platform never sends those through your key
+(each of the first five carries something that signs a person in).
+-->
 
 ## Choosing what mail you get
 

@@ -20,7 +20,7 @@ import path from "node:path";
 
 // Which docs a customer gets (no ADRs, no operator routes) — shared with the
 // CLI's copy of the docs and the dashboard's assistant.
-export { customerDocs } from "./customer-docs.mjs";
+export { customerDocs, withoutBrandMarks } from "./customer-docs.mjs";
 
 export const docsDir = () => {
   if (process.env.FOLDRUN_DOCS_DIR) return process.env.FOLDRUN_DOCS_DIR;

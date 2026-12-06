@@ -3,57 +3,236 @@
 // owner, 2 and 4 Dec 2026). One build setting, PUBLIC_BRAND, decides; the
 // markdown is the same file for both.
 //
-// What changes: the name and mark in the header and footer, the links to the
-// brand's own site and dashboard, page titles, and the word "foldrun" in
-// prose. What does not: code, commands and host names (`foldrun check`,
-// api.foldrun.io), because those are what a reader types.
+// On CloudAgent nothing says foldrun (owner, 6 Dec 2026; foldrun-infra
+// docs/cloudagent-koder-plan.md §4): the name in prose, `koder` for the
+// command, KODER_TOKEN/KODER_URL, and CloudAgent's own hosts, install line,
+// setup scripts and contact page, all from CLOUDAGENT below. What a name
+// cannot decide is marked where the text is written (the brand marks, below).
+// `npm run check:brand` builds CloudAgent's docs and fails on any "foldrun"
+// outside scripts/check-brand.mjs's ALLOW. foldrun's build is byte-for-byte
+// what it was: only the marks go.
 
-import { readFileSync, readdirSync } from "node:fs";
 import type { MdastPluginDefinition } from "satteri";
+import Slugger from "github-slugger";
+import { KODER_VERBS } from "./koder-verbs.ts";
+// Plain JavaScript, shared with the CLI and the dashboard (customer-docs.mjs).
+import { DROP_SECTIONS, withoutBrandMarks } from "../../customer-docs.mjs";
 
 export type Brand = "foldrun" | "cloudagent";
 // Read from the build's environment: the config file sees process.env, pages see import.meta.env.
-const wanted = import.meta.env?.PUBLIC_BRAND ?? (typeof process === "undefined" ? undefined : process.env.PUBLIC_BRAND);
+const env = (name: string): string | undefined =>
+  (import.meta.env as Record<string, string | undefined> | undefined)?.[name] ?? (typeof process === "undefined" ? undefined : process.env[name]);
+const wanted = env("PUBLIC_BRAND");
 export const BRAND: Brand = wanted === "cloudagent" ? "cloudagent" : "foldrun";
 export const BRAND_NAME = BRAND === "cloudagent" ? "CloudAgent" : "foldrun";
 
-// The word alone: not inside a host, path, package or address (foldrun.io,
-// @foldrun/core, foldrun-docs, /foldrun), and not a sentence's full stop
-// mistaken for one ("in foldrun." is the word; "foldrun.io" is a host).
-// Nor a command written without backticks ("foldrun deploy from a folder"):
-// what a reader types stays foldrun. The commands are the ones the docs
-// themselves write in backticks (`foldrun approvals`), read at build time, so
-// a new command needs no edit here.
-function commandWords(): string[] {
-  const words = new Set<string>();
+// ---------------------------------------------------------------------------
+// CloudAgent's facts: every name, host and command its docs print in place of
+// foldrun's (foldrun-infra/docs/cloudagent-koder-plan.md §4, the names table;
+// owner, 6 Dec 2026: "nothing says foldrun"). One place: pages never write a
+// CloudAgent host. A host that is not live yet is a setting: the build's
+// PUBLIC_* value when it is on CloudAgent's own domain, else the name the
+// table gives it. A value off CloudAgent's domain (the Pages project's
+// PUBLIC_APP_URL=https://dash.foldrun.io until prod day) is not used.
+
+/** A URL on CloudAgent's own domain (cloudagent.ir or a name under it). */
+export function onCloudAgent(url: string | undefined): boolean {
+  if (!url) return false;
   try {
-    for (const f of readdirSync(process.cwd())) {
-      if (!f.endsWith(".md")) continue;
-      for (const m of readFileSync(f, "utf8").matchAll(/`foldrun ([a-z][a-z0-9-]*)/g)) words.add(m[1]);
-    }
+    const h = new URL(url).hostname;
+    return h === "cloudagent.ir" || h.endsWith(".cloudagent.ir");
   } catch {
-    // Not a build of this repo: no command words, the plain rule below.
+    return false;
   }
-  return [...words].sort((a, b) => b.length - a.length);
 }
-const VERBS = commandWords().join("|");
-const NOT_PART = "(?<![\\w./@:`-])";
+const own = (name: string, fallback: string): string => {
+  const v = env(name);
+  return (onCloudAgent(v) ? v! : fallback).replace(/\/+$/, "");
+};
+
+export interface BrandFacts {
+  /** The command a reader types. */
+  cli: string;
+  /** The prefix of the CLI's own variables: KODER_TOKEN, KODER_URL. */
+  env: string;
+  /** The brand's site, its API, dashboard and docs (origins, no trailing slash). */
+  site: string;
+  api: string;
+  app: string;
+  docs: string;
+  /** Where a reader asks for help: a page, not a mailbox. */
+  support: string;
+  /** The one line that installs the CLI. */
+  install: string;
+  /** Claude Code's one-command setup, for macOS/Linux/WSL and for Windows. */
+  claudeCodeSh: string;
+  claudeCodePs1: string;
+  /** The address Claude Code talks to from Iran (the Iran front, FOL-398):
+   *  PUBLIC_GATEWAY_URL, else today's front. */
+  gateway: string;
+  /** Whether the dashboard answers on the brand's own name (PUBLIC_APP_URL
+   *  set to it): until then the docs offer no sign-in or sign-up button. */
+  appLive: boolean;
+  /** The same for the API (PUBLIC_API_URL): the header's sign-up check waits for it. */
+  apiLive: boolean;
+}
+
+const CA_SITE = "https://cloudagent.ir";
+/** Where this build is served: the docs address it was given, a preview's
+ *  *.pages.dev included (robots.txt keeps anything but production out of
+ *  indexes), not the CloudAgent name its links use. */
+export const BUILT_DOCS_URL = (env("PUBLIC_DOCS_URL") ?? (BRAND === "cloudagent" ? "https://docs.cloudagent.ir" : "https://docs.foldrun.io")).replace(/\/+$/, "");
+/** CloudAgent's English pages on its site (PUBLIC_SITE_URL, kept to CloudAgent's domain). */
+export const CLOUDAGENT_SITE_EN = own("PUBLIC_SITE_URL", `${CA_SITE}/en`);
+export const CLOUDAGENT: BrandFacts = {
+  cli: "koder",
+  env: "KODER",
+  site: CA_SITE,
+  api: own("PUBLIC_API_URL", "https://api.cloudagent.ir"),
+  app: own("PUBLIC_APP_URL", "https://dash.cloudagent.ir"),
+  docs: own("PUBLIC_DOCS_URL", "https://docs.cloudagent.ir"),
+  support: `${CA_SITE}/contact/`,
+  install: `curl -fsSL ${CA_SITE}/install.sh | sh`,
+  claudeCodeSh: `${CA_SITE}/claude-code.sh`,
+  claudeCodePs1: `${CA_SITE}/claude-code.ps1`,
+  gateway: (env("PUBLIC_GATEWAY_URL") ?? "https://d3c69doqudkyqv.cloudfront.net").replace(/\/+$/, ""),
+  appLive: onCloudAgent(env("PUBLIC_APP_URL")),
+  apiLive: onCloudAgent(env("PUBLIC_API_URL")),
+};
+
+/** Pages CloudAgent's docs leave out: they are about foldrun the software,
+ *  not the service. The same as the copy a customer gets (customer-docs.mjs:
+ *  design records, the server's environment variables, the licence), and
+ *  self-hosting (foldrun's open edition; CloudAgent is the hosted service). */
+export const WITHHELD: ReadonlySet<string> = new Set(
+  BRAND === "cloudagent" ? ["environment", "self-hosting", "licensing", "api-versioning-adr", "grammar-adr", "paas-adr", "scaling-adr"] : [],
+);
+
+const host = (origin: string) => origin.replace(/^https?:\/\//, "");
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Exact names, the same in prose, code and links: each maps one written
+ *  token, never a guess from a word (docs/lessons.md, 4 Dec 2026). */
+function exact(f: BrandFacts): [RegExp, string][] {
+  const install = f.install;
+  return [
+    // Installing the CLI: every spelling the docs use is one line on CloudAgent.
+    [/npm (?:install|i) -g foldrun(?:@[\w.^<>~-]+)?/g, install],
+    [/curl -fsSL https:\/\/foldrun\.io\/install\.sh \| (?:sh|bash)/g, install],
+    // Claude Code's setup (foldrun.ir's, retiring) is the brand site's.
+    [/(?:https:\/\/)?foldrun\.ir\/claude-code\.sh/g, f.claudeCodeSh],
+    [/(?:https:\/\/)?foldrun\.ir\/claude-code\.ps1/g, f.claudeCodePs1],
+    [/mailto:hello@foldrun\.io/g, f.support],
+    [/hello@foldrun\.io/g, host(f.support).replace(/\/$/, "")],
+    [/(wss?|https):\/\/api\.foldrun\.io/g, `$1://${host(f.api)}`],
+    [/(?<![\w.-])api\.foldrun\.io/g, host(f.api)],
+    [/https:\/\/dash\.foldrun\.io/g, f.app],
+    [/(?<![\w.-])dash\.foldrun\.io/g, host(f.app)],
+    [/https:\/\/docs\.foldrun\.io/g, f.docs],
+    [/(?<![\w.-])docs\.foldrun\.io/g, host(f.docs)],
+    [/https:\/\/foldrun\.ir/g, f.site],
+    [/(?<![\w.-])foldrun\.ir\b/g, host(f.site)],
+    // The dev platform's names stand for the API and dashboard in examples.
+    [/https:\/\/api\.foldrun\.dev/g, f.api],
+    [/https:\/\/dash\.foldrun\.dev/g, f.app],
+    // Pages of foldrun.io the brand's site has too; a bare foldrun.io is the brand's site.
+    [/(?:https:\/\/)?foldrun\.io\/pricing\/?/g, `${host(f.site)}/pricing/`],
+    [/(?<![\w.@/-])foldrun\.io(?![\w/.-]|\.[A-Za-z])/g, host(f.site)],
+    // Example names in code: a self-hosted install, a hook receiver, a function.
+    [/foldrun\.example\.com/g, "agents.example.com"],
+    [/hooks\.example\.com\/foldrun\b/g, "hooks.example.com/agents"],
+    [/\bverifyFoldrun\b/g, "verifyWebhook"],
+    [/\bverify_foldrun\b/g, "verify_webhook"],
+    // A delivery hook's helpers, the function's second argument.
+    [/\(req, foldrun\)/g, "(req, platform)"],
+    [/(?<![\w./@$:~-])foldrun\.(?=[a-z]+\(|$)/gm, "platform."],
+    // The MCP server's name in an app's config: what the setup calls it on CloudAgent.
+    [/"foldrun"(: \{ "command": )/g, `"${f.cli}"$1`],
+    [/(\b(?:claude|codex) mcp add(?: --[\w-]+(?: (?!foldrun\b)[\w]+)?)*) foldrun\b/g, `$1 ${f.cli}`],
+    // The browser's MCP server, as the setup names it on CloudAgent.
+    [/(?<![\w./@$:~-])foldrun-browser\b/g, `${f.cli}-browser`],
+    // koder's mark on what it writes (koder.md), in CloudAgent's words.
+    [/Co-Authored-By: koder <noreply@foldrun\.io>/g, "Co-Authored-By: koder"],
+    [/Generated with koder from foldrun\.io/g, "Generated with koder"],
+    // The CLI's own variables (slice D gives koder the KODER_ names).
+    [/\bFOLDRUN_(TOKEN|URL)\b/g, `${f.env}_$1`],
+  ];
+}
+const applyAll = (text: string, rules: [RegExp, string][]) => rules.reduce((t, [re, to]) => t.replace(re, to), text);
+
+/** The verbs `koder <verb>` has, longest first (koder-verbs.ts). */
+const VERB_ALT = [...KODER_VERBS].sort((a, b) => b.length - a.length).map(esc).join("|");
+// "foldrun" as the command: a word of its own (not foldrun.io, @foldrun/core,
+// FOLDRUN_X, ~/.foldrun, foldrun-browser), followed by a verb, a flag, or
+// nothing more on the line.
+// …only where a command starts: the start of the code or a line (after a
+// `$ ` prompt), after a pipe, `&&`, `;`, `(`, `$(`, `-- ` or `run: `, or as
+// the value of a "command" field. An argument stays as written: `model use
+// foldrun`, `{ source: "foldrun" }` and `library: "foldrun"` are values the
+// API takes as they are.
+const CMD_AT = String.raw`(?:^[ \t]*(?:\$ )?|(?:\|\|?|&&|;|\$?\(|--|run:)[ \t]*|"command":\s*"|command:\s*["']?)`;
+const CMD = new RegExp(
+  `(?<![\\w./@$:~-])(?<!library: ")(?<!libraries: \\[")foldrun(?![\\w.@/-])(?:( code)(?![\\w-])|(?= (?:${VERB_ALT})(?![\\w-])))` +
+    `|(?<=${CMD_AT})foldrun(?![\\w.@/-])(?:( code)(?![\\w-])|(?= -| <| \\[| …| updated | \\d|\\s*$|\\s*[|;&)\\]"']))`,
+  "gm",
+);
+// "foldrun's own" in a code comment or trace line is the product's.
+const POSSESSIVE = /(?<![\w./@$:~-])foldrun's/g;
+// The platform's version as the dashboard shows it: "foldrun v2026.10.01.3".
+const PLATFORM_VERSION = /(?<![\w./@$:~-])foldrun(?= v\d{4}\.)/g;
+
+/** Code (a fence or backticks) on CloudAgent: the command is `koder`
+ *  (`foldrun code` is `koder` alone), hosts and variables are the brand's,
+ *  and a request's `Foldrun-Version` header line goes (it is optional, and
+ *  not CloudAgent's to show; plan §4). */
+export function brandCode(code: string, f: BrandFacts = CLOUDAGENT): string {
+  const one = (line: string) => applyAll(line, exact(f)).replace(PLATFORM_VERSION, BRAND_NAME).replace(POSSESSIVE, `${BRAND_NAME}'s`).replace(CMD, () => f.cli);
+  // A line's trailing comment stays in its column ("koder check      # free"
+  // under the comments above it): the shorter name gives its room back.
+  let out = code
+    .split("\n")
+    .map((line) => {
+      const next = one(line);
+      const gap = line.length - next.length;
+      const at = /\s{2,}#/.exec(next);
+      return gap > 0 && at && /\s{2,}#/.test(line) ? next.slice(0, at.index) + " ".repeat(gap) + next.slice(at.index) : next;
+    })
+    .join("\n");
+  if (/Foldrun-Version/.test(out)) {
+    const lines = out.split("\n");
+    const kept: string[] = [];
+    for (const line of lines) {
+      if (/^\s*(?:-H\s+)?["']?Foldrun-Version:[^\n]*$/.test(line)) {
+        // A curl line continued onto the one dropped ends where that one did.
+        if (!/\\\s*$/.test(line) && kept.length) kept[kept.length - 1] = kept[kept.length - 1].replace(/\s*\\\s*$/, "");
+        continue;
+      }
+      kept.push(line);
+    }
+    out = kept.join("\n");
+  }
+  return out;
+}
+
+// Prose: the product's name. "foldrun" alone, not inside a host, path,
+// package or address (foldrun.io, @foldrun/core, foldrun-docs, /foldrun),
+// and not a sentence's full stop mistaken for one ("in foldrun." is the
+// word; "foldrun.io" is a host). "foldrun code" is koder.
+const NOT_PART = "(?<![\\w./@:`$~-])";
 const NOT_HOST = "(?!\\.[A-Za-z]|[\\w@/`-])";
-// After an article it names the product, never a command ("A foldrun account").
-const AFTER_ARTICLE = new RegExp(`(?<=\\b(?:[Aa]n?|[Tt]he)\\s+)${NOT_PART}[Ff]oldrun${NOT_HOST}`, "g");
-const WORD = new RegExp(`${NOT_PART}[Ff]oldrun(?!\\.[A-Za-z]|[\\w@/\`-]${VERBS ? `| (?:${VERBS})\\b` : ""})`, "g");
+const PROSE_CODE = new RegExp(`${NOT_PART}foldrun code(?![\\w-])`, "g");
+const WORD = new RegExp(`${NOT_PART}[Ff]oldrun${NOT_HOST}`, "g");
 
 /** Text with the brand's name in place of "foldrun". */
 export function brandText(text: string, name: string = BRAND_NAME): string {
-  return name === "foldrun" ? text : text.replace(AFTER_ARTICLE, name).replace(WORD, name);
+  if (name === "foldrun") return text;
+  const f = CLOUDAGENT;
+  return applyAll(text, exact(f)).replace(PROSE_CODE, f.cli).replace(WORD, name);
 }
 
-/** A heading's text as written, for its anchor: no doc's heading says
- *  CloudAgent itself, so this undoes brandText exactly and every #anchor is
- *  the same in both builds. */
-export function unbrandText(text: string): string {
-  return BRAND === "foldrun" ? text : text.replaceAll(BRAND_NAME, "foldrun");
-}
+/** A heading's anchor: the slug of the heading as written (before any brand
+ *  word), so every #anchor is the same in both builds. */
+export const headingSlug = (text: string, slugger: Slugger) => slugger.slug(text.replace(/\//g, "-"));
 
 /** The brand's own origins, from the build's settings (src/lib/site.ts). */
 export interface BrandOrigins { site: string; app: string; docs: string }
@@ -78,19 +257,218 @@ export function brandUrl(url: string, o: BrandOrigins): string {
   return page && SITE_PAGES.has(page) ? `${o.site}/${page}/${rest}` : url;
 }
 
-/** The same in rendered prose: only `text` nodes, so code and links' targets keep "foldrun". */
-export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME): MdastPluginDefinition {
+// Marked in the source, for what no name can map (lessons.md, 4 Dec 2026):
+//
+//   <!-- brand: foldrun -->     on a line of its own: the blocks up to
+//   …                           <!-- /brand --> are foldrun's alone.
+//   <!-- /brand -->
+//
+//   …text<!-- brand: foldrun -->   at the very end of a paragraph, a list
+//                                  item or a table row (no space before
+//                                  it): that paragraph, item or row is
+//                                  foldrun's alone.
+//
+//   <!-- brand: cloudagent      markdown CloudAgent's docs show in that
+//   …                           place; {{cli}}, {{api}}, {{app}}, {{site}},
+//   -->                         {{support}}, {{install}}… are its facts.
+//
+// Both builds drop every marker, so foldrun's pages are byte-for-byte what
+// they were before a marker was added; CloudAgent's drop every other HTML
+// comment too (a comment is a note to whoever edits the file).
+const ONLY_FOLDRUN = /^<!--\s*brand:\s*foldrun\s*-->$/;
+const END = /^<!--\s*\/brand\s*-->$/;
+const ONLY_CLOUDAGENT = /^<!--\s*brand:\s*cloudagent\s*\n([\s\S]*?)\n?\s*-->$/;
+const MARKER = /^<!--\s*(?:brand:\s*(?:foldrun|cloudagent|keep)\b[\s\S]*|\/brand\s*)-->$/;
+//   `foldrun`<!-- brand: keep -->  right after a code span: a value the
+//                                  platform sends or takes as it is (an
+//                                  enum value, a library id), kept on CloudAgent.
+const KEEP = /^<!--\s*brand:\s*keep\s*-->$/;
+const BLOCK_PARENTS = new Set(["root", "listItem", "blockquote"]);
+const CONTAINERS = ["tableRow", "listItem", "paragraph"];
+
+/** {{cli}}, {{api}}… in text written for CloudAgent alone: brands/cloudagent/
+ *  pages and <!-- brand: cloudagent --> blocks. */
+export function fillFacts(text: string, f: BrandFacts = CLOUDAGENT): string {
+  return text.replace(/\{\{(\w+)\}\}/g, (m, k: string) => {
+    const v = (f as unknown as Record<string, unknown>)[k];
+    return typeof v === "string" ? v : m;
+  });
+}
+
+/** A doc's raw markdown (a title or summary read from it) in the brand's
+ *  words: code spans as code, the rest as prose, comments gone. */
+const branded = new Map<string, string>();
+/** A title or summary in this build's words; the nav asks for every doc's on
+ *  every page, so each is worked out once. */
+export function brandMarkdown(raw: string, name: string = BRAND_NAME): string {
+  if (name === "foldrun") return (withoutBrandMarks as (t: string) => string)(raw);
+  const key = `${name}\0${raw}`;
+  const hit = branded.get(key);
+  if (hit !== undefined) return hit;
+  const out = brandMarkdownOnce(raw, name);
+  branded.set(key, out);
+  return out;
+}
+
+/** The text as CloudAgent's pages read it, for a title or summary: foldrun's
+ *  blocks and marked paragraphs out, CloudAgent's words in. */
+function cloudagentText(raw: string): string {
+  return raw
+    .replace(/(?<=^|\n)<!--\s*brand:\s*foldrun\s*-->\r?\n[\s\S]*?\r?\n<!--\s*\/brand\s*-->/g, "")
+    .split(/\r?\n\r?\n/)
+    .filter((chunk) => !/\S<!--\s*brand:\s*foldrun\s*-->/.test(chunk))
+    .join("\n\n")
+    .replace(/<!--\s*brand:\s*cloudagent\s*\r?\n([\s\S]*?)\r?\n-->/g, (_, words: string) => fillFacts(words));
+}
+
+function brandMarkdownOnce(raw: string, name: string): string {
+  const text = fillFacts(cloudagentText(raw)).replace(/<!--[\s\S]*?-->\s*/g, "");
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(/(`+)([\s\S]*?[^`])\1(?!`)/g)) {
+    out += brandText(text.slice(last, m.index), name) + m[1] + brandCode(m[2]) + m[1];
+    last = m.index! + m[0].length;
+  }
+  return out + brandText(text.slice(last), name);
+}
+
+type Ctx = Parameters<NonNullable<Exclude<MdastPluginDefinition, (...a: never[]) => unknown>["html"]>>[1];
+type Node = Parameters<Ctx["removeNode"]>[0] & { type: string; value?: string };
+
+/** Drop the blocks a block marker opens, through its <!-- /brand -->. */
+function dropRange(node: Node, ctx: Ctx, keep: boolean): void {
+  const parent = ctx.parent(node);
+  const at = ctx.indexOf(node);
+  if (!parent || at === undefined) return;
+  const kids = parent.children as readonly Node[];
+  let end = at + 1;
+  while (end < kids.length && !(kids[end].type === "html" && END.test((kids[end].value ?? "").trim()))) end++;
+  if (end >= kids.length) throw new Error("brand: a <!-- brand: foldrun --> block has no <!-- /brand --> after it");
+  if (keep) {
+    ctx.removeNode(kids[at]);
+    ctx.removeNode(kids[end]);
+  } else for (let k = at; k <= end; k++) ctx.removeNode(kids[k]);
+}
+
+/** The paragraph, list item or table row an inline marker ends. */
+function container(node: Node, ctx: Ctx): Node | undefined {
+  const chain: Node[] = [];
+  let p = ctx.parent(node) as Node | undefined;
+  while (p && p.type !== "root") {
+    chain.push(p);
+    p = ctx.parent(p) as Node | undefined;
+  }
+  for (const type of CONTAINERS) {
+    const hit = chain.find((n) => n.type === type);
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
+/** {{facts}} are filled in CloudAgent's own pages (brands/cloudagent/) only:
+ *  a shared doc's "{{topic}}" is a flow's template, never a fact. */
+const facts = (ctx: Ctx, text: string): string =>
+  ctx.fileURL && decodeURIComponent(ctx.fileURL.pathname).includes("/brands/") ? fillFacts(text) : text;
+
+/** foldrun's build: the markers go, nothing else changes. */
+function foldrunMarkers(): MdastPluginDefinition {
   return {
-    name: "foldrun-brand-words",
-    text(node, ctx) {
-      if (name === "foldrun" || !/foldrun/i.test(node.value)) return;
-      const value = brandText(node.value, name);
-      if (value !== node.value) ctx.setProperty(node, "value", value);
+    name: "foldrun-brand-markers",
+    html(node, ctx) {
+      const v = node.value.trim();
+      if (!MARKER.test(v)) return;
+      ctx.removeNode(node);
     },
-    link(node, ctx) {
-      if (name === "foldrun") return;
-      const url = brandUrl(node.url, origins);
-      if (url !== node.url) ctx.setProperty(node, "url", url);
-    },
+  };
+}
+
+/** CloudAgent's docs, from the same markdown: the name in prose, `koder` and
+ *  the brand's hosts in code and links, marked blocks swapped, and every
+ *  heading's anchor taken from the heading as written. */
+export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME): MdastPluginDefinition | (() => MdastPluginDefinition) {
+  if (name === "foldrun") return foldrunMarkers();
+  // Where English docs are served on this site ("/en" on CloudAgent's): links
+  // written in a <!-- brand: cloudagent --> block point there.
+  const enBase = new URL(origins.docs).pathname.replace(/\/+$/, "");
+  const swapLinks = (md: string) =>
+    md.replace(/\]\((?:\.\/)?([a-z0-9][a-z0-9-]*)(?:\.md)?\/?(#[^)\s]*)?\)/g, (_, slug: string, hash = "") => `](${enBase}/${slug}/${hash})`);
+  return () => {
+    const slugger = new Slugger();
+    const dropped = new Set<string>();
+    return {
+      name: "foldrun-brand-words",
+      heading(node, ctx) {
+        const id = headingSlug(ctx.textContent(node), slugger);
+        ctx.setField(node, "data", { ...(node.data ?? {}), hProperties: { ...((node.data as { hProperties?: object } | undefined)?.hProperties ?? {}), id } });
+      },
+      text(node, ctx) {
+        const value = brandText(facts(ctx, node.value), name);
+        if (value !== node.value) ctx.setField(node, "value", value);
+      },
+      inlineCode(node, ctx) {
+        const parent = ctx.parent(node) as { children: readonly { type: string; value?: string }[] } | undefined;
+        const next = parent?.children[(ctx.indexOf(node) ?? -2) + 1];
+        if (next?.type === "html" && KEEP.test((next.value ?? "").trim())) {
+          // Marked for the check (scripts/check-brand.mjs) as a value kept on purpose.
+          ctx.setField(node, "data", { hProperties: { "data-brand": "keep" } });
+          return;
+        }
+        const value = brandCode(facts(ctx, node.value));
+        if (value !== node.value) ctx.setField(node, "value", value);
+      },
+      code(node, ctx) {
+        const value = brandCode(facts(ctx, node.value));
+        if (value !== node.value) ctx.setField(node, "value", value);
+      },
+      before(root, ctx) {
+        // A section customers are not given (customer-docs.mjs DROP_SECTIONS: api.md's Operations).
+        const file = ctx.fileURL ? decodeURIComponent(ctx.fileURL.pathname).split("/").pop() ?? "" : "";
+        const drop: string[] = (DROP_SECTIONS as Record<string, string[]>)[file] ?? [];
+        if (!drop.length) return;
+        const kids = root.children as readonly (Node & { depth?: number })[];
+        let skipping = false;
+        for (const k of kids) {
+          if (k.type === "heading" && k.depth === 2) skipping = drop.includes(ctx.textContent(k).trim());
+            if (skipping) {
+            if (k.type === "heading") dropped.add(new Slugger().slug(ctx.textContent(k).replace(/\//g, "-")));
+            ctx.removeNode(k);
+          }
+        }
+      },
+      link(node, ctx) {
+        // A link to a section this build dropped, or to a page it leaves out
+        // (WITHHELD), is its words alone.
+        if (node.url.startsWith("#") && dropped.has(node.url.slice(1))) {
+          ctx.replaceNode(node, [...node.children] as never);
+          return;
+        }
+
+        const slug = /^(?:\.\/|\/en\/|\/)?([a-z0-9-]+?)(?:\.md)?\/?(?:#.*)?$/i.exec(node.url)?.[1]?.toLowerCase();
+        if (slug && WITHHELD.has(slug === "licensing" ? "licensing" : slug)) {
+          ctx.replaceNode(node, [...node.children] as never);
+          return;
+        }
+        const url = applyAll(brandUrl(facts(ctx, node.url), origins), exact(CLOUDAGENT));
+        if (url !== node.url) ctx.setField(node, "url", url);
+      },
+      html(node, ctx) {
+        const v = node.value.trim();
+        const swap = ONLY_CLOUDAGENT.exec(v);
+        if (swap) {
+          ctx.replaceNode(node, { raw: swapLinks(fillFacts(swap[1])), mdxExpressions: false });
+          return;
+        }
+        if (ONLY_FOLDRUN.test(v)) {
+          const parent = ctx.parent(node) as Node | undefined;
+          if (!parent || BLOCK_PARENTS.has(parent.type)) return dropRange(node as Node, ctx, false);
+          const box = container(node as Node, ctx);
+          if (!box) throw new Error("brand: an inline <!-- brand: foldrun --> is not in a paragraph, list item or table row");
+          ctx.removeNode(box);
+          return;
+        }
+        // Every other comment is a note to the file's editor, not content.
+        if (/^<!--[\s\S]*-->$/.test(v)) ctx.removeNode(node);
+      },
+    };
   };
 }

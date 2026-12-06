@@ -14,7 +14,6 @@
 
 import Slugger from "github-slugger";
 import type { HastPluginDefinition } from "satteri";
-import { unbrandText } from "./brand.ts";
 
 export const headingSlug = (text: string, slugger: Slugger) => slugger.slug(text.replace(/\//g, "-"));
 
@@ -28,9 +27,9 @@ export function headingIds(): () => HastPluginDefinition {
         filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
         visit(node, ctx) {
           if (typeof node.properties?.id === "string") return;
-          // The id of the heading as written, so CloudAgent's build keeps every
-          // anchor other pages, the CLI and the dashboard link to (brand.ts).
-          ctx.setProperty(node, "id", headingSlug(unbrandText(ctx.textContent(node)), slugger));
+          // CloudAgent's build has set every id already, from the heading as
+          // written (brand.ts), so each anchor is the same in both builds.
+          ctx.setProperty(node, "id", headingSlug(ctx.textContent(node), slugger));
         },
       },
     };
