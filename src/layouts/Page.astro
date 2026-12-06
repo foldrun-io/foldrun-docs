@@ -2,46 +2,63 @@
 // Every page on the docs site: the shell foldrun.io uses too (@foldrun/ui
 // BaseLayout, Header, Footer), with the docs' own links. One look across
 // the two sites, one implementation: a change to the header is a change in
-// the package, picked up by both.
+// the package, picked up by both. Every word comes from the page's language
+// file (src/i18n).
 
 import BaseLayout from "@foldrun/ui/layouts/BaseLayout.astro";
 import Header from "@foldrun/ui/components/Header.astro";
 import Footer from "@foldrun/ui/components/Footer.astro";
 import BrandMark from "../components/BrandMark.astro";
 import Analytics from "../components/Analytics.astro";
-import { DOCS_URL, SITE_URL, signIn, signUp, SIGNUP_API, STATUS_API, CONTACT, NAV, FOOTER } from "../lib/site.ts";
+import "@fontsource-variable/vazirmatn";
+import vazirmatn from "@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url";
+import { DOCS_URL, SITE_URL, signIn, signUp, SIGNUP_API, STATUS_API, CONTACT, nav, footer as footerColumns, siteUrl } from "../lib/site.ts";
 import { BRAND, BRAND_NAME } from "../lib/brand.ts";
+import { strings, fill, docHref, otherLang, DEFAULT_LANG, type Lang } from "../i18n/i18n.ts";
 const CA = BRAND === "cloudagent";
 
 interface Props {
   title: string;
   description: string;
+  lang?: Lang;
+  /** The same page in the other language, for the switch and hreflang; that language's home when there is none. */
+  alternate?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, lang = DEFAULT_LANG, alternate } = Astro.props;
+const t = strings(lang);
+const fa = lang === "fa";
+const other = otherLang(lang);
+const switchHref = other ? (alternate ?? docHref(other)) : undefined;
 // Each brand renders its own header and footer: a logo slot written behind a
 // condition still counts as filled, and foldrun's mark would vanish.
 const header = {
-  suffix: "docs",
+  home: docHref(lang),
+  suffix: t.header.suffix,
   name: BRAND_NAME,
   width: "wide" as const,
-  nav: NAV,
-  actions: [{ href: signIn, label: "Sign in", variant: "outline" as const }, { href: signUp, label: "Get started", signup: "primary" }],
+  nav: switchHref ? [...nav(lang), { href: switchHref, label: t.header.language }] : nav(lang),
+  actions: [{ href: signIn, label: t.header.signIn, variant: "outline" as const }, { href: signUp, label: t.header.getStarted, signup: "primary" }],
+  labels: { skip: t.header.skip, home: fill(t.header.home, { name: BRAND_NAME }), nav: t.header.nav, menu: t.header.menu },
 };
 const footer = {
   width: "wide" as const,
-  columns: FOOTER,
-  notes: CA ? [`© ${new Date().getFullYear()} ${BRAND_NAME}`] : [`© ${new Date().getFullYear()} foldrun`, "Built in Australia"],
+  columns: footerColumns(lang),
+  notes: CA ? [`© ${new Date().getFullYear()} ${BRAND_NAME}`] : [`© ${new Date().getFullYear()} foldrun`, t.footer.builtIn],
   contact: CONTACT,
   statusApi: STATUS_API,
   statusHref: CA ? undefined : `${SITE_URL}/status/`,
+  labels: { nav: t.footer.nav, theme: t.theme },
 };
+const here = Astro.url.pathname;
 ---
 
-<BaseLayout title={title} description={description} siteUrl={DOCS_URL} signupApi={CA ? undefined : SIGNUP_API /* CloudAgent: prod API does not list docs.cloudagent.ir as an origin yet, so no check; the button is a plain link */} signupUrl={signUp} pricingUrl={`${SITE_URL}/pricing/`} siteName={BRAND_NAME}>
+<BaseLayout title={title} description={description} siteUrl={DOCS_URL} signupApi={CA ? undefined : SIGNUP_API /* CloudAgent: prod API does not list docs.cloudagent.ir as an origin yet, so no check; the button is a plain link */} signupUrl={signUp} pricingUrl={`${siteUrl(lang)}/pricing/`} siteName={BRAND_NAME} lang={lang} fontPreload={fa ? vazirmatn : undefined}>
   {CA && <link slot="head" rel="icon" href="/cloudagent/favicon.svg" type="image/svg+xml" />}
+  {alternate && other && <link slot="head" rel="alternate" hreflang={lang} href={`${DOCS_URL}${here}`} />}
+  {alternate && other && <link slot="head" rel="alternate" hreflang={other} href={`${DOCS_URL}${alternate}`} />}
   {CA ? (
-    <Header slot="header" {...header}><BrandMark slot="logo" suffix="docs" /></Header>
+    <Header slot="header" {...header}><BrandMark slot="logo" suffix={t.header.suffix} /></Header>
   ) : (
     <Header slot="header" {...header} />
   )}
@@ -53,3 +70,10 @@ const footer = {
     <Footer slot="footer" {...footer} />
   )}
 </BaseLayout>
+
+<style is:global>
+  /* Persian pages: Vazirmatn for the words; code, commands and paths stay left to right. */
+  html[lang="fa"] { --font-site: "Vazirmatn Variable", "Geist", ui-sans-serif, system-ui, sans-serif; }
+  html[dir="rtl"] pre, html[dir="rtl"] code, html[dir="rtl"] kbd { direction: ltr; unicode-bidi: isolate; }
+  html[dir="rtl"] pre { text-align: left; }
+</style>

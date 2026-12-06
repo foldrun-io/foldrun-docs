@@ -1,0 +1,77 @@
+{
+  "header": {
+    "suffix": "docs",
+    "home": "{name} docs home",
+    "skip": "Skip to content",
+    "nav": "Main",
+    "menu": "Menu",
+    "signIn": "Sign in",
+    "getStarted": "Get started",
+    "language": "فارسی"
+  },
+  "nav": {
+    "gettingStarted": "Getting started",
+    "flows": "Flows",
+    "cli": "CLI",
+    "api": "API"
+  },
+  "footer": {
+    "nav": "Footer",
+    "docs": "Docs",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "gettingStarted": "Getting started",
+    "howItWorks": "How it works",
+    "cliReference": "CLI reference",
+    "apiReference": "API reference",
+    "features": "Features",
+    "pricing": "Pricing",
+    "changelog": "Changelog",
+    "status": "Status",
+    "about": "About",
+    "blog": "Blog",
+    "security": "Security",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "subprocessors": "Subprocessors",
+    "builtIn": "Built in Australia"
+  },
+  "theme": {
+    "group": "Theme",
+    "system": "Use the system theme",
+    "light": "Use the light theme",
+    "dark": "Use the dark theme"
+  },
+  "docs": {
+    "pageTitle": "{title} — {name} docs",
+    "documentation": "Documentation",
+    "sidebar": "Docs",
+    "browse": "Browse docs",
+    "crumb": "Docs",
+    "onThisPage": "On this page",
+    "prevNext": "Previous and next",
+    "previous": "Previous",
+    "next": "Next",
+    "anchor": "Link to this section",
+    "inEnglish": "English"
+  },
+  "home": {
+    "title": "Docs — {name}",
+    "heading": "Documentation",
+    "lead": "Agents are just folders and flows are numbered lists, so there is no build step: edit, check, run, deploy. Start on your own machine — none of it needs an account.",
+    "terminal": "Terminal",
+    "start": "Start on your machine",
+    "quickstart": [
+      "a workspace that already runs",
+      "validate everything — no model is called",
+      "run it, locally, for real"
+    ]
+  },
+  "moved": {
+    "title": "{title} — {name} docs",
+    "body": "This page is not in Persian yet. Opening the English page…",
+    "link": "Open the English page"
+  }
+}
