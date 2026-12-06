@@ -25,9 +25,9 @@ test("check-brand lets anchors, protocol names and kept values through", () => {
   assert.deepEqual(findings(page), []);
 });
 
-test("KODER_TOKEN and KODER_URL are not on the allow-list's FOLDRUN_ side by accident", () => {
-  // FOLDRUN_TOKEN is allowed as a variable name only because the build never prints it (brand.ts maps it).
-  assert.deepEqual(findings("<code>koder deploy</code> <code>KODER_TOKEN</code>"), []);
+test("the CLI's own variables must be the KODER_ ones: FOLDRUN_TOKEN and FOLDRUN_URL are reported", () => {
+  assert.deepEqual(findings("<code>koder deploy</code> <code>KODER_TOKEN</code> <code>$KODER_URL</code>"), []);
+  assert.deepEqual(findings("<code>FOLDRUN_TOKEN</code> <code>$FOLDRUN_URL</code>").map(([t]) => t), ["FOLDRUN_TOKEN", "$FOLDRUN_URL"]);
 });
 
 test("the koder verbs the docs print are koder's own (foldrun-cli src/koder-args.mjs)", async (t) => {

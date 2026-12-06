@@ -14,7 +14,7 @@ const CA = BRAND === "cloudagent";
 // CloudAgent's own names come from brand.ts (CLOUDAGENT): a PUBLIC_* value off
 // cloudagent.ir is not used there, so no CloudAgent page links to foldrun.
 export const DOCS_URL = CA ? CLOUDAGENT.docs : (import.meta.env.PUBLIC_DOCS_URL ?? "https://docs.foldrun.io");
-export const SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? (CA ? `${CLOUDAGENT.site}/en` : "https://foldrun.io");
+export const SITE_URL = CA ? `${CLOUDAGENT.site}/en` : (import.meta.env.PUBLIC_SITE_URL ?? "https://foldrun.io");
 export const APP_URL = CA ? CLOUDAGENT.app : (import.meta.env.PUBLIC_APP_URL ?? "https://dash.foldrun.io").replace(/\/+$/, "");
 /** The dashboard's host, for words. */
 export const APP_HOST = new URL(APP_URL).host;
@@ -35,12 +35,14 @@ export const APP_OPEN = !CA || CLOUDAGENT.appLive;
 
 /** GET <api>/signup: whether sign-up is open; buttons marked signup follow it. */
 export const SIGNUP_API = `${API_URL}/signup`;
+/** The sign-up check the header's buttons follow: CloudAgent's once its API
+ *  answers on its own name (PUBLIC_API_URL=https://api.cloudagent.ir, plan §4
+ *  step 11, which also lists docs.cloudagent.ir among the API's sign-up
+ *  origins); before that the buttons are plain links. */
+export const SIGNUP_CHECK = !CA || CLOUDAGENT.apiLive ? SIGNUP_API : undefined;
 /** The platform's status, for the footer's dot. */
-/** CloudAgent: only once its API answers on its own name (PUBLIC_API_URL set
- *  to https://api.cloudagent.ir, plan §4 step 11); until then no status dot. */
-export const STATUS_API = CA
-  ? (CLOUDAGENT.apiLive ? `${API_URL}/status` : undefined)
-  : (import.meta.env.PUBLIC_STATUS_API ?? `${API_URL}/status`);
+/** CloudAgent has no status page, so its footer has no status dot. */
+export const STATUS_API = CA ? undefined : (import.meta.env.PUBLIC_STATUS_API ?? `${API_URL}/status`);
 /** foldrun's mailbox; CloudAgent has a contact page instead (CLOUDAGENT.support). */
 export const CONTACT = CA ? undefined : "hello@foldrun.io";
 

@@ -24,7 +24,7 @@ import path from "node:path";
 /** [pattern for one whole token, why it stays]. A token is the run of
  *  letters, digits and ._-/:@$~ around the word. */
 export const ALLOW = [
-  [/^\$?FOLDRUN_[A-Z0-9_]+$/, "variables the platform reads or sets in a run (FOLDRUN_REPLY_FILE…); KODER_TOKEN/KODER_URL replace the CLI's own two"],
+  [/^\$?FOLDRUN_(?!(?:TOKEN|URL)$)[A-Z0-9_]+$/, "variables the platform reads or sets in a run (FOLDRUN_REPLY_FILE…); the CLI's own two are KODER_TOKEN/KODER_URL on CloudAgent"],
   [/^(?:X-Foldrun-[A-Za-z-]+|x-foldrun-(?:[a-z-]+|\*)?|Foldrun-(?:Version|Keepalive)):?$/, "HTTP header names the platform sends and reads (X-Foldrun-Signature, x-foldrun-customer…)"],
   [/^(?:foldrun-(?:server-tools|media-to-text|call-id):?)$/, "answer and request headers the API names (foldrun-server-tools, foldrun-call-id…)"],
   [/^(?:foldrun-cli|foldrun-webhooks)\/(?:1|&lt;version&gt;)?$/, "the User-Agent the CLI and the platform's webhooks send"],
@@ -43,9 +43,10 @@ const why = (token) => ALLOW.find(([re]) => re.test(token))?.[1];
 
 /** Values the platform takes as they are, recognised by what comes before
  *  them: the docs tool's library id for the platform's own docs. */
-const BEFORE = [/library: (?:&quot;|")$/, /libraries: \[(?:&quot;|")$/];
-/** …and by what follows: the file an account export is named. */
-const AFTER = [/^-&lt;account&gt;-export\.json/];
+const BEFORE = [/library(?:&quot;|")?: (?:&quot;|")$/, /libraries: \[(?:&quot;|")$/, /model use $/, /source(?:&quot;|")?: (?:&quot;|")$/];
+/** …and by what follows: the file an account export is named, and the
+ *  `foldrun` key of an API error body (error.foldrun). */
+const AFTER = [/^-&lt;account&gt;-export\.json/, /^(?:&quot;|"):\s*\{/];
 
 /** Every "foldrun" in one built file that is not allowed: [token, context]. */
 export function findings(html) {
@@ -61,9 +62,12 @@ export function findings(html) {
   while ((m = re.exec(text))) {
     const token = m[0].replace(/^[.:/-]+|[.:,]+$/g, (x) => (x.endsWith(".") && /foldrun\.$/i.test(m[0]) ? x : ""));
     if (why(token) || why(m[0])) continue;
-    const before = text.slice(Math.max(0, m.index - 24), m.index).replace(/<[^>]*>/g, "");
+    const before = text.slice(Math.max(0, m.index - 400), m.index).replace(/<[^>]*>/g, "").slice(-24);
     if (BEFORE.some((re) => re.test(before))) continue;
-    if (/^foldrun-$/.test(m[0]) && AFTER.some((re) => re.test(text.slice(m.index + m[0].length - 1)))) continue;
+    const after = text.slice(m.index + m[0].length, m.index + m[0].length + 400).replace(/<[^>]*>/g, "");
+    const bare = before.replace(/<[^>]*>/g, "");
+    if (/^foldrun-$/.test(m[0]) && AFTER[0].test(text.slice(m.index + m[0].length - 1))) continue;
+    if (m[0] === "foldrun" && /(?:&quot;|")$/.test(bare) && AFTER[1].test(after)) continue;
     out.push([m[0], text.slice(Math.max(0, m.index - 60), m.index + m[0].length + 40).replace(/\s+/g, " ")]);
   }
   // A fact left unfilled is a page that says "{{api}}".

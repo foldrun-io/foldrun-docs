@@ -73,7 +73,7 @@ export interface BrandFacts {
   /** Whether the dashboard answers on the brand's own name (PUBLIC_APP_URL
    *  set to it): until then the docs offer no sign-in or sign-up button. */
   appLive: boolean;
-  /** The same for the API (PUBLIC_API_URL): the footer's status dot waits for it. */
+  /** The same for the API (PUBLIC_API_URL): the header's sign-up check waits for it. */
   apiLive: boolean;
 }
 
@@ -141,6 +141,7 @@ function exact(f: BrandFacts): [RegExp, string][] {
     [/\(req, foldrun\)/g, "(req, platform)"],
     [/(?<![\w./@$:~-])foldrun\.(?=[a-z]+\(|$)/gm, "platform."],
     // The MCP server's name in an app's config: what the setup calls it on CloudAgent.
+    [/"foldrun"(: \{ "command": )/g, `"${f.cli}"$1`],
     [/(\b(?:claude|codex) mcp add(?: --[\w-]+(?: (?!foldrun\b)[\w]+)?)*) foldrun\b/g, `$1 ${f.cli}`],
     // The browser's MCP server, as the setup names it on CloudAgent.
     [/(?<![\w./@$:~-])foldrun-browser\b/g, `${f.cli}-browser`],
@@ -158,7 +159,17 @@ const VERB_ALT = [...KODER_VERBS].sort((a, b) => b.length - a.length).map(esc).j
 // "foldrun" as the command: a word of its own (not foldrun.io, @foldrun/core,
 // FOLDRUN_X, ~/.foldrun, foldrun-browser), followed by a verb, a flag, or
 // nothing more on the line.
-const CMD = new RegExp(`(?<![\\w./@$:~-])(?<!library: ")(?<!libraries: \\[")foldrun(?![\\w.@/-])(?:( code)(?![\\w-])|(?= (?:${VERB_ALT})(?![\\w-])| -| <| \\[| …| updated | \\d|\\s*$|\\s*[|;&)\\]"']))`, "gm");
+// …only where a command starts: the start of the code or a line (after a
+// `$ ` prompt), after a pipe, `&&`, `;`, `(`, `$(`, `-- ` or `run: `, or as
+// the value of a "command" field. An argument stays as written: `model use
+// foldrun`, `{ source: "foldrun" }` and `library: "foldrun"` are values the
+// API takes as they are.
+const CMD_AT = String.raw`(?:^[ \t]*(?:\$ )?|(?:\|\|?|&&|;|\$?\(|--|run:)[ \t]*|"command":\s*"|command:\s*["']?)`;
+const CMD = new RegExp(
+  `(?<![\\w./@$:~-])(?<!library: ")(?<!libraries: \\[")foldrun(?![\\w.@/-])(?:( code)(?![\\w-])|(?= (?:${VERB_ALT})(?![\\w-])))` +
+    `|(?<=${CMD_AT})foldrun(?![\\w.@/-])(?:( code)(?![\\w-])|(?= -| <| \\[| …| updated | \\d|\\s*$|\\s*[|;&)\\]"']))`,
+  "gm",
+);
 // "foldrun's own" in a code comment or trace line is the product's.
 const POSSESSIVE = /(?<![\w./@$:~-])foldrun's/g;
 // The platform's version as the dashboard shows it: "foldrun v2026.10.01.3".

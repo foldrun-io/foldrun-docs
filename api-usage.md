@@ -20,6 +20,8 @@ handful of routes are a person's alone and refuse a key — see
 
 ## Versions
 
+<!-- brand: foldrun -->
+
 The API is versioned by date, Stripe-style. Send the version your code was
 written against:
 
@@ -28,6 +30,12 @@ Foldrun-Version: 2026-10-01
 ```
 
 Every response says which version answered it, in `Foldrun-Version`.
+
+<!-- /brand -->
+<!-- brand: cloudagent
+The API is versioned by date, Stripe-style: each request is answered in your
+account's version, set below.
+-->
 
 - **No header**: for an API key, your account's pin (**API keys → API**, or
   `PATCH /v1/account/api {"version": "2026-10-01"}`), and with no pin, the
@@ -64,9 +72,10 @@ shows the platform, and warns when its commands would be refused.<!-- brand: fol
 
 <!-- brand: cloudagent
 The CLI sends the version it was built for on every call. When the platform
-refuses it, every command stops with exit 1 and says to update: run
-`{{install}}` again. `{{cli}} version` shows the platform too, and warns
-when its commands would be refused.
+refuses it, every command stops with exit 1 and says which side is older. A
+CLI older than the platform allows is updated by running `{{install}}`
+again. `{{cli}} version` shows the platform too, and warns when its commands
+would be refused.
 -->
 
 ### Deprecation policy

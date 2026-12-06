@@ -12,7 +12,7 @@ import BrandMark from "../components/BrandMark.astro";
 import Analytics from "../components/Analytics.astro";
 import "@fontsource-variable/vazirmatn";
 import vazirmatn from "@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url";
-import { DOCS_URL, SITE_URL, signIn, signUp, SIGNUP_API, STATUS_API, CONTACT, APP_OPEN, nav, footer as footerColumns, siteUrl } from "../lib/site.ts";
+import { DOCS_URL, SITE_URL, signIn, signUp, SIGNUP_CHECK, STATUS_API, CONTACT, APP_OPEN, nav, footer as footerColumns, siteUrl } from "../lib/site.ts";
 import { BRAND, BRAND_NAME } from "../lib/brand.ts";
 import { strings, fill, docHref, otherLang, DEFAULT_LANG, type Lang } from "../i18n/i18n.ts";
 const CA = BRAND === "cloudagent";
@@ -53,7 +53,7 @@ const footer = {
 const here = Astro.url.pathname;
 ---
 
-<BaseLayout title={title} description={description} siteUrl={DOCS_URL} signupApi={CA ? undefined : SIGNUP_API /* CloudAgent: prod API does not list docs.cloudagent.ir as an origin yet, so no check; the button is a plain link */} signupUrl={APP_OPEN ? signUp : undefined} pricingUrl={`${siteUrl(lang)}/pricing/`} siteName={BRAND_NAME} lang={lang} fontPreload={fa ? vazirmatn : undefined}>
+<BaseLayout title={title} description={description} siteUrl={DOCS_URL} signupApi={SIGNUP_CHECK} signupUrl={APP_OPEN ? signUp : undefined} pricingUrl={`${siteUrl(lang)}/pricing/`} siteName={BRAND_NAME} lang={lang} fontPreload={fa ? vazirmatn : undefined}>
   {CA && <link slot="head" rel="icon" href="/cloudagent/favicon.svg" type="image/svg+xml" />}
   {alternate && other && <link slot="head" rel="alternate" hreflang={lang} href={`${DOCS_URL}${here}`} />}
   {alternate && other && <link slot="head" rel="alternate" hreflang={other} href={`${DOCS_URL}${alternate}`} />}

@@ -139,7 +139,7 @@ projects and remove them (`PATCH`/`DELETE /v1/team/members/<id>`), and set
 that person's name and timezone (`POST /v1/auth/name`, `/v1/auth/timezone`).
 It acts at the lower of its role and the person's role now — an owner's is an
 admin, so making, changing or removing an admin stays in the browser — in the
-projects both allow, and the audit entry says `via: foldrun login` with the
+projects both allow, and the audit entry says `via: foldrun login`<!-- brand: keep --> with the
 key's id. A request carrying a key is decided by the key, never by a cookie
 beside it. Transfer, password, email, two-step sign-in, sessions, avatars and
 closing the account stay a signed-in session's.
