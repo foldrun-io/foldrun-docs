@@ -297,7 +297,10 @@ const CLOSE = /^<!--\s*brand:\s*\)\s*(?:cloudagent:\s*([\s\S]*?))?\s*-->$/;
 //                                  enum value, a library id), kept on CloudAgent.
 const KEEP = /^<!--\s*brand:\s*keep\s*-->$/;
 /** A heading's pinned anchor, `## عنوان {#anchor}` (Persian pages). */
-const ANCHOR = /\s*\{#([\w-]+)\}\s*$/;
+// Smart punctuation has already made "--" an en dash and "---" an em dash
+// in the text: read them back as the hyphens the anchor was written with.
+const ANCHOR = /\s*\{#([\w\u2013\u2014-]+)\}\s*$/;
+const unsmart = (id: string) => id.replace(/\u2014/g, "---").replace(/\u2013/g, "--");
 const BLOCK_PARENTS = new Set(["root", "listItem", "blockquote"]);
 const CONTAINERS = ["tableRow", "listItem", "paragraph"];
 
@@ -346,7 +349,8 @@ function inlineWords(words: string): unknown[] {
 }
 
 function brandMarkdownOnce(raw: string, name: string): string {
-  const text = fillFacts(cloudagentText(raw)).replace(/<!--[\s\S]*?-->\s*/g, "");
+  // A heading's pinned anchor ({#id}, Persian pages) is not part of its words.
+  const text = fillFacts(cloudagentText(raw)).replace(/<!--[\s\S]*?-->\s*/g, "").replace(/^(#{1,6} .*?)[ \t]*\{#[\w-]+\}[ \t]*$/gm, "$1");
   let out = "";
   let last = 0;
   for (const m of text.matchAll(/(`+)([\s\S]*?[^`])\1(?!`)/g)) {
@@ -447,9 +451,9 @@ export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME, doc
           ctx.setField(tail, "value", (tail.value ?? "").slice(0, pinned.index));
           // Taken: a later heading with the same words gets -1; an earlier one
           // that already has it is the author's mistake, said at build time.
-          if (slugger.slug(pinned[1]) !== pinned[1]) throw new Error(`brand: {#${pinned[1]}} is already the id of an earlier heading on this page`);
+          if (slugger.slug(unsmart(pinned[1])) !== unsmart(pinned[1])) throw new Error(`brand: {#${unsmart(pinned[1])}} is already the id of an earlier heading on this page`);
         }
-        const id = pinned ? pinned[1] : headingSlug(ctx.textContent(node), slugger);
+        const id = pinned ? unsmart(pinned[1]) : headingSlug(ctx.textContent(node), slugger);
         ctx.setField(node, "data", { ...(node.data ?? {}), hProperties: { ...((node.data as { hProperties?: object } | undefined)?.hProperties ?? {}), id } });
       },
       text(node, ctx) {
