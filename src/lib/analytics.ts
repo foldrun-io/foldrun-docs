@@ -18,7 +18,8 @@
 //
 // The project token is PostHog's public key (phc_…): it can only send events,
 // and every reader's browser sees it anyway. Session recordings hide every
-// form field, and any text marked data-ph-mask.
+// form field, and any text marked data-ph-mask; no request or response bodies
+// or headers are recorded (a sign-up sends the person's email to the API).
 //
 // Nothing starts on localhost, on a branch preview (*.pages.dev) or in a
 // browser driven by a test (Playwright and CI set navigator.webdriver), so
@@ -49,7 +50,7 @@ export function startAnalytics(): void {
     autocapture: true,
     enable_heatmaps: true,
     capture_dead_clicks: true,
-    session_recording: { maskAllInputs: true, maskTextSelector: "[data-ph-mask]" },
+    session_recording: { maskAllInputs: true, maskTextSelector: "[data-ph-mask]", recordBody: false, recordHeaders: false },
     disable_session_recording: false,
     // A test browser looks like a bot to PostHog, which would drop its events.
     opt_out_useragent_filter: TEST,
