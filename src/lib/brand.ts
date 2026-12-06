@@ -83,7 +83,14 @@ const CA_SITE = "https://cloudagent.ir";
  *  indexes), not the CloudAgent name its links use. */
 export const BUILT_DOCS_URL = (env("PUBLIC_DOCS_URL") ?? (BRAND === "cloudagent" ? "https://docs.cloudagent.ir" : "https://docs.foldrun.io")).replace(/\/+$/, "");
 /** CloudAgent's English pages on its site (PUBLIC_SITE_URL, kept to CloudAgent's domain). */
-export const CLOUDAGENT_SITE_EN = own("PUBLIC_SITE_URL", `${CA_SITE}/en`);
+export const CLOUDAGENT_SITE_EN = `${own("PUBLIC_SITE_URL", `${CA_SITE}/en`).replace(/\/+$/, "").replace(/\/en$/, "")}/en`;
+/** CloudAgent's facts as its English pages give them: the site and the
+ *  contact page in English (cloudagent.ir/en), so an English page never
+ *  sends its reader to a Persian one. */
+export function englishFacts(f: BrandFacts): BrandFacts {
+  const site = `${f.site.replace(/\/+$/, "").replace(/\/en$/, "")}/en`;
+  return { ...f, site, support: `${site}/contact/`, docs: `${f.docs.replace(/\/+$/, "")}/en` };
+}
 export const CLOUDAGENT: BrandFacts = {
   cli: "koder",
   env: "KODER",
@@ -224,9 +231,8 @@ const PROSE_CODE = new RegExp(`${NOT_PART}foldrun code(?![\\w-])`, "g");
 const WORD = new RegExp(`${NOT_PART}[Ff]oldrun${NOT_HOST}`, "g");
 
 /** Text with the brand's name in place of "foldrun". */
-export function brandText(text: string, name: string = BRAND_NAME): string {
+export function brandText(text: string, name: string = BRAND_NAME, f: BrandFacts = CLOUDAGENT): string {
   if (name === "foldrun") return text;
-  const f = CLOUDAGENT;
   return applyAll(text, exact(f)).replace(PROSE_CODE, f.cli).replace(WORD, name);
 }
 
@@ -290,6 +296,8 @@ const CLOSE = /^<!--\s*brand:\s*\)\s*(?:cloudagent:\s*([\s\S]*?))?\s*-->$/;
 //                                  platform sends or takes as it is (an
 //                                  enum value, a library id), kept on CloudAgent.
 const KEEP = /^<!--\s*brand:\s*keep\s*-->$/;
+/** A heading's pinned anchor, `## عنوان {#anchor}` (Persian pages). */
+const ANCHOR = /\s*\{#([\w-]+)\}\s*$/;
 const BLOCK_PARENTS = new Set(["root", "listItem", "blockquote"]);
 const CONTAINERS = ["tableRow", "listItem", "paragraph"];
 
@@ -384,7 +392,13 @@ function container(node: Node, ctx: Ctx): Node | undefined {
 /** {{facts}} are filled in CloudAgent's own pages (brands/cloudagent/) only:
  *  a shared doc's "{{topic}}" is a flow's template, never a fact. */
 const facts = (ctx: Ctx, text: string): string =>
-  ctx.fileURL && decodeURIComponent(ctx.fileURL.pathname).includes("/brands/") ? fillFacts(text) : text;
+  ctx.fileURL && decodeURIComponent(ctx.fileURL.pathname).includes("/brands/") ? fillFacts(text, factsFor(ctx)) : text;
+
+/** Whether the page is one of CloudAgent's Persian pages (brands/cloudagent/fa/). */
+const persian = (ctx: Ctx): boolean => !!ctx.fileURL && decodeURIComponent(ctx.fileURL.pathname).includes("/brands/cloudagent/fa/");
+/** The facts in the page's own language: every link from a Persian page
+ *  stays Persian, every link from an English one English. */
+const factsFor = (ctx: Ctx): BrandFacts => (persian(ctx) ? CLOUDAGENT : englishFacts(CLOUDAGENT));
 
 /** foldrun's build: the markers go, nothing else changes. */
 function foldrunMarkers(): MdastPluginDefinition {
@@ -401,24 +415,45 @@ function foldrunMarkers(): MdastPluginDefinition {
 /** CloudAgent's docs, from the same markdown: the name in prose, `koder` and
  *  the brand's hosts in code and links, marked blocks swapped, and every
  *  heading's anchor taken from the heading as written. */
-export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME): MdastPluginDefinition | (() => MdastPluginDefinition) {
+/** docs: the slugs this build publishes, so a swapped link to /en/ or a
+ *  page that is not a doc is left as written. */
+export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME, docs: readonly string[] = []): MdastPluginDefinition | (() => MdastPluginDefinition) {
+  const SWAP_DOCS = new Set(docs);
   if (name === "foldrun") return foldrunMarkers();
   // Where English docs are served on this site ("/en" on CloudAgent's): links
   // written in a <!-- brand: cloudagent --> block point there.
   const enBase = new URL(origins.docs).pathname.replace(/\/+$/, "");
-  const swapLinks = (md: string) =>
-    md.replace(/\]\((?:\.\/)?([a-z0-9][a-z0-9-]*)(?:\.md)?\/?(#[^)\s]*)?\)/g, (_, slug: string, hash = "") => `](${enBase}/${slug}/${hash})`);
+  const swapLinks = (md: string, base: string) =>
+    md
+      .replace(/\]\((?:\.\/|\/)?([a-z0-9][a-z0-9-]*)(?:\.md)?\/?([?#][^)\s]*)?(\s+"[^"]*")?\)/g, (all, slug: string, hash = "", title = "") =>
+        SWAP_DOCS.has(slug) ? `](${base}/${slug}/${hash}${title})` : all)
+      .replace(/\]\(\/([?#][^)\s]*)?(\s+"[^"]*")?\)/g, (_, hash = "", title = "") => `](${base}/${hash}${title})`);
+  // A Persian page's origins: the brand's Persian site and the docs' root.
+  const docsRoot = origins.docs.replace(/\/+$/, "").slice(0, origins.docs.replace(/\/+$/, "").length - enBase.length);
+  const persianOrigins: BrandOrigins = { site: CLOUDAGENT.site, app: origins.app, docs: docsRoot };
   return () => {
     const slugger = new Slugger();
     const dropped = new Set<string>();
     return {
       name: "foldrun-brand-words",
       heading(node, ctx) {
-        const id = headingSlug(ctx.textContent(node), slugger);
+        // A Persian page keeps the English page's anchor, written after the
+        // heading as {#anchor}: links into the page (checks#config-x, which
+        // koder prints) and the language switch land on the same section.
+        const kids = (node.children ?? []) as readonly Node[];
+        const tail = kids[kids.length - 1];
+        const pinned = persian(ctx) && tail?.type === "text" ? ANCHOR.exec(tail.value ?? "") : null;
+        if (pinned) {
+          ctx.setField(tail, "value", (tail.value ?? "").slice(0, pinned.index));
+          // Taken: a later heading with the same words gets -1; an earlier one
+          // that already has it is the author's mistake, said at build time.
+          if (slugger.slug(pinned[1]) !== pinned[1]) throw new Error(`brand: {#${pinned[1]}} is already the id of an earlier heading on this page`);
+        }
+        const id = pinned ? pinned[1] : headingSlug(ctx.textContent(node), slugger);
         ctx.setField(node, "data", { ...(node.data ?? {}), hProperties: { ...((node.data as { hProperties?: object } | undefined)?.hProperties ?? {}), id } });
       },
       text(node, ctx) {
-        const value = brandText(facts(ctx, node.value), name);
+        const value = brandText(facts(ctx, node.value), name, factsFor(ctx));
         if (value !== node.value) ctx.setField(node, "value", value);
       },
       inlineCode(node, ctx) {
@@ -464,14 +499,14 @@ export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME): Md
           ctx.replaceNode(node, [...node.children] as never);
           return;
         }
-        const url = applyAll(brandUrl(facts(ctx, node.url), origins), exact(CLOUDAGENT));
+        const url = applyAll(brandUrl(facts(ctx, node.url), persian(ctx) ? persianOrigins : origins), exact(factsFor(ctx)));
         if (url !== node.url) ctx.setField(node, "url", url);
       },
       html(node, ctx) {
         const v = node.value.trim();
         const swap = ONLY_CLOUDAGENT.exec(v);
         if (swap) {
-          ctx.replaceNode(node, { raw: swapLinks(fillFacts(swap[1])), mdxExpressions: false });
+          ctx.replaceNode(node, { raw: swapLinks(fillFacts(swap[1], factsFor(ctx)), persian(ctx) ? "" : enBase), mdxExpressions: false });
           return;
         }
         if (OPEN.test(v)) {
@@ -484,7 +519,7 @@ export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME): Md
           const words = CLOSE.exec((parent.children[end].value ?? "").trim())![1] ?? "";
           const close = parent.children[end];
           for (const n of parent.children.slice(at, end)) ctx.removeNode(n);
-          if (words) ctx.replaceNode(close, inlineWords(fillFacts(words)) as never);
+          if (words) ctx.replaceNode(close, inlineWords(fillFacts(words, factsFor(ctx))) as never);
           else ctx.removeNode(close);
           return;
         }

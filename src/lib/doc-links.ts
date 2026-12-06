@@ -15,7 +15,7 @@
 // their content as a string and are never descended into.
 
 import type { MdastPluginDefinition } from "satteri";
-import { allDocs } from "./docs.ts";
+import { allDocs, brandDocs } from "./docs.ts";
 
 type Text = { type: "text"; value: string };
 type Link = { type: "link"; url: string; title: null; children: Text[] };
@@ -25,8 +25,12 @@ type Link = { type: "link"; url: string; title: null; children: Text[] };
 // that resolves to the right page. This site serves /<slug>/ with a trailing
 // slash, where the same href resolved to /agents/runs: no such page, and the
 // host answered with its fallback page instead of an error, so ~60 links were
-// quietly dead. Here a link to a shipped doc becomes absolute.
-const RELATIVE_DOC = /^(?:\.\/)?([a-z0-9][a-z0-9-]*)(?:\.md)?\/?(#.*)?$/;
+// quietly dead. Here a link to a shipped doc becomes absolute. An absolute
+// one (`/deploying/`) gets the base too: on CloudAgent's site the root is the
+// Persian page, so an English page's link would change language.
+const RELATIVE_DOC = /^(?:\.\/)?([a-z0-9][a-z0-9-]*)(?:\.md)?\/?([?#].*)?$/;
+/** `/deploying/`, `/` (the home): written from the root, as the foldrun build serves it. */
+const ROOT_DOC = /^\/(?:([a-z0-9][a-z0-9-]*)\/?)?([?#].*)?$/;
 
 const WIKILINK = /\[\[([^\]]+)\]\]/g;
 
@@ -38,7 +42,11 @@ const REPO_URL = "https://github.com/foldrun-io/foldrun-docs";
 // pipeline rather than by a hand-written guess at its shape.
 /** base: where the English docs are served ("" or "/en", astro.config.ts). */
 export function docLinks(base = ""): MdastPluginDefinition {
-  const shipped = new Set(allDocs());
+  const shipped = new Set([...allDocs(), ...brandDocs()]);
+  // CloudAgent's Persian pages (brands/cloudagent/fa/) are served at the
+  // root: their links stay in Persian, at the root, not under the English base.
+  const baseFor = (ctx: { fileURL?: URL }) =>
+    ctx.fileURL && decodeURIComponent(ctx.fileURL.pathname).includes("/brands/cloudagent/fa/") ? "" : base;
 
   return {
     name: "foldrun-doc-links",
@@ -57,7 +65,7 @@ export function docLinks(base = ""): MdastPluginDefinition {
         if (m.index > last) out.push({ type: "text", value: node.value.slice(last, m.index) });
         out.push({
           type: "link",
-          url: `${base}/${slug}/`,
+          url: `${baseFor(ctx)}/${slug}/`,
           title: null,
           children: [{ type: "text", value: slug }],
         });
@@ -69,12 +77,23 @@ export function docLinks(base = ""): MdastPluginDefinition {
       if (last < node.value.length) out.push({ type: "text", value: node.value.slice(last) });
       ctx.replaceNode(node, out);
     },
+    // A reference definition ([g]: /claude-code/) is a link too.
+    definition(node, ctx) {
+      relink(node, ctx);
+    },
     link(node, ctx) {
-      // A repo file beside the docs (LICENSING.md's "[LICENSE](LICENSE)": the
-      // same file in every foldrun repo) is not a page here; on GitHub it is.
-      if (REPO_FILE.test(node.url)) return ctx.setProperty(node, "url", `${REPO_URL}/blob/main/${node.url}`);
-      const m = RELATIVE_DOC.exec(node.url);
-      if (m && shipped.has(m[1])) ctx.setProperty(node, "url", `${base}/${m[1]}/${m[2] ?? ""}`);
+      relink(node, ctx);
     },
   };
+
+  function relink(node: { url: string }, ctx: { fileURL?: URL; setProperty: (n: never, k: "url", v: string) => void }) {
+    // A repo file beside the docs (LICENSING.md's "[LICENSE](LICENSE)": the
+    // same file in every foldrun repo) is not a page here; on GitHub it is.
+    if (REPO_FILE.test(node.url)) return ctx.setProperty(node as never, "url", `${REPO_URL}/blob/main/${node.url}`);
+    const m = RELATIVE_DOC.exec(node.url);
+    if (m && shipped.has(m[1])) return ctx.setProperty(node as never, "url", `${baseFor(ctx)}/${m[1]}/${m[2] ?? ""}`);
+    // Only a two-language build moves a root link: foldrun's pages keep theirs as written.
+    const r = base ? ROOT_DOC.exec(node.url) : null;
+    if (r && (!r[1] || shipped.has(r[1]))) ctx.setProperty(node as never, "url", `${baseFor(ctx)}/${r[1] ? `${r[1]}/` : ""}${r[2] ?? ""}`);
+  }
 }
