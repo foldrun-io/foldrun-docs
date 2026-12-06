@@ -159,7 +159,7 @@ self-hosted install reads the variable as before.
 | variable | |
 |---|---|
 | `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` | the platform's default model credential |
-| `ANTHROPIC_DEFAULT_HAIKU_MODEL`, `…_SONNET_MODEL`, `…_OPUS_MODEL` | which model each tier (`fast`, `default`, `max`) resolves to |
+| `ANTHROPIC_DEFAULT_HAIKU_MODEL`, `…_SONNET_MODEL`, `…_OPUS_MODEL`, `…_FABLE_MODEL` | which model each family's bare name (`haiku`, `sonnet`, `opus`, `fable`) resolves to |
 | `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN` | point the default credential at a compatible endpoint |
 | `FOLDRUN_FALLBACK_BASE_URL`, `FOLDRUN_FALLBACK_TOKEN`, `FOLDRUN_FALLBACK_{HAIKU,SONNET,OPUS}_MODEL` | a second endpoint a step retries on when the primary refuses |
 
