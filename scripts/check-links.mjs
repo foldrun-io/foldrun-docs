@@ -44,6 +44,13 @@ function ids(file) {
   return idsCache.get(file);
 }
 
+/** The built page a forwarding page (meta refresh) sends its reader to, or null. */
+function forwardsTo(file) {
+  if (!file.endsWith(".html")) return null;
+  const m = /http-equiv="refresh" content="\d+;\s*url=([^"]+)"/.exec(fs.readFileSync(path.join(root, file), "utf8"));
+  return m ? page(m[1].split("#")[0]) : null;
+}
+
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 
 const bad = [];
@@ -59,10 +66,65 @@ for (const file of [...files].filter((f) => f.endsWith(".html")).sort()) {
       bad.push(`${file} → ${href} (no such page)`);
       continue;
     }
-    if (frag && target.endsWith(".html") && !ids(target).has(decodeURIComponent(frag))) bad.push(`${file} → ${href} (no #${frag} on ${target})`);
+    // A Persian address with no Persian page forwards to the English one, keeping the #anchor.
+    const landed = forwardsTo(target) ?? target;
+    if (frag && landed.endsWith(".html") && !ids(landed).has(decodeURIComponent(frag))) bad.push(`${file} → ${href} (no #${frag} on ${landed})`);
   }
 }
 
+// A two-language build (CloudAgent's: Persian at the root, English under
+// /en/): every link on a page stays in the page's language, header, sidebar,
+// footer and text alike. An English page never sends its reader to a Persian
+// page or the Persian site; a Persian page never to an English page or one
+// that forwards there (no Persian page yet). The language switch ("English",
+// "فارسی") is the one way across.
+const twoLang = files.has("en/index.html");
+const DOCS_HOST = process.env.DOCS_HOST ?? "docs.cloudagent.ir";
+const SITE_HOST = process.env.SITE_HOST ?? "cloudagent.ir";
+const langOf = (p) => (/^\/en(\/|$)/.test(p) ? "en" : "fa");
+const forwards = (file) => forwardsTo(file) !== null;
+const SWITCH = new Set(["English", "فارسی"]);
+const untranslated = new Set();
+if (twoLang) {
+  for (const file of [...files].filter((f) => f.endsWith(".html")).sort()) {
+    if (forwards(file)) continue;
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    const here = new URL(`https://${DOCS_HOST}/${file.replace(/index\.html$/, "")}`);
+    const from = langOf(here.pathname);
+    const art = /<article[\s\S]*<\/article>/.exec(html);
+    const inArticle = (i) => !!art && i >= art.index && i < art.index + art[0].length;
+    for (const a of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+      const [, attrs, inner] = a;
+      const raw = /\shref="([^"]*)"/.exec(attrs)?.[1];
+      // The switch is in the header and the menu, never in a page's text.
+      if (raw === undefined || (!inArticle(a.index) && SWITCH.has(inner.replace(/<[^>]+>/g, "").trim()))) continue;
+      let u;
+      try { u = new URL(decode(raw), here); } catch { continue; }
+      let to;
+      if (u.hostname === SITE_HOST) to = langOf(u.pathname);
+      else if (u.hostname === DOCS_HOST) {
+        if (/\.[a-z0-9]+$/i.test(u.pathname) && !u.pathname.endsWith(".html")) continue; // a file (sitemap, image), not a page
+        to = langOf(u.pathname);
+        const target = page(u.pathname);
+        // A doc with no Persian page yet: its Persian address forwards to the
+        // English one. Counted, not failed; with every page translated there
+        // are none, and a link to an English page is then always an error.
+        if (to === "fa" && target && forwards(target)) {
+          if (from === "fa") { untranslated.add(u.pathname); continue; }
+          bad.push(`${file} → ${raw} (an English page linking to a Persian address)`);
+          continue;
+        }
+        if (from === "fa" && to === "en") {
+          const fa = page(u.pathname.replace(/^\/en/, ""));
+          if (!fa || forwards(fa)) { untranslated.add(u.pathname.replace(/^\/en/, "")); continue; }
+        }
+      } else continue;
+      if (to !== from) bad.push(`${file} → ${raw} (${from === "en" ? "an English" : "a Persian"} page linking to the ${to === "en" ? "English" : "Persian"} side)`);
+    }
+  }
+}
+
+if (untranslated.size) console.log(`check-links: Persian pages still link to ${untranslated.size} doc(s) with no Persian page: ${[...untranslated].sort().join(" ")}`);
 if (bad.length) {
   console.error(`check-links: ${bad.length} link(s) land nowhere:\n  ${bad.join("\n  ")}`);
   process.exit(1);
