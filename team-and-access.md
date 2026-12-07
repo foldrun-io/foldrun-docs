@@ -52,7 +52,9 @@ project's `AGENTS.md`** (below the frontmatter): it is the project's
 instructions, which every agent and every coding agent on the project reads,
 so only an admin changes it. The block the CLI keeps there for coding tools
 (between `<!-- BEGIN:foldrun-agent-rules -->` and its end marker) is not part
-of it, and line endings do not count. An editor still edits every other key
+of it — no agent reads it from the platform (the runner strips it, and a
+coding tool reads the copy in the person's own checkout) — and line endings
+do not count. An editor still edits every other key
 and may deploy, import or restore anything that leaves those keys and that
 text as they are; a change to a key is refused with a `403` that names the
 key, a change to the text with a `403` whose `code` is
