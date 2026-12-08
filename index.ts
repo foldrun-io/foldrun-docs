@@ -64,7 +64,7 @@ export const GROUPS: DocGroup[] = [
   {
     title: "Your account",
     blurb: "People, roles, keys, getting a workspace onto the platform, and getting it back.",
-    slugs: ["team-and-access", "deploying", "providers", "backups-and-restore", "feature-flags"],
+    slugs: ["team-and-access", "repositories", "deploying", "providers", "backups-and-restore", "feature-flags"],
   },
   {
     title: "Operating it",
