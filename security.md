@@ -379,7 +379,9 @@ Signing in, in particular:
   last ten minutes, and each change is mailed to you. A challenge is used
   once, lives five minutes, and is answered only from the browser that asked
   for it; a passkey whose counter goes back (a copied device) is refused.
-  Losing every passkey loses nothing: the emailed code still signs you in;
+  A password reset removes every passkey, as it unlinks GitHub and GitLab,
+  so one added by whoever had the account is gone; losing every passkey
+  loses nothing: the emailed code still signs you in;
 - a password reset mails at most three links an hour to one address (the
   links sent in place of a code count too), and
   one caller can use at most a small share of the install's hourly reset
