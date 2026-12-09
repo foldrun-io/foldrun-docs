@@ -110,7 +110,10 @@ not the bill; it is in each step's tooltip, and in Usage.
 
 Every page counts runs the same way. **Completed** is a run that ran to the
 end without failing, whatever it found; the rate is completed out of
-completed plus failed, and a run a person stopped is left out. What the
+completed plus failed, and a run a person stopped is left out: its `status`
+is stored as `failed`, its `outcome` (in the runs list, the run's own answer
+and its wait verdict) is `stopped`, and it sends no `failed` alert. A run
+the run length limit ended is a failure (a timeout). What the
 completed runs found is counted beside it: **blocked** (BLOCKED), **problem
 found** (BAD), and **nothing to do** (QUIET).
 
