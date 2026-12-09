@@ -94,7 +94,9 @@ answer is `503` with `Retry-After` and `error.retry_after` — never a `4xx`,
 which says the request was wrong. So is `billing_unreadable` (the account's
 subscription could not be read just now; nothing was started or charged).
 Neither is kept for an `Idempotency-Key`: the retry under the same key is
-tried again. A run start retried after a `503` may find the first attempt
+tried again — except a `503` that says the change may or may not have been
+saved (no `Retry-After`): read it back, and if it is not there send it with a
+new key; the same key gets the same answer. A run start retried after a `503` may find the first attempt
 did make its run: an agent start sent with a `request` id (below) gets that
 run back instead of a second one; for a flow start, look at its runs
 (`GET …/runs`) before starting it again. A `503` that names a run (`runId`,
