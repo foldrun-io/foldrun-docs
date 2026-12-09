@@ -55,6 +55,8 @@ setting and never editable from a web page.
 | `admission.deploy_per_account` | `FOLDRUN_ADMISSION_DEPLOY` | `2` | Deploys one account may have in progress; the next is answered `429` with `Retry-After`. 0: no cap. |
 | `admission.run_start_per_account` | `FOLDRUN_ADMISSION_RUN_START` | `2` | Runs one account may be starting at the same moment (the start, not the run). 0: no cap. |
 | `admission.upload_per_account` | `FOLDRUN_ADMISSION_UPLOAD` | `4` | File uploads one account may have in progress. 0: no cap. |
+| `admission.run_start_waiting` | `FOLDRUN_ADMISSION_RUN_START_WAITING` | `14` | Run starts that find the account's starts at their limit wait in a short line, oldest first, instead of a 429 at once (needs Valkey; without it a full door refuses at once). Past this many waiting, or past the wait, `429` with `Retry-After`. 0: no line. |
+| `admission.wait_seconds` | `FOLDRUN_ADMISSION_WAIT_SECONDS` | `3` | How long a start waits in that line for a permit before it is answered `429` (or `503`) with `Retry-After`. It waits before it touches the database. 0: no line. |
 | `admission.install_cap` | `FOLDRUN_ADMISSION_INSTALL_CAP` | `0` | Deploys, starts and uploads at once across every account; past it a request is answered `503` with `Retry-After`. Answers, approvals, stops and a worker finishing a step never count against it. 0: no cap. |
 | `admission.retry_after_seconds` | `FOLDRUN_ADMISSION_RETRY_AFTER` | `3` | What a turned-away request is told to wait. |
 | `admission.permit_seconds` | `FOLDRUN_ADMISSION_PERMIT_SECONDS` | `120` | Longest a permit is held; one a request never gave back lapses after this. Owners only. |
