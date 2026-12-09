@@ -97,7 +97,10 @@ Neither is kept for an `Idempotency-Key`: the retry under the same key is
 tried again. A run start retried after a `503` may find the first attempt
 did make its run: an agent start sent with a `request` id (below) gets that
 run back instead of a second one; for a flow start, look at its runs
-(`GET …/runs`) before starting it again. Many starts of one account at once wait
+(`GET …/runs`) before starting it again. A `503` that names a run (`runId`,
+no `Retry-After`) came after that run was recorded, and it will start: read it
+at `GET …/runs/<runId>`; that answer is kept for the `Idempotency-Key`, so a
+retry under the same key gets it back and never starts a second run. Many starts of one account at once wait
 at the door in a short line (at most 14, at most 3 s) and go in as earlier
 starts finish; past that they are `429` `busy_account` with `Retry-After`.
 
