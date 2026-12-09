@@ -60,7 +60,9 @@ export function nav(lang: Lang) {
     { href: d("flows"), label: t.flows },
     { href: d("cli"), label: t.cli },
     { href: d("api"), label: t.api },
-    { href: siteUrl(lang), label: CA ? "cloudagent.ir" : "foldrun.io" },
+    // CloudAgent's logo already goes to cloudagent.ir, as on its other sites,
+    // so its menu has no second link there (owner, 9 Dec 2026).
+    ...(CA ? [] : [{ href: siteUrl(lang), label: "foldrun.io" }]),
   ];
 }
 
