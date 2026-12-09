@@ -95,8 +95,9 @@ which says the request was wrong. So is `billing_unreadable` (the account's
 subscription could not be read just now; nothing was started or charged).
 Neither is kept for an `Idempotency-Key`: the retry under the same key is
 tried again. A run start retried after a `503` may find the first attempt
-did make its run — send a `request` id with the start (below) to get that
-run back instead of a second one. Many starts of one account at once wait
+did make its run: an agent start sent with a `request` id (below) gets that
+run back instead of a second one; for a flow start, look at its runs
+(`GET …/runs`) before starting it again. Many starts of one account at once wait
 at the door in a short line (at most 14, at most 3 s) and go in as earlier
 starts finish; past that they are `429` `busy_account` with `Retry-After`.
 
