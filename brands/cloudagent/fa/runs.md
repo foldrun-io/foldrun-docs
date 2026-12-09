@@ -798,7 +798,8 @@ turns are not in the summary» یا «The earlier summary was cut».
   تایپ کنید یک نوبت است (بدون `send` و بدون نقل‌قول)؛ خطی که با `/` شروع شود
   یک دستور koder است، اما فقط آن‌هایی که آنجا معنا دارند اجرا می‌شوند:
   `/sessions` (فهرست آن، `share`، `join`، `shared …`)، `/resume`، `/help`،
-  `/status` و `/quit`؛ هر دستور دیگر و `!command` می‌گوید اول با `/resume` به
+  `/status`، `/theme line`، `/theme box`، `/theme jobs` (با on|off یا بدون آن)
+  و `/quit`؛ هر دستور دیگر (بقیه `/theme` هم) و `!command` می‌گوید اول با `/resume` به
   گفت‌وگوی خودتان برگردید. گفت‌وگوی خودتان دقیقاً همان‌طور که بود می‌ماند:
   `/resume` آن را اول فهرست می‌کند («your own conversation») و شما را برمی‌گرداند،
   و جلسه مشترک (`shared · acme/desk`) را هم برای باز کردن دوباره فهرست می‌کند.
