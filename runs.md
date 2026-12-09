@@ -505,7 +505,8 @@ tests, so "what does a test run refuse" is a file and not a search.
 ## Stopping, re-running, promoting
 
 **Stop** ends the run and destroys its sandbox, not just the record. A
-stopped run is recorded as stopped; it never quietly completes.
+stopped run is recorded as stopped (its `outcome` is `stopped`, its `status`
+stays `failed`); it never quietly completes.
 
 **Re-run with an edit.** On a finished run, a step's **edit & re-run** opens
 its instruction: change it and re-run from that step, with the earlier steps
