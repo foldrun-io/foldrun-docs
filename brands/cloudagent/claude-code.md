@@ -11,8 +11,10 @@ one command, shows how to check it, and how to fix it by hand.
   the setup signs you in.
 - macOS, Linux, WSL or Windows. The setup installs Node.js, Claude Code and
   the `{{cli}}` CLI if they are missing.
-- **In Iran:** turn your VPN on for the setup only. The sign-in page needs
-  it. Once set up, Claude Code works with the VPN on or off: it talks to
+- **In Iran:** turn your VPN on while the setup runs. It is for the setup's
+  downloads: Claude Code, Node.js and npm's packages come from sites that
+  refuse Iran under sanctions (claude.ai, nodejs.org, npm). Signing in does
+  not need it. Once set up, Claude Code works with the VPN on or off: it talks to
   CloudAgent through an address Iran's filter does not slow down (see
   [The gateway address](#the-gateway-address)).
 
@@ -128,7 +130,8 @@ settings file.
 | What you see | What to do |
 |---|---|
 | "No response from the gateway", or a reply that never comes | Check the [gateway address](#check-it); from Iran it must be the gateway address above. |
-| The sign-in "code expired", or the sign-in page could not be reached | The sign-in page needs a VPN from Iran: turn it on and run the setup again. |
+| The sign-in "code expired" | A sign-in code lasts five minutes: run the setup again and approve it straight away. Signing in does not need a VPN. |
+| Claude Code, Node.js or an npm package could not be downloaded | From Iran these sites need a VPN: turn it on and run the setup again. |
 | `402` or "move up to a bigger plan" | Your plan's credit is used up, or the model is not in your plan: upgrade or top up. |
 | `401` | The key was revoked or replaced: run the setup again. |
 | Anything else | Run `{{cli}} doctor`: it checks the road from this computer and names the cause and the fix. |
