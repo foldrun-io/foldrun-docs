@@ -2,6 +2,7 @@
   "header": {
     "suffix": "docs",
     "home": "{name} docs home",
+    "site": "{name} home",
     "skip": "Skip to content",
     "nav": "Main",
     "menu": "Menu",

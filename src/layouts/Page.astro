@@ -32,14 +32,16 @@ const other = otherLang(lang);
 const switchHref = other ? (alternate ?? docHref(other)) : undefined;
 // Each brand renders its own header and footer: a logo slot written behind a
 // condition still counts as filled, and foldrun's mark would vanish.
+// CloudAgent's logo goes to its own site, cloudagent.ir (owner, 9 Dec 2026);
+// foldrun's stays the docs home.
 const header = {
-  home: docHref(lang),
+  home: CA ? siteUrl(lang) : docHref(lang),
   suffix: t.header.suffix,
   name: BRAND_NAME,
   width: "wide" as const,
   nav: switchHref ? [...nav(lang), { href: switchHref, label: t.header.language }] : nav(lang),
   actions: APP_OPEN ? [{ href: signIn, label: t.header.signIn, variant: "outline" as const }, { href: signUp, label: t.header.getStarted, signup: "primary" as const }] : [],
-  labels: { skip: t.header.skip, home: fill(t.header.home, { name: BRAND_NAME }), nav: t.header.nav, menu: t.header.menu },
+  labels: { skip: t.header.skip, home: fill(CA ? t.header.site : t.header.home, { name: BRAND_NAME }), nav: t.header.nav, menu: t.header.menu },
 };
 const footer = {
   width: "wide" as const,
