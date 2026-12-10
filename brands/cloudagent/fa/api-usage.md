@@ -165,7 +165,7 @@ curl -H "x-api-key: $KODER_TOKEN" https://api.cloudagent.ir/v1/workspaces/my-des
 | `POST /v1/messages` | یک فراخوانی مدل، کامل یا stream‌شده |
 | `POST /v1/messages/count_tokens` | اینکه یک درخواست چند توکن حساب می‌شود |
 | `GET /v1/models` | مدل‌هایی که کلید می‌تواند فراخوانی کند: روی مدل‌های CloudAgent، فقط آن‌هایی که در فهرست تعرفه CloudAgent هستند (مدلی که فهرست برایش قیمت ندارد رد می‌شود، پس نشان داده نمی‌شود)؛ کلیدی که با یک اشتراک Claude وارد شده کل فهرست را می‌بیند |
-| `GET /v1/usage` | هزینه کلید (`?format=line` برای یک خط) |
+| `GET /v1/usage` | هزینه کلید؛ برای کلیدی که کل حساب را می‌بیند، پلن، اعتبار باقی‌مانده کیف پول و سقف‌ها هم (`?format=line` یک خط برای نوار وضعیت Claude Code: `CloudAgent · Pro · 12,400 credits left · weekly cap 40%`) |
 | `POST /v1/transcribe` | تبدیل یک صدای ضبط‌شده به متن (WAV، 16 kHz مونو؛ `?lang=auto\|fa\|en`): `{text, language, model, seconds}`؛ همان چیزی که `koder talk` می‌فرستد |
 | `POST /v1/browse` | یک صفحه در مرورگر ابری، بدون مدل: [پایین‌تر](#server-tool-a-page-in-a-cloud-browser) |
 | `POST /v1/review` | بازبینی کد توسط مدل یک ارائه‌دهنده دیگر، بدون گفتگو: [پایین‌تر](#server-tool-a-code-review-from-another-providers-model) |
