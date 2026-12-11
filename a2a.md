@@ -202,7 +202,9 @@ for one partner or system, and a key it owns is the project's:
   ends; the rotated key stays the account's.
 - **Disabling** the account revokes every key it owns at once; a disabled
   account is not turned back on (make a new one). **Deleting** it does the
-  same and frees its name. Deleting the project ends its accounts too.
+  same and frees its name. Deleting the project ends its accounts too, and
+  deleting the team erases them. An expiring key's notice links to its
+  project's Service accounts.
 - Only a **person who manages the project** makes, disables or deletes one,
   or makes, rotates or revokes its keys: signed in, or their own `foldrun
   login`. An API key made by hand, an app or the setup door is refused.
