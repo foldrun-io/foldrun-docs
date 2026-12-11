@@ -123,7 +123,7 @@ koder keys service ls --to sales
 koder keys service disable acme --to sales
 ```
 
-در داشبورد: **ورودی ← حساب‌های سرویس** در پروژه. کلیدهای A2A که افراد پیش از حساب‌های سرویس ساخته‌اند هم آنجا با برچسب «قدیمی» فهرست می‌شوند؛ مثل قبل کار می‌کنند و همچنان با رفتن سازنده‌شان پایان می‌یابند. API: `/v1/workspaces/<ws>/service-accounts` و `POST /v1/keys { serviceAccount, workspace, flows }` ([api](api#flows)).
+در داشبورد: **ورودی ← حساب‌های سرویس** در پروژه. کلیدهای A2A بدون حساب سرویس هم آنجا جدا فهرست می‌شوند؛ هرکدام تا لغو یا انقضا کار می‌کند و کلیدی که فردی ساخته، با رفتن او هم پایان می‌یابد. API: `/v1/workspaces/<ws>/service-accounts` و `POST /v1/keys { serviceAccount, workspace, flows }` ([api](api#flows)).
 
 ## فراخوانی یک فلوی منتشرشده {#calling-a-published-flow}
 
