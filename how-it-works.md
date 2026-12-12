@@ -1,8 +1,9 @@
 # How it works
 
 Five parts, eight building blocks, one reference syntax, and a flow that is a
-numbered list. Nothing here is a framework you import — every one of these is
-a markdown file you can open, diff and review.
+numbered list. Nothing here is a framework you import — agents, flows and the
+building blocks they use are markdown files you can open, diff and review; a
+team and a run are records the platform keeps.
 
 ## The five parts
 
@@ -18,8 +19,10 @@ happens.**
 | **Run** | what happened this time, and who has to act? | one flow or agent running: its live trail, outputs and cost, and what waits on a person — an approval, a question, a budget — in the inbox ([Runs](runs)) |
 
 Build agents once, each set up for its job, and use them in flows: one agent
-may work in many flows, and many times in one. What an agent may do lives in
-its own file; when and how it works with the others lives in the flow.
+may work in many flows, and many times in one. What an agent may do starts in
+its own file, over what the project and team set for every agent (network,
+hooks, skills in scope); when and how it works with the others lives in the
+flow.
 
 The ways in and out are not a sixth part. A flow is started by its trigger, a
 webhook, the API or a published A2A call; the team is reached as MCP tools; an
