@@ -1,10 +1,32 @@
 # How it works
 
-Eight nouns, one reference syntax, and a flow that is a numbered list. Nothing
-here is a framework you import — every one of these is a markdown file you can
-open, diff and review.
+Five parts, eight building blocks, one reference syntax, and a flow that is a
+numbered list. Nothing here is a framework you import — every one of these is
+a markdown file you can open, diff and review.
 
-## The eight nouns
+## The five parts
+
+**The team pays, the project holds, the agent works, the flow plans, the run
+happens.**
+
+| part | the question it answers | what is in it |
+|---|---|---|
+| **Team** | who belongs, and who pays? | members and roles, API keys, the secrets vault, the plan and wallet, and the `library/` every project can reuse |
+| **Project** | what is built, deployed and tested together? | `AGENTS.md`, knowledge, memory, state, storage, the project's own skills, tools and hooks, and its [evals](evals) |
+| **Agent** | who does the work, and with what? | its prompt and model, the tools it may call, its skills and hooks, its secrets, network and limits, and the agents it may hand work to ([Agents](agents)) |
+| **Flow** | when does work start, and how does it go? | its trigger, the pattern the agents work in (one after another, side by side, a branch, a fan-out, a loop), and the rules around each agent's job: verify, retry, rescue, approval, wait, ask, budget ([Flows](flows)) |
+| **Run** | what happened this time, and who has to act? | one flow or agent running: its live trail, outputs and cost, and what waits on a person — an approval, a question, a budget — in the inbox ([Runs](runs)) |
+
+Build agents once, each set up for its job, and use them in flows: one agent
+may work in many flows, and many times in one. What an agent may do lives in
+its own file; when and how it works with the others lives in the flow.
+
+The ways in and out are not a sixth part. A flow is started by its trigger, a
+webhook, the API or a published A2A call; the team is reached as MCP tools; an
+agent calls out through the APIs, MCP servers and A2A agents its file grants;
+`notify:` sends a run's events out.
+
+## The eight building blocks
 
 Four are **grants**: an agent has them because its file says so, and reading
 that one file tells you the blast radius.

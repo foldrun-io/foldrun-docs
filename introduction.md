@@ -44,6 +44,6 @@ see [Running it yourself](self-hosting).
 ## Where to go
 
 - [Getting started](getting-started) — install, make a project, run it.
-- [How it works](how-it-works) — the eight nouns and the flow grammar, in one read.
+- [How it works](how-it-works) — the five parts, the eight building blocks and the flow grammar, in one read.
 - [Projects](workspaces), [Agents](agents), [Flows](flows), [Tools](tools) — the format, field by field.
 - [Runs](runs), [Budgets and billing](budgets-and-billing), [Security](security) — what happens when it runs.
