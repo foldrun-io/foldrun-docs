@@ -61,7 +61,7 @@
   "home": {
     "title": "Docs — {name}",
     "heading": "Documentation",
-    "lead": "Agents are just folders and flows are numbered lists, so there is no build step: edit, check, run, deploy. Start on your own machine — none of it needs an account.",
+    "lead": "Agents are just folders and flows are numbered lists, so there is nothing to build: edit, check, run, deploy. Start on your own machine — none of it needs an account.",
     "terminal": "Terminal",
     "start": "Start on your machine",
     "quickstart": [

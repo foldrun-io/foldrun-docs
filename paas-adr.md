@@ -142,13 +142,13 @@ production box, not merely written.
    What is left before `replicas: 2` is not correctness but storage: the run
    RECORDS and the projects are still files on a ReadWriteOnce volume, so a
    second worker has to land on the same node. RWX, or moving run records to
-   Postgres, is the remaining step.
+   Postgres, is what remains.
 
 ## What does not change
 
-The flow grammar, the folder format, per-step gVisor isolation, and the
-markdown as source of truth. If a step here requires changing one of those,
-the step is wrong.
+The flow grammar, the folder format, per-agent gVisor isolation, and the
+markdown as source of truth. If a move here requires changing one of those,
+the move is wrong.
 
 ## The part that is not architecture
 

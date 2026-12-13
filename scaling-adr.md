@@ -7,11 +7,11 @@ WHEN a trigger fires — not before.
 
 | plane | what | today | ceiling |
 |---|---|---|---|
-| execution | per-step gVisor pods via the k8s API | cluster-native already | the cluster's |
+| execution | per-agent gVisor pods via the k8s API | cluster-native already | the cluster's |
 | control | one worker (lease-guarded) + scheduler (lease-guarded) | single process, ~50 concurrent runs | one process's I/O |
 | state | files under FOLDRUN_DATA on a RWO PVC | single node | single node |
 
-The worker is light because steps execute in pods: it orchestrates, the
+The worker is light because agents execute in pods: it orchestrates, the
 cluster computes. This is why "one worker" is not the bottleneck people
 assume — the execution plane scales today.
 
