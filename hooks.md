@@ -431,7 +431,7 @@ export default function (start) {
 | `account`, `project` | where the run would be made |
 | `target` | `{ kind: "flow" \| "agent", name }` |
 | `caller` | `{ kind, id?, email?, label?, serviceAccount? }`, as the door authenticated it: `person` (signed in, or their own `foldrun login` key), `api-key`, `app` (an OAuth app or an MCP connection), `service-account` or `a2a-key` (an A2A key, owned by a service account or by a person), `flow-token` (a webhook's or inbox's token: no person), `unattributed` (a debounced burst, a message on a held stream, or a run nobody starts by hand: a schedule, a watch, a chained or storage run, an eval case) |
-| `task` | what the run is told, at most 16 KB; `taskTruncated: true` when it was cut. A webhook's task is its body as the run sees it (after a delivery hook's `input:`); an email's is the message; an A2A task's is its text and data; a watch's is the page; a chained run's is the run it follows (its id, flow, status and result); a storage run's is the files; an eval case's is the case's task; a schedule's is empty |
+| `task` | what the run is told, at most 16 KB; `taskTruncated: true` when it was cut. A webhook's task is its body as the run sees it (after a delivery hook's `input:`); an email's is the message; an A2A task's is its text and data; a watch's is the page; a chained run's is the run it follows (its id, flow, status and result); a storage run's is a `by:` line (who wrote them) and the `storage/…` paths that landed, one per line — paths, never the files' contents; an eval case's is the case's task; a schedule's is empty |
 | `inputs` | the storage paths the run is handed |
 | `test` | a test run. An eval case is one unless the eval or its flow says `live: true` (a comparison always is), so a rule like "not at weekends" can let test runs through with `if (start.test) return { allow: true }` |
 | `customer` | the end customer named, when there is one |
@@ -455,7 +455,10 @@ any From line.
   again.
 - **A debounced burst** (a webhook's, an email's, a stream's, a watch's, a
   chained or a storage flow's) is asked once, when it fires, with the
-  burst's last task and how many it collapsed; a refusal lets the burst go
+  burst's last task and how many it collapsed (`collapsed`). With two or
+  more, the task is the last delivery's body followed by a blank line and a
+  note, `(N events collapsed by debounce: Ss)`, so a hook that parses it as
+  JSON reads up to that note or uses `collapsed`; a refusal lets the burst go
   (nobody is waiting on the line), busy tries it again on the next minute.
   A burst whose door checks changed by a deploy since it was held (which
   hooks are start hooks, a delivery hook's code) is dropped, and its trigger
