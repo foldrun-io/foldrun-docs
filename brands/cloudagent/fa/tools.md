@@ -1,15 +1,33 @@
 # ابزارها {#tools}
 
-ابزار یک فایل markdown است که چیزی را توصیف می‌کند که ایجنت می‌تواند فراخوانی
-کند. برای هر توانایی یک اسم وجود دارد: `transport:` می‌گوید ابزار چگونه وصل
-می‌شود و ایجنت آن را با نامش در `tools:` در اختیار می‌گیرد.
+ابزار یک پوشه است که چیزی را توصیف می‌کند که ایجنت می‌تواند فراخوانی کند:
+`tool.md`، و کنارش هر چه ابزار لازم دارد (کدش، یک سند OpenAPI، فایل‌های
+`.graphql` یا `.proto`). ایجنت آن را با نامش در `tools:` در اختیار می‌گیرد.
 
 ```
-tools/email.md             flat — a definition and nothing else
-tools/bounce-verify/       folder — tool.md plus the code it runs
+tools/email/               an API — tool.md is the whole of it
+  └── tool.md
+tools/bounce-verify/       your code — tool.md plus the program it runs
   ├── tool.md
   └── run.py
 ```
+
+هیچ فیلدی نوع ابزار را نمی‌گوید: فیلدهایش آن را می‌گویند.
+
+| آنچه در `tool.md` نوشته شده | ابزار چیست |
+|---|---|
+| `run: run.py` | کد خود شما، برنامه‌ای کنار `tool.md` |
+| `base: https://…` | یک API از نوع HTTP |
+| `url: https://…` همراه `operations:` یا `mutations:` | یک API از نوع GraphQL |
+| `url: wss://…` | یک WebSocket |
+| `target:` و `proto:` (یا `reflection: true`) | یک سرویس gRPC |
+| `command:`، یا `url: https://…` به‌تنهایی | یک سرور MCP |
+
+ابزار قدیمی‌تر ممکن است هنوز `transport:` (یا `type: http`) داشته باشد. این خط
+فقط جایی خوانده می‌شود که فیلدها نتوانند بگویند، و `koder check`
+(`tool/transport-field`) می‌گوید کدام خط را پاک کنید یا به جایش چه بنویسید.
+فایل تکی `tools/<name>.md` هنوز بارگذاری می‌شود؛ `koder extract` برنامه‌ای را که
+درون آن نوشته شده به پوشه خودش می‌برد.
 
 تا ایجنتی نام ابزاری را نیاورد، آن ابزار قابل فراخوانی نیست. کل مدل امنیتی همین
 است: با خواندن یک `agent.md` می‌فهمید آن ایجنت تا کجا می‌تواند اثر بگذارد.
@@ -91,7 +109,6 @@ runtime بتواند با آن ایجنت را ناموفق کند، یا یک �
 
 ```yaml
 ---
-transport: http
 name: google-ads
 description: The Google Ads API. GET /customers/… to read; POST to mutate.
 base: https://googleads.googleapis.com/v18
@@ -111,7 +128,6 @@ headers:
 | `rate` | تعداد فراخوانی در ثانیه از یک ایجنت، مثل `5/s`، `100/m`؛ فراخوانی‌ای که از حد بگذرد منتظر می‌ماند، ناموفق نمی‌شود |
 | `openapi` | یک URL یا فایل؛ یک ابزار عمومی را به ابزارهای تایپ‌دار تبدیل می‌کند، یکی برای هر عملیات |
 | `operations` | فقط این عملیات‌ها، با `operationId` یا `METHOD /path`؛ ابزار عمومی ارائه نمی‌شود. در حالت خطا بسته می‌ماند: اگر سند بارگذاری نشود یا هیچ‌کدام پیدا نشوند، API هیچ ابزار قابل اجرایی ندارد و هرگز ابزار عمومی جایگزین نمی‌شود. یک سند فهرست‌شده را در پروژه نگه دارید تا اگر فروشنده نام عملیاتی را عوض کرد، فهرست خالی نشود |
-| `transport` | `graphql` ابزار را یک API از نوع GraphQL می‌کند: یک `url` و کوئری‌های نام‌دار به‌عنوان ابزارهایش (بخش [GraphQL](#graphql--a-graphql-api-as-a-tool) را در ادامه ببینید)؛ `websocket` سوکتی که ایجنت باز نگه می‌دارد (بخش [WebSocket](#websocket--a-live-connection-as-a-tool) را ببینید)؛ `grpc` یک سرویس gRPC: یک `target` و هر متد یک ابزار (بخش [gRPC](#grpc--a-grpc-service-as-a-tool) را ببینید)؛ اگر نوشته نشود، همان API از نوع HTTP است که اینجا توضیح داده شد |
 
 **بدنه، دفترچه راهنماست.** هر چیزی که زیر frontmatter یک `tool.md` بیاید، پس از
 `description:` همراه ابزار به مدل داده می‌شود: چگونه فراخوانی‌اش کنیم، چه چیزی را
@@ -128,7 +144,6 @@ headers:
 
 ```yaml
 ---
-transport: graphql
 name: github
 description: GitHub's issues and pull requests. Read them; close one when asked.
 url: https://api.github.com/graphql
@@ -207,7 +222,6 @@ schema را می‌خواند؛ پاسخی که GraphQL نباشد (مثلاً �
 
 ```yaml
 ---
-transport: websocket
 name: prices
 description: Live prices. Subscribe to a pair, then read the ticks.
 url: wss://stream.example.com/v1
@@ -297,7 +311,6 @@ WebSocket سرور، `protocols: [graphql-transport-ws]`؛
 
 ```yaml
 ---
-transport: grpc
 name: billing
 description: Invoices in the billing service. Read them; void one when asked.
 target: billing.example.com:443
@@ -381,7 +394,6 @@ health ندارد باز هم قبول می‌شود (به زبان gRPC پاس�
 
 ```yaml
 ---
-transport: script
 name: sql
 run: run.py
 description: >
@@ -438,7 +450,6 @@ runtime:
 
 ```yaml
 ---
-transport: mcp
 name: linear
 url: https://mcp.linear.app/sse
 headers:
@@ -480,7 +491,6 @@ ID خودش، یا ثبت پویا، RFC 7591) و صفحه رضایت را با�
 
 ```yaml
 ---
-transport: mcp
 name: linear
 url: https://mcp.linear.app/mcp
 headers:

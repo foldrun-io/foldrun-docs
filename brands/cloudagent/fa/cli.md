@@ -278,7 +278,7 @@ claude.ai یا Claude Code وارد شده است بارگذاری نمی‌کن
 | `--from <template>` | `init`: شروع از یک قالب عرضه‌شده، مثلاً `templates/hello` |
 | `--starter` | `new`، `workspaces new`: ایجنت‌های نمونه پژوهشگر و نویسنده و فلو `publish` را شامل می‌شود؛ در غیر این صورت پروژه جدید خالی است |
 | `--as <name>` | `agent import`: نامی که کپی در این پروژه می‌گیرد (`name:` آن را بازنویسی می‌کند)؛ `storage put`: مسیری که یک فایل آپلودشده در آن قرار می‌گیرد |
-| `--transport <k>` | `tool new`: `script` (پیش‌فرض؛ پوشه‌ای با برنامه‌اش در کنارش)، `http` یا `mcp` |
+| `--transport <k>` | `tool new`: کدام پوشه آغازین نوشته شود: `script` (پیش‌فرض: `tool.md` با `run:` و برنامه کنارش)، `http` (`base:`)، `mcp` (`command:`)، `graphql`، `websocket` یا `grpc`. فقط فیلدها را انتخاب می‌کند: هیچ خط `transport:` نوشته نمی‌شود و نوع ابزار از فیلدهایش پیداست |
 | `--language <l>` | `tool new`، `source new`، `library new`: زبان اسکریپت؛ `javascript`، `python` یا `bash` |
 | `--task "<text>"` | دستورالعمل یک اجرای دستی؛ `code`: یک نوبت، سپس خروج |
 | `--snapshot [dir\|id]` | `agent run`: پوشه‌ای که ایجنت روی آن کار کند؛ ابتدا فرستاده می‌شود (بدون مقدار، همین پوشه)، یا شناسه اسنپ‌شاتی که `snapshot push` برگردانده |
