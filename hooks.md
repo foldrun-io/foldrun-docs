@@ -6,7 +6,10 @@ a call, rewrite it, add context, or rewrite the reply, and it does the same
 thing on every model: Claude, or any other provider through the translator.
 A **delivery hook** is your code at a flow's webhook, before any run exists
 ([Delivery hooks](#delivery-hooks)), and a **start hook** is asked before any
-new run is made, at every door ([Start hooks](#start-hooks)).
+new run is made, at every door ([Start hooks](#start-hooks)). The
+**platform's hooks** are asked where foldrun itself decides something: a
+person approving a gate, a secret filled into a request, a site reached, a
+message sent, a project deployed ([Platform hooks](#platform-hooks)).
 
 ```
 workspaces/<name>/hooks/no-force-push/
@@ -37,6 +40,8 @@ rather than run without its hooks.
 on: tool.before          # tool.before | tool.after | agent.before | agent.after | model.before | model.after
                          # subagent.before | subagent.after | memory.before | compaction.before
                          # webhook.before | run.before | run.after | failure.before
+                         # approval.before | approval.after | secret.before | network.before
+                         # notify.before | deploy.before | deploy.after
 tool: Bash               # which tools; Write|Edit, mcp__*, a short name like web
 timeout: 30              # seconds, 1-120 (30 for a hook that guards, 60 for one that watches)
 can: [ask]               # tool.before only: it may hand a call to a person (see Ask a person)
@@ -66,6 +71,13 @@ reads them from the same list.
 | `run.before` | before any new run is made, at every door | allow it or refuse it — see [Start hooks](#start-hooks) |
 | `run.after` | a run has ended, worked or failed | see how it ended; leave a note — see [Runner hooks](#runner-hooks) |
 | `failure.before` | an agent failed, before its retry or rescue | stop the retry or the rescue — see [Runner hooks](#runner-hooks) |
+| `approval.before` | a person decides a gate, before the decision stands | refuse it (a second approver, say), or add a note — see [Platform hooks](#platform-hooks) |
+| `approval.after` | a person has decided a gate | see the decision; leave a note |
+| `secret.before` | a secret is about to be filled into a request | refuse it, seeing the secret's name, the site, the method and the path — never its value |
+| `network.before` | an agent's sandbox first reaches a site | refuse the site |
+| `notify.before` | an alert or a `notify:` message is about to leave | refuse it, or rewrite its body |
+| `deploy.before` | a deploy, import or restore, before it goes live | refuse it, with words the deployer reads |
+| `deploy.after` | a deploy is live | see what changed; leave a note |
 
 ## run.mjs
 
@@ -559,6 +571,75 @@ the trail, never a stop.
 
 The dashboard's Test on the Hooks page runs either one on a sample, in the
 same engine.
+
+## Platform hooks
+
+Seven hooks are asked where foldrun itself decides something, not inside an
+agent. Like [runner hooks](#runner-hooks) they run on foldrun's servers in
+the sandboxed JavaScript engine (no filesystem, no network, no `process`, no
+`import`, **no secrets**: `secrets:` in their `hook.md` is refused), one
+second each unless `timeout:` says up to three, and are written as a
+function that is handed what is being decided:
+
+```js
+// hooks/two-people/run.mjs (on: approval.before)
+export default function (what) {
+  if (what.decision === "approve" && what.by.email === what.startedBy) {
+    return { refuse: "a second person approves what you started" };
+  }
+  return {};
+}
+```
+
+Every `.before` hook answers `{}` to let it go ahead or `{"refuse":"why"}`
+to stop it; the first refusal ends the list. `{"note":"…"}` is written where
+the hook's lines go (below). A `.before` hook that throws, times out, or
+answers anything else stops what it guards, except where a row below says
+otherwise. An `.after` hook only watches: it answers `{}` or a note, and
+what it answers changes nothing.
+
+| hook | asked | named in | handed | it may |
+|---|---|---|---|---|
+| `approval.before` | a person approves or rejects a `!` gate, answers an `ask:` or an agent's question, decides a call a hook held ([Ask a person](#ask-a-person)), or raises a budget | `AGENTS.md` (account, project), the flow, the waiting agent | `account`, `project`, `run_id`, `target`, `gate` (`kind`: approve, ask, question, hook, budget; `agent`, `at`, `id`, `question`, `tool`), `decision` (approve, reject, answer), `by` (`email`, `role`, `via`), `startedBy`, `note`, `answer`, `raise`, `test` | refuse an approval or an answer: the person is told why and nothing changes. A rejection always stands: a hook that fails, or one that cannot be read, never keeps a run waiting that a person has rejected |
+| `approval.after` | after the decision stands | the same | the same | note |
+| `secret.before` | the egress proxy is about to fill one of your secrets into a request (a secret bound to sites, `${NAME}`) | the same as `network.before` | `secret` (the **name** only), `host`, `method`, `path` (no query), and the run's `account`, `project`, `run_id`, `agent`, `target`, `test` | refuse: the request is refused (403) with your words |
+| `network.before` | an agent's sandbox reaches a site through the egress proxy, after `network:` allowed it | `AGENTS.md`, the flow, the agent | `host`, `port`, and the run's fields as above | refuse the site |
+| `notify.before` | a `notify:` webhook or email, or an alert (a failed or stuck run, a trigger that stopped), is about to leave | `AGENTS.md`, the flow | `kind` (run, alert), `status`, `channel` (webhook, email), `to` (the webhook's site, or the address), `run_id`, `flow`, `body`, `test`, `account`, `project` | refuse it (it is not sent), or answer `{"body":{…}}` to send that body instead |
+| `deploy.before` | a deploy, an import of a project `.zip`, a restore, or a project replaced through the API | `AGENTS.md` (account, project) only | `door` (deploy, import, restore), `by` (`name`, `role`, `person`), `commit`, `isNew`, `files` (`added`, `updated`, `removed`, at most 500 paths each, `truncated`) | refuse: nothing is deployed; the deployer reads the hook's words |
+| `deploy.after` | the deploy is live | `AGENTS.md` (account, project) only | the same | note: it comes back in the deploy's answer and in the audit log |
+
+**How often.** `network.before` is asked once per site for each attempt of
+an agent, and `secret.before` once per secret, site and method; the answer
+is kept for the rest of that attempt, so a hook costs a few milliseconds per
+site, not per request. `approval.*`, `notify.before` and `deploy.*` are
+asked once per decision, message and deploy.
+
+**Where the lines go.** `approval.*` notes are lines on the run, under the
+agent that waits; for a call a hook held or an agent's question, the
+`approval.after` notes come back in the answer to the person who decided
+(the agent may already be on its way). `secret.before` and `network.before` lines are on the
+agent's trail. A `notify.before` line for a run's message is on the run;
+for an alert it is in the account's logs. `deploy.*` lines come back in the
+deploy's answer.
+
+**What a deploy cannot do to its own guard.** `deploy.before` reads the
+hooks of the copy that is live now, never the copy being deployed, so a
+deploy cannot switch off the hook that judges it. A `deploy.before` hook
+that fails holds every deploy, except one that changes that hook's own
+folder (`hooks/<name>/`): that deploy goes ahead, and its answer says so,
+which is how a broken one is mended. Saving one file in the dashboard's
+editor is an edit, not a deploy, and asks no `deploy.*` hook.
+
+**What they do not see.** `secret.before` and `network.before` are asked
+by the egress proxy: traffic that does not pass it (a run on your own
+computer with `foldrun run`, or an install with no proxy) asks neither.
+`notify.before` guards `notify:` and the platform's alerts, not the
+account's webhook subscriptions (Settings → Webhooks). A gate that ends
+without a person (its wait ran out, an event arrived) asks no `approval.*`
+hook.
+
+`foldrun hook test <name>` and the dashboard's Test on the Hooks page run
+any of them on a sample, in the same engine.
 
 ## Two in the library to copy
 
