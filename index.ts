@@ -52,7 +52,14 @@ export const GROUPS: DocGroup[] = [
     blurb:
       "Every field, on every kind of file. What a workspace, an agent, a flow, a " +
       "tool and an eval accept, and what each one does.",
-    slugs: ["workspaces", "four-jobs", "agents", "flows", "tools", "hooks", "evals", "knowledge-and-memory"],
+    slugs: ["workspaces", "four-jobs", "agents", "flows", "tools", "hooks", "knowledge-and-memory"],
+  },
+  {
+    title: "Quality",
+    blurb:
+      "Is it written right before it runs, and is it getting better or worse " +
+      "over time: the static check of every file, and evals that score agents and flows.",
+    slugs: ["quality", "checks", "evals"],
   },
   {
     title: "Running it",
@@ -74,7 +81,7 @@ export const GROUPS: DocGroup[] = [
   {
     title: "Reference",
     blurb: "Every command, every route, every variable. The things you look up rather than read.",
-    slugs: ["cli", "checks", "api", "api-usage", "versions", "environment", "glossary"],
+    slugs: ["cli", "api", "api-usage", "versions", "environment", "glossary"],
   },
   {
     title: "Why it works this way",
