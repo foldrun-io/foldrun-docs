@@ -402,7 +402,7 @@ command in place of the agent's model, and the line passes when it exits 0:
   `on-fail:` agent still needs a model key: the rescuer calls its model.
 
 On the canvas it is the **Command** block; from a terminal, `foldrun flow add
-<flow> command --agent <n> --run "<command>"` (`--off` takes it off).
+<flow> command --at <n> --run "<command>"` (`--off` takes it off).
 
 ### Reusing an answer
 
@@ -1126,11 +1126,11 @@ you type in a field or an editor.
 
 The same edits from a terminal, written by the same code: `foldrun flow add
 <flow> <pattern>` for a palette block (it prints the diff and refuses one
-`foldrun check` would call an error), `foldrun flow rm <flow> --agent
-<n|name>` for the delete, `foldrun flow dup <flow> --agent <n|name>`
+`foldrun check` would call an error), `foldrun flow rm <flow> --at
+<n|agent>` for the delete, `foldrun flow dup <flow> --at <n|agent>`
 for Duplicate, `foldrun flow copy` and `foldrun flow paste` for Copy
-and Paste, `foldrun flow move <flow> --agent <n|name> --group <g> |
---after <g>` for a drag, `foldrun flow set <flow> --agent <n|name>
+and Paste, `foldrun flow move <flow> --at <n|agent> --group <g> |
+--after <g>` for a drag, `foldrun flow set <flow> --at <n|agent>
 key=value …` for ⚙ Options (call limits included), `foldrun flow trigger`
 for the trigger picker, `foldrun flow draft "…"` for Draft with AI,
 `foldrun agent link <agent> --subagent | --consult | --can-ask` (and

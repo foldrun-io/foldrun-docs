@@ -236,7 +236,7 @@ JSON یک‌خطی هم کار می‌کند (`schema: {"type": "array"}`)، و 
 - **آنچه با آن نمی‌آید:** `model:`، `effort:`، `max_output_tokens:`، `max_turns:`، `delegate:`، `ask:`، `limits:` و `verify: judge:` (هر کدام درباره یک مدل یا فراخوانی‌های ابزار آن است)، و خط `[[flow:…]]`. `koder check` هر کدام را نام می‌برد. خط `[[flow:…]]` هنگام بارگذاری فلو، پیش از اجرای هر ایجنتی، رد می‌شود؛ بقیه خط را هنگام شروع رد می‌کنند (به‌جز `max_output_tokens:` که اجرا آن را، مانند مقدار فلو و ایجنت، نادیده می‌گیرد). خطی که به این شکل رد شود دوباره تلاش نمی‌شود، و خطی با `ask:` هرگز ابتدا برای پاسخ متوقف نمی‌شود و بدون تأییدی که لازم داشت به ایجنت `on-fail:` خود سپرده نمی‌شود. فلویی از دستورها که یک ایجنت `on-fail:` نام می‌برد همچنان به کلید مدل نیاز دارد: نجات‌دهنده مدلش را فرا می‌خواند.
 
 روی بوم، این بلوک **دستور** است؛ از ترمینال، `koder flow add
-<flow> command --agent <n> --run "<command>"` (`--off` آن را برمی‌دارد).
+<flow> command --at <n> --run "<command>"` (`--off` آن را برمی‌دارد).
 
 ### استفاده دوباره از یک پاسخ {#reusing-an-answer}
 
@@ -620,9 +620,9 @@ frontmatter یک فلو می‌تواند فیلدهایش را بر اساس ک
 شروع یک اجرای واقعی از روی بوم همیشه ابتدا می‌پرسد. هیچ میان‌بری در حین تایپ در یک فیلد یا ویرایشگر عمل نمی‌کند.
 
 همین ویرایش‌ها از ترمینال، که با همان کد نوشته می‌شوند: `koder flow add
-<flow> <pattern>` برای یک بلوک پالت (diff را چاپ می‌کند و بلوکی را که `koder check` خطا بداند رد می‌کند)، `koder flow rm <flow> --agent
-<n|name>` برای حذف، `koder flow dup <flow> --agent <n|name>` برای Duplicate، `koder flow copy` و `koder flow paste` برای Copy و Paste، `koder flow move <flow> --agent <n|name> --group <g> |
---after <g>` برای کشیدن، `koder flow set <flow> --agent <n|name>
+<flow> <pattern>` برای یک بلوک پالت (diff را چاپ می‌کند و بلوکی را که `koder check` خطا بداند رد می‌کند)، `koder flow rm <flow> --at
+<n|agent>` برای حذف، `koder flow dup <flow> --at <n|agent>` برای Duplicate، `koder flow copy` و `koder flow paste` برای Copy و Paste، `koder flow move <flow> --at <n|agent> --group <g> |
+--after <g>` برای کشیدن، `koder flow set <flow> --at <n|agent>
 key=value …` برای ⚙ Options (از جمله محدودیت‌های فراخوانی)، `koder flow trigger` برای انتخابگر راه‌انداز، `koder flow draft "…"` برای پیش‌نویس با هوش مصنوعی، `koder agent link <agent> --subagent | --consult | --can-ask` (و `unlink`) برای اتصال‌ها و کلید، و `koder flow show <flow>` برای خود بوم، به‌صورت متن. معادل Undo، `koder history restore
 <path> --id <revision>` است. [مرجع CLI](cli) را ببینید.
 
