@@ -58,13 +58,13 @@ Two tool groups give an agent its own past at scale:
   knowledge, memory, state and storage, at the agent's, the project's and
   the library's scope. Lexical (BM25), not embeddings — nothing leaves the
   box, and the queries an agent makes are rare exact tokens where that
-  wins. Behind it is an inverted index built inside the step on the first
+  wins. Behind it is an inverted index built inside the agent's sandbox on the first
   call and refreshed by mtime after that: a file the agent wrote to
   `state/` a moment ago is found on the next search and is the only file
   re-read, and nothing is persisted, so the index can never be stale across
   a deploy or a hand edit. Search first, then read the hit.
 - **`tools: [history]`** — `recall_runs()` and `read_run(id)`: what this
-  project's earlier runs concluded and what their steps said. A reporter
+  project's earlier runs concluded and what each agent in them said. A reporter
   that wants "what did last week's run find" asks, rather than being handed
   every prior run.
 
@@ -84,9 +84,9 @@ Memory, State), as flows and agents do: a list with a **New** button, and a
 page for each one. The page reads the file the way it is meant to be read —
 a document rendered, a CSV or a JSON list of records as a table, other JSON
 as its keys — and under it the file itself in the same editor a flow has:
-line numbers, an **Edit**/**Read** switch for a document, **Save**, and
-**History** (every saved version, and "use this version", which asks first
-when it would replace unsaved edits). A viewer sees the editor read-only. The
+line numbers, an **Edit**/**Read** switch for a document and **Save**. Its
+saved versions are under the page's **•••** → **Versions**: each one, how it
+differs from the file now, and **Restore this version**. A viewer sees the editor read-only. The
 State list shows each file's type, size and when it changed; an empty list
 offers its **New** button in place. The top bar's **Create new** offers
 all of them. **Files** is the whole project as a tree, for anyone who wants

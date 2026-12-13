@@ -80,7 +80,7 @@ has been released is never edited; the next change is a new file.
 The platform enforces this. `scripts/migration-guard.mjs` in
 `foldrun-platform` reads the migrations added since the deployed version (in
 CI, since the commit a push or pull request started from) and refuses those
-statements, in CI and in the pre-push hook. A deliberate contract step says so
+statements, in CI and in the pre-push hook. A deliberate contract migration says so
 on the line above the statement, with a reason, and is reported rather than
 refused:
 
@@ -123,7 +123,7 @@ whatever `FOLDRUN_VERSION` it was started with.
 ## The API version
 
 `api` in `/v1/version`, and the `X-Foldrun-Api` header, is a date —
-`2026-11-30` now, after `2026-11-22`, `2026-10-26` and `2026-10-01` — that changes only when a route changes
+`2026-12-14` now, after `2026-12-13`, `2026-11-30`, `2026-11-29`, `2026-11-22`, `2026-10-26` and `2026-10-01` — that changes only when a route changes
 in a way an existing caller would break on ([the list](api-usage#versions)). A new route or a new field in an answer does not move
 it. Breaking changes are announced in the release notes of the version that
 makes them.

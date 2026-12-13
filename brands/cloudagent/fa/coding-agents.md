@@ -1,6 +1,6 @@
 # کار با یک ایجنت کدنویسی {#working-with-a-coding-agent}
 
-این صفحه‌ای است که یک ایجنت کدنویسی (Claude Code، Cursor، Codex) باید در یک حساب CloudAgent اول بخواند، و همان صفحه‌ای که `koder init` آن را به آن معرفی می‌کند. یک حساب CloudAgent شامل ایجنت‌ها، فلوها و دانش به‌صورت markdown است. هیچ مرحله build وجود ندارد (فایل‌ها **خودِ** برنامه هستند)، پس چرخه کار ویرایش، بررسی، اجرا و استقرار است.
+این صفحه‌ای است که یک ایجنت کدنویسی (Claude Code، Cursor، Codex) باید در یک حساب CloudAgent اول بخواند، و همان صفحه‌ای که `koder init` آن را به آن معرفی می‌کند. یک حساب CloudAgent شامل ایجنت‌ها، فلوها و دانش به‌صورت markdown است. هیچ build جداگانه‌ای وجود ندارد (فایل‌ها **خودِ** برنامه هستند)، پس چرخه کار ویرایش، بررسی، اجرا و استقرار است.
 
 `koder init` یک بلوک کوتاه در `AGENTS.md` حساب می‌نویسد، میان نشانگرهای `<!-- BEGIN:foldrun-agent-rules -->`، که به ایجنت کدنویسی می‌گوید پیش از نوشتن هر چیزی این مستندات را بخواند، و یک `CLAUDE.md` که آن را import می‌کند. این بلوک برای ابزاری است که پوشه را ویرایش می‌کند: محیط اجرا پیش از آنکه بقیه `AGENTS.md` به ایجنت‌های شما برسد آن را حذف می‌کند. `koder guide` آن را دوباره اضافه یا به‌روز می‌کند؛ `koder docs <page>` هر صفحه از این مستندات را از نسخه‌ای که همراه CLI شما عرضه می‌شود چاپ می‌کند، تا ایجنت کدنویسی همیشه نسخه‌ای را بخواند که با آن کار می‌کند.
 
@@ -23,7 +23,7 @@ koder deploy               # push the account (or `deploy <workspace>`) to the p
 | `workspaces/<name>/` | یک پروژه: یک واحد کاری، یک pipeline، یک محصول |
 | `workspaces/<name>/AGENTS.md` | زمینه و تنظیمات همان پروژه |
 | `workspaces/<name>/agents/<name>/agent.md` | یک نقش: شخصیت، مدل و ابزارهای آن |
-| `workspaces/<name>/flows/<name>.md` | مراحل، به ترتیب، با نام ایجنت‌هایی که اجرایشان می‌کنند |
+| `workspaces/<name>/flows/<name>.md` | ایجنت‌هایی که فلو صدا می‌زند، به ترتیب و در گروه‌ها |
 | `workspaces/<name>/knowledge/` | منابع مرجعی که ایجنت‌ها می‌خوانند |
 | `workspaces/<name>/memory/` | آنچه اجراهای گذشته آموخته‌اند؛ ایجنت‌ها خودشان اینجا می‌نویسند |
 | `workspaces/<name>/evals/` | آزمون‌هایی برای ایجنت‌ها، با همان ایده آزمون‌های واحد |
@@ -62,9 +62,9 @@ api workspaces/$WS/flows/<flow>/run -X POST   # start one
 | `/` | GET DELETE PATCH | خود پروژه |
 | `/deploy` | POST | آنچه `koder deploy` فراخوانی می‌کند |
 | `/source` | GET PUT PATCH DELETE | خواندن و نوشتن تک‌فایل‌ها |
-| `/runs` · `/runs/<id>` | GET · GET DELETE | فهرست اجراها؛ یک اجرا، همه مراحل |
+| `/runs` · `/runs/<id>` | GET · GET DELETE | فهرست اجراها؛ یک اجرا، همه ایجنت‌های آن |
 | `/runs/<id>/stream` | GET | رویدادهای زنده، به‌صورت server-sent |
-| `/runs/<id>/stop` · `/rerun` · `/approve` | POST | متوقف کردن آن؛ اجرای دوباره از یک مرحله؛ آزاد کردن یک دروازه تأیید |
+| `/runs/<id>/stop` · `/rerun` · `/approve` | POST | متوقف کردن آن؛ اجرای دوباره از یک ایجنت؛ آزاد کردن یک دروازه تأیید |
 | `/flows` · `/flows/<f>` · `/flows/<f>/run` | GET POST · POST DELETE PATCH · POST | فهرست، ساخت، ویرایش، شروع |
 | `/agents` · `/agents/<a>/run` · `/agents/import` | GET POST · POST · GET POST | فهرست ایجنت‌ها، اجرای یکی، کپی کردن یکی از پروژه‌ای دیگر |
 | `/evals` · `/evals/<e>/run` | GET POST · POST | فهرست ارزیابی‌ها، اجرای یکی |
@@ -81,7 +81,7 @@ api workspaces/$WS/flows/<flow>/run -X POST   # start one
 کلید یک نقش (بیننده، ویرایشگر، ادمین) و یک محدوده پروژه دارد که گسترده‌تر از فردی که آن را ساخته نیست. مسیرهای تیم، پروفایل و MFA فقط مال یک فرد هستند و کلید را رد می‌کنند. مرجع کامل با شکل درخواست و پاسخ، `docs/api.md` پلتفرم است.
 
 اشکال‌زدایی یک اجرای ناموفق معمولاً این‌طور است: `koder runs --status failed`، `koder
-report <id>` برای خواندن اینکه کدام مرحله ناموفق شد و چقدر هزینه داشت، اصلاح markdown، `koder deploy`، سپس `koder rerun <id> --from <step>`. `koder triggers` به پرسش «چرا هیچ چیز اجرا نشد» پاسخ می‌دهد.
+report <id>` برای خواندن اینکه کدام ایجنت ناموفق شد و چقدر هزینه داشت، اصلاح markdown، `koder deploy`، سپس `koder rerun <id> --from <n>` (یا `--agent <name>`). `koder triggers` به پرسش «چرا هیچ چیز اجرا نشد» پاسخ می‌دهد.
 
 اپی که نمی‌تواند ترمینال اجرا کند (Claude Desktop، چت Cursor)، یا اپی که فراخوانی ابزار را به دستور ترجیح می‌دهد، از طریق [MCP](mcp) به همان حساب می‌رسد: `claude mcp add koder -- koder mcp` صندوق ورودی، دروازه‌ها و پرسش‌های در انتظار، اجراها، فلوها و فایل‌ها، و تأیید، پاسخ، پیام، شروع و توقف را به آن می‌دهد، هر کدام به همان اندازه که کلید اجازه دارد.
 
@@ -98,11 +98,11 @@ report <id>` برای خواندن اینکه کدام مرحله ناموفق �
 
 اپی که فراخوانی ابزار را به دستور ترجیح می‌دهد همین امکانات را از طریق [MCP](mcp) دارد: `list_sessions`، `send_session_message`، `session_messages` و `mark_session_messages_read`.
 
-همین مراحل به‌صورت یک مهارت، `foldrun-sessions`، عرضه می‌شوند و در جایی نوشته می‌شوند که هر ایجنت کدنویسی مهارت‌های خودش را پیدا می‌کند: `~/.claude/skills/` برای Claude Code و `~/.agents/skills/` مشترک برای Codex، Cursor، Gemini CLI، opencode و Copilot. `koder` وقتی در ترمینال شروع می‌شود آن را می‌نویسد، راه‌اندازی cloudagent.ir آن را می‌نویسد، و `koder guide --home` در صورت درخواست آن را می‌نویسد؛ فقط برای ایجنتی که روی رایانه نصب است، و هرگز روی مهارتی هم‌نام که مال CloudAgent نیست. فقط وقتی گفت‌وگویی به آن نیاز داشته باشد بارگذاری می‌شود. `koder guide --home --off` آن را حذف می‌کند و koder از آن پس آن را اضافه نمی‌کند.
+همین راهنما به‌صورت یک مهارت، `foldrun-sessions`، عرضه می‌شوند و در جایی نوشته می‌شوند که هر ایجنت کدنویسی مهارت‌های خودش را پیدا می‌کند: `~/.claude/skills/` برای Claude Code و `~/.agents/skills/` مشترک برای Codex، Cursor، Gemini CLI، opencode و Copilot. `koder` وقتی در ترمینال شروع می‌شود آن را می‌نویسد، راه‌اندازی cloudagent.ir آن را می‌نویسد، و `koder guide --home` در صورت درخواست آن را می‌نویسد؛ فقط برای ایجنتی که روی رایانه نصب است، و هرگز روی مهارتی هم‌نام که مال CloudAgent نیست. فقط وقتی گفت‌وگویی به آن نیاز داشته باشد بارگذاری می‌شود. `koder guide --home --off` آن را حذف می‌کند و koder از آن پس آن را اضافه نمی‌کند.
 
 ## نوشتن یک فلو {#writing-a-flow}
 
-فهرستی شماره‌دار از مراحل. شماره، **گروه** است: شماره یکسان یعنی آن مراحل موازی اجرا می‌شوند و فلو پیش از مرحله بعد منتظر همه آن‌ها می‌ماند.
+فهرستی شماره‌دار از ایجنت‌هایی که فلو صدا می‌زند. شماره، **گروه** است: شماره یکسان یعنی آن ایجنت‌ها موازی اجرا می‌شوند و فلو پیش از گروه بعد منتظر همه آن‌ها می‌ماند.
 
 ```markdown
 ---
@@ -110,7 +110,7 @@ trigger: manual          # manual | schedule | webhook | email | flow | once | w
 schedule: "0 9 * * 1"    # cron, when trigger: schedule
 timezone: Australia/Sydney
 owner: ana@example.com   # who answers for it; else the workspace's, else the account's
-model: sonnet            # a default for every step here
+model: sonnet            # a default for every agent in this flow
 effort: low
 overlap: skip            # skip | queue — what a second run does while one is live
 priority: normal         # high | normal | low — where its runs stand in the queue
@@ -126,43 +126,43 @@ a2a: { publish: false }  # true: outside agents may call it over A2A (admin only
 4!. [[publisher]] — Publish it.
 ```
 
-`3?.` اختیاری است و ممکن است رد شود. `4!.` پیش از اجرا به تأیید یک انسان نیاز دارد. `[[flow:other-flow]]` به‌جای یک ایجنت، فلوی دیگری را به‌عنوان یک مرحله اجرا می‌کند.
+`3?.` اختیاری است و ممکن است رد شود. `4!.` پیش از اجرا به تأیید یک انسان نیاز دارد. `[[flow:other-flow]]` به‌جای یک ایجنت، فلوی دیگری را در جای آن اجرا می‌کند.
 
-با تورفتگی زیر یک مرحله، هر کدام از این‌ها:
+با تورفتگی زیر یک خط فلو، هر کدام از این قاعده‌ها برای آن ایجنت:
 
 | | |
 |---|---|
 | `approve: true` | توقف برای یک انسان (`!` شکل کوتاه آن است) |
 | `when: <MARKER>` | فقط وقتی اجرا شود که یک خط از نتیجه قبلی با آن شروع شود |
-| `when: rows of <path>` | فقط وقتی اجرا شود که آن CSV یک ردیف داده داشته باشد؛ برای مراحل پس از یک `each:` |
-| `case: <value>` / `else: true` | انشعاب بر اساس نتیجه مرحله قبلی |
+| `when: rows of <path>` | فقط وقتی اجرا شود که آن CSV یک ردیف داده داشته باشد؛ برای ایجنت‌های پس از یک `each:` |
+| `case: <value>` / `else: true` | انشعاب بر اساس نتیجه ایجنت قبلی |
 | `retry: 2` | اجرای دوباره در صورت خطا، تا ۵ بار |
-| `timeout: 900` | ثانیه‌ها پیش از آنکه مرحله قطع شود |
-| `verify: <shell>` | مرحله ناموفق می‌شود مگر آنکه دستور با کد ۰ خارج شود؛ پاسخ در `$FOLDRUN_REPLY_FILE` است و شناسه این تلاش در `$FOLDRUN_STEP_ATTEMPT_ID` (مدرک را با آن مهر بزنید: تلاش دوباره نباید با مدرک تلاش قبلی موفق شود)؛ یک خط نوشته‌شده در `$FOLDRUN_FAIL_RUN_FILE` همراه با کد خروج غیرصفر کل اجرا را پایان می‌دهد، بدون تلاش دوباره یا نجات |
+| `timeout: 900` | ثانیه‌ها پیش از آنکه ایجنت قطع شود |
+| `verify: <shell>` | ایجنت ناموفق می‌شود مگر آنکه دستور با کد ۰ خارج شود؛ پاسخ در `$FOLDRUN_REPLY_FILE` است و شناسه این تلاش در `$FOLDRUN_STEP_ATTEMPT_ID` (مدرک را با آن مهر بزنید: تلاش دوباره نباید با مدرک تلاش قبلی موفق شود)؛ یک خط نوشته‌شده در `$FOLDRUN_FAIL_RUN_FILE` همراه با کد خروج غیرصفر کل اجرا را پایان می‌دهد، بدون تلاش دوباره یا نجات |
 | `verify: judge: <claim>` | یک مدل ادعا را در برابر خروجی ارزیابی می‌کند |
 | `verify: contains:` / `not-contains:` / `matches:` / `file:` | بررسی‌های ارزان، بدون شل |
-| `model:` / `effort:` | جایگزینی پیش‌فرض فلو برای این مرحله |
-| `max_output_tokens:` | بیشترین طول یک پاسخ، به توکن، برای این مرحله |
+| `model:` / `effort:` | جایگزینی پیش‌فرض فلو برای این ایجنت |
+| `max_output_tokens:` | بیشترین طول یک پاسخ، به توکن، برای این ایجنت |
 | `loop: 3` / `until: <condition>` | تکرار تا وقتی برقرار شود، حداکثر ۵ بار |
 | `each: lines` | یک بار اجرا برای هر خط از نتیجه قبلی |
 | `each: rows of <path>` | یک بار اجرا برای هر ردیف CSV |
 | `max: 10` | سقف تعداد تکرارهایی که `each:` تولید می‌کند |
-| `on-fail: [[agent]]` | چه کسی وقتی این مرحله ناموفق شود رسیدگی می‌کند |
+| `on-fail: [[agent]]` | چه کسی وقتی این ایجنت ناموفق شود رسیدگی می‌کند |
 | `wait: 30m` | مکث پیش از اجرا: `90s`، `30m`، `4h`، `3d` |
-| `wait: event` | نگه داشتن تا وقتی چیزی به نشانی رویداد اجرا POST کند؛ بدنه به مرحله می‌رسد |
+| `wait: event` | نگه داشتن تا وقتی چیزی به نشانی رویداد اجرا POST کند؛ بدنه به ایجنت می‌رسد |
 | `ask: <question>` | پرسیدن از یک انسان و استفاده از پاسخ |
 | `preview: draft/*.mdx` | آنچه کادر تأیید نشان می‌دهد: مسیرهایی زیر `storage/`، با امکان glob |
-| `delegate: [[a]], [[b]]` | سپردن مرحله به هر کدام که مناسب است، تا ۵ مورد |
-| `output: json` | پاسخ با یک مقدار JSON پایان می‌یابد؛ مرحله بعد آن را به‌صورت داده می‌گیرد و `each: items` روی آن پخش می‌شود |
+| `delegate: [[a]], [[b]]` | کسانی که این ایجنت می‌تواند کار بعدی را به آن‌ها بسپارد، تا ۵ مورد |
+| `output: json` | پاسخ با یک مقدار JSON پایان می‌یابد؛ ایجنت بعدی آن را به‌صورت داده می‌گیرد و `each: items` روی آن پخش می‌شود |
 | `schema: {...}` | همراه با `output: json`: JSON Schemaیی که مقدار باید برآورده کند؛ درون‌خطی، یک بلوک YAML زیر کلید، یا مسیر یک فایل |
-| `each: items` | یک بار اجرا برای هر عنصر آرایه JSON مرحله قبلی |
+| `each: items` | یک بار اجرا برای هر عنصر آرایه JSON ایجنت قبلی |
 | `parallel: 3` | چند نمونه `each:` هم‌زمان اجرا شوند؛ پیش‌فرض همه |
-| `max_turns: 20` | بیشترین تعداد نوبت‌های مدل پیش از توقف مرحله، در کنار `budget:` و `timeout:` |
-| `limits: {web.search: 10}` | محدودیت‌های فراخوانی این مرحله، که کلید به کلید بر مقادیر ایجنت اعمال می‌شود |
+| `max_turns: 20` | بیشترین تعداد نوبت‌های مدل پیش از توقف ایجنت، در کنار `budget:` و `timeout:` |
+| `limits: {web.search: 10}` | محدودیت‌های فراخوانی این ایجنت در این فلو، که کلید به کلید بر مقادیر خود ایجنت اعمال می‌شود |
 
 `verify:` بدون پیشوند شرط یک **دستور شل** است، نه یک جمله. `verify: the reply names the file it wrote` برنامه‌ای به نام `the` را اجرا می‌کند و هر اجرا را با `command not found` ناموفق می‌کند. پیشوندها `contains:`، `not-contains:`، `matches:`، `file:` و `judge:` هستند؛ `judge: ` را جلوی یک ادعا به زبان انگلیسی بگذارید. `koder check` برای این خطا می‌دهد.
 
-`matches:` و `contains:` **آخرین نوبت** مرحله را می‌آزمایند، پس متن نوشته‌شده ایجنت را ارزیابی می‌کنند. جایی که مرحله یک فایل خروجی می‌نویسد، به‌جای آن خود فایل را بررسی کنید؛ بررسی قوی‌تر، و بررسی‌ای که به نحوه بیان مدل وابسته نیست.
+`matches:` و `contains:` **آخرین نوبت** ایجنت را می‌آزمایند، پس متن نوشته‌شده ایجنت را ارزیابی می‌کنند. جایی که ایجنت یک فایل خروجی می‌نویسد، به‌جای آن خود فایل را بررسی کنید؛ بررسی قوی‌تر، و بررسی‌ای که به نحوه بیان مدل وابسته نیست.
 
 ## نوشتن یک ایجنت {#writing-an-agent}
 
@@ -178,8 +178,8 @@ effort: low                 # how hard to think about it
 size: large                 # small | large | heavy — the sandbox it rents
 media: text                 # text | as-is — an image handed to it: read into text (no image tokens) or looked at itself
 resources: { memory: 4Gi }  # optional: cpu, memory, disk in numbers, over the size class
-tools: [web, read, ask, peers, text, my-folder-tool]  # built-ins and your own tools/, one list; `ask` lets it ask you mid-step, `peers` lets it message the steps running beside it, `text` reads images, PDFs, office files and recordings as text, `docs` reads a library's current docs, `video` renders Remotion video
-second_model: openai/gpt-5.5         # with tools: [debate, review]: another provider's model argues an idea or reviews code, in koder and cloud steps; only what the agent sends it leaves
+tools: [web, read, ask, peers, text, my-folder-tool]  # built-ins and your own tools/, one list; `ask` lets it ask you while it works, `peers` lets it message the agents running beside it, `text` reads images, PDFs, office files and recordings as text, `docs` reads a library's current docs, `video` renders Remotion video
+second_model: openai/gpt-5.5         # with tools: [debate, review]: another provider's model argues an idea or reviews code, in koder and in cloud runs; only what the agent sends it leaves
 disallowedTools: [Bash]     # subtract from what it would otherwise have
 skills: [house-style]         # from skills/, the library, or the platform's gallery (modern-website, xlsx, pdf, data-analysis, … — `koder gallery` lists them; by name only)
 hooks: [no-force-push]      # from hooks/ or the library: code at every tool call
@@ -191,14 +191,14 @@ agents: [writer]            # colleagues this one may consult (an answer, no too
 subagents: [researcher]     # colleagues it may delegate a job to (own context, own tools ≤ its own)
 sandbox: own                # delegated to: run each job in its own sandbox (own tools, secrets, network)
 secrets: [CRM_TOKEN]        # keys the agent uses itself; a tool's own come with the tool
-limits: {web.search: 40, crm: 20, calls: 300}  # per step; a call past a limit is refused, never run
+limits: {web.search: 40, crm: 20, calls: 300}  # each time it works in a run; a call past a limit is refused, never run
 network: [api.example.com]  # sites its sandbox may reach, added to the trusted list; open | trusted | none
 timezone: Australia/Sydney  # the calendar it works to — IANA name or UTC+10
 provider: {}                  # BYOK for this agent, where the platform allows own keys (models.byok); account-wide: `koder account model set`
 permissionMode: plan        # plan = read-only, whatever else is granted
 runtime:                    # only if scripts need packages
   packages: [requests]
-  system: [ffmpeg]          # Debian packages, apt-installed before the step
+  system: [ffmpeg]          # Debian packages, apt-installed before it starts
 ---
 
 You research a topic and report what you found...
@@ -208,7 +208,7 @@ You research a topic and report what you found...
 
 `timezone:` در همه سطوح بر اساس نزدیک‌ترین تعیین می‌شود: مقدار خود ایجنت، وگرنه مقدار فلوی آن، وگرنه AGENTS.md پروژه، وگرنه مقدار حساب، وگرنه UTC. این فیلد `TZ` و تاریخی را که به ایجنت گفته می‌شود تعیین می‌کند، پس پروژه‌ای در سیدنی تاریخ سیدنی را ثبت می‌کند.
 
-`runtime:` بسته‌های pip/npm را در سندباکسی که هر ایجنت در آن اجرا می‌شود نصب می‌کند. نسخه‌ها را به روش معمول ثابت کنید (`pandas>=2`، `lodash@^4`). `system:` بسته‌های Debian را اضافه می‌کند: یک برنامه (`ffmpeg`)، headerهای یک کتابخانه برای بسته pip که کامپایل می‌شود (`libcairo2-dev`، `python3-dev`)، `build-essential`؛ این‌ها پیش از شروع مرحله با apt نصب و cache می‌شوند، پس اجراهای بعدی فقط آن‌ها را باز می‌کنند. ایجنتی که در میانه اجرا متوجه شود چیزی لازم دارد، خودش آن را با ابزار `install` (apt، pip یا npm) نصب می‌کند که هر ایجنتی آن را دارد؛ اعلام از پیش فقط سرعت را بالا می‌برد.
+`runtime:` بسته‌های pip/npm را در سندباکسی که هر ایجنت در آن اجرا می‌شود نصب می‌کند. نسخه‌ها را به روش معمول ثابت کنید (`pandas>=2`، `lodash@^4`). `system:` بسته‌های Debian را اضافه می‌کند: یک برنامه (`ffmpeg`)، headerهای یک کتابخانه برای بسته pip که کامپایل می‌شود (`libcairo2-dev`، `python3-dev`)، `build-essential`؛ این‌ها پیش از شروع ایجنت با apt نصب و cache می‌شوند، پس اجراهای بعدی فقط آن‌ها را باز می‌کنند. ایجنتی که در میانه اجرا متوجه شود چیزی لازم دارد، خودش آن را با ابزار `install` (apt، pip یا npm) نصب می‌کند که هر ایجنتی آن را دارد؛ اعلام از پیش فقط سرعت را بالا می‌برد.
 
 سندها را با `[[wikilinks]]` به هم پیوند دهید: با نام، نه با مسیر.
 
