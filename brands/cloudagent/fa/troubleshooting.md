@@ -155,7 +155,7 @@ selector CSS استفاده کنید.
 این سقف روی چیزی است که مدل می‌بیند، نه روی آنچه نگه داشته شده است.
 `mode: markdown` همه آن را در `outputs/page.md` می‌نویسد، `meta` در
 `outputs/meta.json`، `table` در `outputs/tables.json`، `network` در
-`outputs/network.json`، و یک `extract` در `steps:` در `outputs/extracted.json`؛ خط
+`outputs/network.json`، و یک action از نوع `extract` در `outputs/extracted.json`؛ خط
 بریده‌شدن، نام فایل را می‌گوید. فایل را با ایجنت بعدی بخوانید، یا فراخوانی را
 محدودتر کنید: `wait_for` برای یک بخش مشخص، `block="image,font,media"` تا صفحه
 فقط متن باشد، یا یک `extract` که ردیف‌هایش دقیقاً همان چیزی است که

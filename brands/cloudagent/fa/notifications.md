@@ -113,7 +113,7 @@ alerts:
   "status": "completed", "summary": "…", "costUsd": 1.01,
   "startedAt": "…", "finishedAt": "…",
   "approveUrl": "…", "rejectUrl": "…",
-  "links": [{ "agent": "publisher", "at": 3, "approveUrl": "…", "rejectUrl": "…" }]
+  "links": [{ "step": 3, "agent": "publisher", "approveUrl": "…", "rejectUrl": "…" }]
 }
 ```
 

@@ -38,7 +38,7 @@ Concretely, the format will not grow:
 
 - `${...}` or `{{...}}` in any position
 - comparison or arithmetic in `case:` / `when:`
-- references to earlier agents' fields (`agents.1.output.url`)
+- references to earlier agents' fields (`steps.1.output.url`)
 - a value in a bound: `max:` and `loop:` take literals, never expressions
 
 ## Why this format specifically can refuse

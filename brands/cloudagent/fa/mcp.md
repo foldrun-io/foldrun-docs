@@ -91,7 +91,7 @@ koder mcp disconnect <id>          # asks first; --yes on a pipe
 | `check_workspace` | آنچه `koder check` درباره یک پروژه می‌گوید: یافته‌ها با شناسه قاعده (`security: true` فقط برای قواعد امنیتی) | `GET …/check` |
 | `run_flow` | شروع یک فلو (`task`، `test: true` برای [اجرای آزمایشی](runs#test-runs)، `context` برای یک نوبت از یک [گفت‌وگو](runs#conversations)، `inputs` برای [فایل‌ها](runs#inputs)) | `POST …/flows/<flow>/run` |
 | `run_agent` | اجرای یک ایجنت روی وظیفه‌ای از خودتان، در سندباکس خودش، بدون نیاز به فلو (`task`، `test: true` برای [اجرای آزمایشی](runs#test-runs)، `context` برای یک نوبت از یک [گفت‌وگو](runs#conversations)، `inputs` برای [فایل‌ها](runs#inputs))؛ بی‌درنگ شناسه اجرا را برمی‌گرداند؛ آن را با `get_run` بخوانید | `POST …/agents/<agent>/run` |
-| `decide_approval` | تأیید یا رد یک دروازه (`note`، `agent`، `at`) | `POST …/runs/<id>/approve` |
+| `decide_approval` | تأیید یا رد یک دروازه (`note`، `step` یعنی کدام ایجنت منتظر، شماره آن در اجرا از 0) | `POST …/runs/<id>/approve` |
 | `answer_question` | پاسخ به پرسش یک ایجنت در حین کار | `POST …/runs/<id>/answer` |
 | `message_run` | گفتن چیزی به ایجنتی در حال اجرا | `POST …/runs/<id>/message` |
 | `stop_run` | توقف یک اجرا | `POST …/runs/<id>/stop` |
