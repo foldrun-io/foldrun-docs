@@ -557,8 +557,8 @@ lets it go ahead; `{"refuse":"why"}` stops it, and the trail says which hook
 and why. A hook that fails lets the retry or rescue go ahead: it is a line on
 the trail, never a stop.
 
-`foldrun hook test <name>` and the dashboard's Test on the Hooks page run
-either one on a sample.
+The dashboard's Test on the Hooks page runs either one on a sample, in the
+same engine.
 
 ## Two in the library to copy
 
