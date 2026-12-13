@@ -604,7 +604,7 @@ what it answers changes nothing.
 | `approval.after` | after the decision stands | the same | the same | note |
 | `secret.before` | the egress proxy is about to fill one of your secrets into a request (a secret bound to sites, `${NAME}`) | the same as `network.before` | `secret` (the **name** only), `host`, `method`, `path` (no query), and the run's `account`, `project`, `run_id`, `agent`, `target`, `test` | refuse: the request is refused (403) with your words |
 | `network.before` | an agent's sandbox reaches a site through the egress proxy, after `network:` allowed it | `AGENTS.md`, the flow, the agent | `host`, `port`, and the run's fields as above | refuse the site |
-| `notify.before` | a `notify:` webhook or email, or an alert (a failed or stuck run, a trigger that stopped), is about to leave | `AGENTS.md`, the flow | `kind` (run, alert), `status`, `channel` (webhook, email), `to` (the webhook's site, or the address), `run_id`, `flow`, `body`, `test`, `account`, `project` | refuse it (it is not sent), or answer `{"body":{…}}` to send that body instead. An approval request's signed links are never handed to it: it reads `{{approve_url_1}}`, `{{reject_url_1}}` (one pair per waiting agent, by its place in the flow), and the real links are put back where those stand in what is sent |
+| `notify.before` | a `notify:` webhook or email, or an alert (a failed or stuck run, a trigger that stopped), is about to leave | `AGENTS.md`, the flow | `kind` (run, alert), `status`, `channel` (webhook, email), `to` (the webhook's site, or the address), `run_id`, `flow`, `body`, `test`, `account`, `project` | refuse it (it is not sent), or answer `{"body":{…}}` to send that body instead. An approval request's signed links are never handed to it, and it cannot place them: it reads the message without them, and foldrun adds them after it, in their own places (the end of an email, the link fields of a webhook body), whatever the hook wrote |
 | `deploy.before` | a deploy, an import of a project `.zip`, a restore, or a project replaced through the API | `AGENTS.md` (account, project) only | `door` (deploy, import, restore), `by` (`name`, `role`, `person`), `commit`, `isNew`, `files` (`added`, `updated`, `removed`, at most 500 paths each, `truncated`) | refuse: nothing is deployed; the deployer reads the hook's words |
 | `deploy.after` | the deploy is live | `AGENTS.md` (account, project) only | the same | note: it comes back in the deploy's answer and in the audit log |
 
@@ -636,8 +636,13 @@ editor is an edit, not a deploy, and asks no `deploy.*` hook.
 
 **What they do not see.** `secret.before` and `network.before` are asked
 by the egress proxy: a run on your own computer with `foldrun run` asks
-neither, and says so on the trail; on a hosted install an agent they guard
-does not start without the proxy.
+neither, and says so on the trail. On a hosted install an agent they guard
+does not start unless the proxy is its only way out: with `network.before`
+its sandbox is walled to the proxy whatever its `network:` level, and its
+browser is foldrun's own, inside that wall (a vendor's browser is refused);
+with `secret.before` none of its secrets is put in the sandbox, even for
+`bash` or a script tool. Bind each secret to its sites (`foldrun secrets
+sites NAME host`) and send `${NAME}`: the proxy fills it, after asking.
 `notify.before` guards `notify:` and the platform's alerts, not the
 account's webhook subscriptions (Settings → Webhooks). A gate that ends
 without a person (its wait ran out, an event arrived) asks no `approval.*`
