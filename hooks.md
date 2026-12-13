@@ -644,7 +644,7 @@ with `secret.before` none of its secrets is put in the sandbox, even for
 `bash` or a script tool. Bind each secret to its sites (`foldrun secrets
 sites NAME host`) and send `${NAME}`: the proxy fills it, after asking.
 `notify.before` guards `notify:` and the platform's alerts, not the
-account's webhook subscriptions (Settings → Webhooks). A gate that ends
+account's webhook subscriptions (the team's Outgoing webhooks page). A gate that ends
 without a person (its wait ran out, an event arrived) asks no `approval.*`
 hook.
 
