@@ -2316,7 +2316,13 @@ folder, then report the verdict in one sentence.
 | `name` | پیش‌فرضش نام پوشه است |
 | `description` | **اجباری**: چه کاری می‌کند و چه زمانی از آن استفاده شود. مهارتی که توضیح نداشته باشد هرگز بارگذاری نمی‌شود، چون مدل مهارت‌ها را بر اساس توضیحاتشان انتخاب می‌کند |
 | `when` | تگ‌های اجرا: مهارت فقط در اجراهایی بارگذاری می‌شود که یکی از آن‌ها را داشته باشند |
-| `license`، `compatibility`، `metadata`، `allowed-tools` | فیلدهای اختیاری قالب Agent Skills. پذیرفته و حمل می‌شوند، اما CloudAgent آن‌ها را نمی‌خواند |
+| `license`، `compatibility`، `metadata` | فیلدهای اختیاری قالب Agent Skills. پذیرفته و حمل می‌شوند، اما CloudAgent آن‌ها را نمی‌خواند |
+| `disable-model-invocation` | از Claude Code: مقدار `true` یعنی فقط یک شخص مهارت را شروع می‌کند (`/<skill>` در koder) و هرگز به مدل پیشنهاد نمی‌شود، حتی اگر `skills:` ایجنت آن را نام ببرد |
+| `user-invocable` | از Claude Code: مقدار `false` یعنی فقط مدل مهارت را شروع می‌کند و koder آن را در فهرست `/` نشان نمی‌دهد. اگر هر دو تنظیم شوند، هیچ‌کس نمی‌تواند آن را شروع کند و `foldrun check` این را می‌گوید |
+| `when_to_use` | از Claude Code: توضیح بیشتر درباره زمان استفاده، که به توضیحی که مدل با آن انتخاب می‌کند افزوده می‌شود |
+| `argument-hint` | از Claude Code: راهنمایی که koder هنگام تایپ `/<skill>` نشان می‌دهد |
+
+مهارت Codex این تنظیمات را در `agents/openai.yaml` کنار `SKILL.md` نگه می‌دارد و CloudAgent آن را هم می‌خواند: `allow_implicit_invocation: false` زیر `policy:` یعنی فقط یک شخص آن را شروع می‌کند، و `display_name` زیر `interface:` برچسب مهارت است. فیلدهای دیگر Claude Code مانند `allowed-tools`، `disallowed-tools`، `model`، `effort`، `context`، `agent`، `background`، `hooks`، `paths`، `shell` و `arguments` مهارت را از کار نمی‌اندازند، اما در CloudAgent اثری ندارند؛ این تنظیمات روی ایجنت است و `foldrun check` برای هر کدام یادداشتی می‌دهد ([skill/portability](checks#skill-portability)).
 
 فقط نام‌ها و توضیحات در context قرار می‌گیرند؛ ایجنت وقتی کاری با آن تطبیق کند
 فایل کامل را می‌خواند. پس ایجنت می‌تواند مهارت‌های زیادی را با هزینه چند توکن برای

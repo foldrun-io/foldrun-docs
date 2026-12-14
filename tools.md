@@ -2330,9 +2330,18 @@ folder, then report the verdict in one sentence.
 
 Flags read as Claude Code reads them: `true`/`false`, `yes`/`no`, `on`/`off`,
 `1`/`0`. A Codex skill keeps these in `agents/openai.yaml` beside its
-`SKILL.md`, and foldrun reads that too: `policy: allow_implicit_invocation:
-false` is "only a person starts it", and `interface: display_name:` is the
-skill's label.
+`SKILL.md`, and foldrun reads that too:
+
+```yaml
+interface:
+  display_name: "Weather"            # the skill's label
+policy:
+  allow_implicit_invocation: false   # only a person starts it
+```
+
+A policy foldrun cannot read (YAML that does not parse, a value that is not
+true or false, a file over 64 KiB) is ignored, so only `SKILL.md`'s own
+settings decide, and `foldrun check` says so on the `openai.yaml`.
 
 Claude Code has more skill fields, which a skill copied from it may carry:
 `allowed-tools`, `disallowed-tools`, `model`, `effort`, `context`, `agent`,

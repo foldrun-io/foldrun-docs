@@ -665,7 +665,7 @@ filtered, ignored and baselined. Each problem keeps its own level.
 | `agent/config` | frontmatter that cannot be read; a tool, skill, colleague, sub-agent or hook that does not exist; retired tool names |
 | `flow/config` | a flow line naming nothing, a rule the parser cannot read, `verify:` written as prose, a `verify: matches:` that is not a valid JavaScript regular expression, an arrangement that cannot have what its instruction asks for |
 | `tool/config` | a `run:` program that is missing, an import nothing declares, a leftover `type:` |
-| `skill/config` | a `SKILL.md` without a usable name or description, or one nobody may start (`disable-model-invocation: true` with `user-invocable: false`) |
+| `skill/config` | a `SKILL.md` without a usable name or description, or one nobody may start (`disable-model-invocation: true`, or Codex's `allow_implicit_invocation: false`, with `user-invocable: false`); or an `agents/openai.yaml` whose policy cannot be read, which leaves only the `SKILL.md`'s settings in effect |
 | `eval/config` | an eval that names nothing, has no cases, or has a `matches:` that is not a valid JavaScript regular expression |
 | `hook/config` | a hook folder that is not a valid hook; a `hooks:` name that resolves to nothing |
 | `knowledge/okf` | a knowledge or memory document that is not a conformant bundle entry, an unreadable date, a stale document |

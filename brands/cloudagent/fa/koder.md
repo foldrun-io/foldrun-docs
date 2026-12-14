@@ -522,7 +522,9 @@ koder -p "fix the failing test" --output-format json --yes          # koder -p �
   `.agents/skills/`، `skills/`، `library/skills/` یا
   `workspaces/<project>/skills/` خود یک پروژه. نام و توضیح هر مهارت
   به ایجنت داده می‌شود و وقتی وظیفه‌ای با آن جور باشد فایل را می‌خواند؛ `/<skill>` یکی را
-  با نام درخواست می‌کند.
+  با نام درخواست می‌کند. مهارتی با `disable-model-invocation: true` (یا
+  `allow_implicit_invocation: false` در Codex) فقط با `/<skill>` شروع می‌شود، و مهارتی با
+  `user-invocable: false` در فهرست `/` نشان داده نمی‌شود.
 - **دستورها**: `.claude/commands/<name>.md` همان `/<name>` است (فایلی در یک
   زیرپوشه `/<folder>:<name>` است)؛ frontmatter اختیاری `description:` و
   `argument-hint:` در فهرست نشان داده می‌شوند.

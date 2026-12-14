@@ -313,6 +313,11 @@ true` دارد، بدون `verify:` و بدون تأیید. به آن یک `veri
 `debounce:` را حذف کنید، یا برای debounce کردن `idempotency: none` را تنظیم کنید. استقرار این فلو را رد می‌کند و دروازه راه‌انداز تحویل‌های آن را رد می‌کند. صفحه
 [فلوها](flows) را ببینید.
 
+### skill/portability {#skill-portability}
+
+*info.* مهارتی که برای Claude Code نوشته شده، فیلدی دارد که CloudAgent در مهارت به آن عمل نمی‌کند: `model`، `effort`، `context`، `agent`، `background`، `hooks`، `paths`، `shell`، `arguments`، `allowed-tools` یا `disallowed-tools`. مهارت همچنان بارگذاری می‌شود و یادداشت می‌گوید این تنظیم در CloudAgent کجاست (فیلدهای `model:`، `subagents:`، `hooks:` و `tools:` ایجنت). صفحه
+[مهارت‌ها](tools#skills--procedure-not-capability) را ببینید.
+
 ### config/misplaced {#config-misplaced}
 
 *error.* تنظیمی داخل بلوک job نادرست (`network:` زیر
@@ -379,7 +384,7 @@ frontmatter با یک خط `---` تنها باز می‌شود (فاصله در 
 | `agent/config` | frontmatterی که خوانده نمی‌شود؛ ابزار، مهارت، همکار، زیرایجنت یا هوکی که وجود ندارد؛ نام‌های بازنشسته ابزارها |
 | `flow/config` | خط فلویی که چیزی را نام نمی‌برد، قاعده‌ای که پارسر نمی‌تواند بخواند، `verify:` که به صورت متن عادی نوشته شده، `verify: matches:` که عبارت منظم معتبر JavaScript نیست، چیدمانی که نمی‌تواند آنچه دستورش می‌خواهد را داشته باشد |
 | `tool/config` | برنامه `run:`‌ای که وجود ندارد، importی که هیچ چیز آن را اعلام نکرده، یک `type:` باقی‌مانده |
-| `skill/config` | یک `SKILL.md` بدون نام یا توضیح قابل استفاده |
+| `skill/config` | یک `SKILL.md` بدون نام یا توضیح قابل استفاده، یا مهارتی که هیچ‌کس نمی‌تواند آن را شروع کند (`disable-model-invocation: true` یا `allow_implicit_invocation: false` در Codex، همراه با `user-invocable: false`)؛ یا یک `agents/openai.yaml` که سیاستش خوانده نمی‌شود و فقط تنظیمات خود `SKILL.md` اعمال می‌شود |
 | `eval/config` | ارزیابی‌ای که چیزی را نام نمی‌برد، هیچ case ندارد، یا `matches:`‌ای دارد که عبارت منظم معتبر JavaScript نیست |
 | `hook/config` | پوشه هوکی که هوک معتبر نیست؛ نامی در `hooks:` که به هیچ چیز نمی‌رسد |
 | `knowledge/okf` | سند دانش یا حافظه‌ای که مورد مطابق یک bundle نیست، تاریخی که خوانده نمی‌شود، سندی کهنه |
