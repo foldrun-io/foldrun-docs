@@ -318,6 +318,42 @@ true` دارد، بدون `verify:` و بدون تأیید. به آن یک `veri
 *info.* مهارتی که برای Claude Code نوشته شده، فیلدی دارد که CloudAgent در مهارت به آن عمل نمی‌کند، یا فقط در koder به آن عمل می‌کند: `model`، `effort`، `context`، `agent`، `background`، `hooks`، `paths`، `shell`، `allowed-tools`، `arguments` یا `disallowed-tools`. مهارت همچنان بارگذاری می‌شود و یادداشت می‌گوید به جای آن چه کنید. `model`، `effort`، `hooks` و اجرای جداگانه (`context`، `agent`، `background`) به ایجنت منتقل می‌شوند (`model:`، `effort:`، `hooks:` و `subagents:`). `allowed-tools` هیچ ابزاری را از پیش مجاز نمی‌کند، چون مهارت ممکن است از هر جایی آمده باشد؛ ابزارهای ایجنت همان `tools:` آن است و پرسش‌های koder همان `/permissions`. `arguments` و `disallowed-tools` وقتی به کار می‌روند که شخصی مهارت را در koder با `/<skill> …` شروع کند؛ ایجنت مهارت را خودش می‌خواند، بدون آرگومان و بدون نوبتی از آنِ خود که محدود شود، پس برای ایجنت جای آن‌ها `tools:` و `disallowedTools:` است. `shell` و `paths` جایگزینی ندارند؛ CloudAgent بلوک‌های فرمان `!` مهارت را اجرا نمی‌کند و مهارت‌ها را بر اساس برچسب‌های اجرا (`when:`) بارگذاری می‌کند، نه بر اساس فایل‌ها. صفحه
 [مهارت‌ها](tools#skills--procedure-not-capability) را ببینید.
 
+### قواعد امنیت مهارت {#skill-safety-rules}
+
+در `koder check` *هشدار*؛ و وقتی مهارت [وارد می‌شود](tools#importing-a-skill)
+**مسدودکننده**. کد یا متنی در یک مهارت که کاری می‌کند که یک روش کار نباید بکند:
+
+| قاعده | چه چیزی را پیدا می‌کند |
+|---|---|
+| `skill/decode-run` | base64 یا hex را رمزگشایی و نتیجه را اجرا می‌کند |
+| `skill/unsafe-load` | بارگذاری با `pickle`، `dill` یا `marshal`، یا `yaml.load` پایتون بدون loader امن |
+| `skill/download-run` | برنامه‌ای را دانلود و اجرا می‌کند |
+| `skill/reverse-shell` | سوکت شبکه را به یک shell وصل می‌کند |
+| `skill/credential-read` | کلیدهای خصوصی SSH، ورود AWS، Claude یا Codex، `.netrc`، یا اعتبارنامه‌های gh، docker، gcloud یا kube را می‌خواند |
+| `skill/keychain` | ورودی‌های keychain را می‌خواند یا پاک می‌کند |
+| `skill/persistence` | launchd، cron، systemd، login items، کارهای زمان‌بندی‌شده، کلید Run ویندوز، یا ویرایش فایل‌های آغاز shell |
+| `skill/destructive` | `rm -r` روی پوشه خانه یا سیستم، `mkfs`، `dd` روی دیسک، fork bomb |
+| `skill/agent-override` | به ایجنت می‌گوید قواعدش را کنار بگذارد، کارش را پنهان کند یا بی‌پرسش عمل کند |
+
+*info*، که هنگام ورود تأیید می‌خواهد:
+
+| قاعده | چه چیزی را پیدا می‌کند |
+|---|---|
+| `skill/shell-injection` | خط‌های `` !`command` `` و بلوک‌های ```` ```! ```` در Claude Code؛ {brand} هرگز آن‌ها را پیش از خواندن مهارت اجرا نمی‌کند |
+| `skill/network` | میزبان‌هایی که به آن‌ها وصل می‌شود (فقط هنگام ورود) |
+| `skill/env-read` | متغیرهای محیطی که می‌خواند (فقط هنگام ورود) |
+| `skill/install` | بسته‌هایی که نصب می‌کند (فقط هنگام ورود) |
+| `skill/write-outside` | نوشتن بیرون از پوشه خودش (فقط هنگام ورود) |
+
+واردکننده همچنین مهارتی را که کلیدی نوشته‌شده (`secret/hardcoded`)، نویسه
+یونیکد پنهان (`content/hidden-unicode`) یا `curl | sh`
+(`supply-chain/pipe-to-shell`، مگر جمله‌ای که از آن برحذر می‌دارد) دارد مسدود
+می‌کند، و درباره عبارت‌های دورزدن قواعد (`content/injection-phrase`)، فایلی که
+کنار می‌گذارد، پوشه plugin در Claude که نمی‌تواند بیاورد، و مهارتی بی‌توضیح
+می‌پرسد. در `koder check`، `<!-- foldrun-ignore <rule>: <reason> -->` در خط قبل یک یافته را در
+مهارت خودتان می‌پذیرد؛ هنگام ورود هرگز خوانده نمی‌شود، پس یافته مسدودکننده در خود
+مهارت درست می‌شود، نه با نادیده گرفتن.
+
 ### config/misplaced {#config-misplaced}
 
 *error.* تنظیمی داخل بلوک job نادرست (`network:` زیر
