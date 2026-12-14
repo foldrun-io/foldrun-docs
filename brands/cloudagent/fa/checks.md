@@ -315,7 +315,7 @@ true` دارد، بدون `verify:` و بدون تأیید. به آن یک `veri
 
 ### skill/portability {#skill-portability}
 
-*info.* مهارتی که برای Claude Code نوشته شده، فیلدی دارد که CloudAgent در مهارت به آن عمل نمی‌کند: `model`، `effort`، `context`، `agent`، `background`، `hooks`، `paths`، `shell`، `arguments`، `allowed-tools` یا `disallowed-tools`. مهارت همچنان بارگذاری می‌شود و یادداشت می‌گوید این تنظیم در CloudAgent کجاست (فیلدهای `model:`، `subagents:`، `hooks:` و `tools:` ایجنت). صفحه
+*info.* مهارتی که برای Claude Code نوشته شده، فیلدی دارد که CloudAgent در مهارت به آن عمل نمی‌کند: `model`، `effort`، `context`، `agent`، `background`، `hooks`، `paths`، `shell`، `arguments`، `allowed-tools` یا `disallowed-tools`. مهارت همچنان بارگذاری می‌شود و یادداشت می‌گوید به جای آن چه کنید. `model`، `effort`، `hooks`، فهرست ابزارها و اجرای جداگانه (`context`، `agent`، `background`) به ایجنت منتقل می‌شوند (`model:`، `effort:`، `hooks:`، `tools:`، `disallowedTools:` و `subagents:`). برای `arguments`، `shell` و `paths` هنوز جایگزینی وجود ندارد؛ CloudAgent مقدار `$ARGUMENTS` را پر نمی‌کند، بلوک‌های فرمان `!` مهارت را اجرا نمی‌کند و مهارت‌ها را بر اساس برچسب‌های اجرا (`when:`) بارگذاری می‌کند، نه بر اساس فایل‌ها. صفحه
 [مهارت‌ها](tools#skills--procedure-not-capability) را ببینید.
 
 ### config/misplaced {#config-misplaced}

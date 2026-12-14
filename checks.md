@@ -537,8 +537,12 @@ the flow, and the trigger gate refuses its deliveries. See
 *info.* A skill written for Claude Code sets a field foldrun does not act on
 in a skill: `model`, `effort`, `context`, `agent`, `background`, `hooks`,
 `paths`, `shell`, `arguments`, `allowed-tools` or `disallowed-tools`. The
-skill still loads; the note names where that setting lives in foldrun (the
-agent's `model:`, `subagents:`, `hooks:`, `tools:`). See
+skill still loads, and the note says what to do instead. `model`, `effort`,
+`hooks`, the tool lists and a forked run (`context`, `agent`, `background`)
+move to the agent (`model:`, `effort:`, `hooks:`, `tools:`,
+`disallowedTools:`, `subagents:`). `arguments`, `shell` and `paths` have no
+equivalent yet: foldrun does not fill `$ARGUMENTS`, does not run a skill's
+`!` command blocks, and loads skills on run tags (`when:`), not on files. See
 [Skills](tools#skills--procedure-not-capability).
 
 ### config/misplaced
