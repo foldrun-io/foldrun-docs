@@ -12,6 +12,11 @@ import BrandMark from "../components/BrandMark.astro";
 import Analytics from "../components/Analytics.astro";
 import "@fontsource-variable/vazirmatn";
 import vazirmatn from "@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url";
+// Persian pages also set Latin words (koder, commands) in Vazirmatn's Latin file and code in Geist
+// Mono; preloading them with the Arabic file stops the page jumping when they arrive (PageSpeed,
+// 14 Dec 2026: docs.cloudagent.ir desktop CLS 0.248 from these three fonts swapping in).
+import vazirmatnLatin from "@fontsource-variable/vazirmatn/files/vazirmatn-latin-wght-normal.woff2?url";
+import geistMono from "@foldrun/ui/fonts/GeistMono-Variable.woff2?url";
 import { DOCS_URL, SITE_URL, signIn, signUp, SIGNUP_CHECK, STATUS_API, CONTACT, APP_OPEN, nav, footer as footerColumns, siteUrl } from "../lib/site.ts";
 import { BRAND, BRAND_NAME } from "../lib/brand.ts";
 import { strings, fill, docHref, otherLang, DEFAULT_LANG, type Lang } from "../i18n/i18n.ts";
@@ -57,6 +62,8 @@ const here = Astro.url.pathname;
 
 <BaseLayout title={title} description={description} siteUrl={DOCS_URL} signupApi={SIGNUP_CHECK} signupUrl={APP_OPEN ? signUp : undefined} pricingUrl={`${siteUrl(lang)}/pricing/`} siteName={BRAND_NAME} lang={lang} fontPreload={fa ? vazirmatn : undefined}>
   {CA && <link slot="head" rel="icon" href="/cloudagent/favicon.svg" type="image/svg+xml" />}
+  {fa && <link slot="head" rel="preload" href={vazirmatnLatin} as="font" type="font/woff2" crossorigin />}
+  {fa && <link slot="head" rel="preload" href={geistMono} as="font" type="font/woff2" crossorigin />}
   {alternate && other && <link slot="head" rel="alternate" hreflang={lang} href={`${DOCS_URL}${here}`} />}
   {alternate && other && <link slot="head" rel="alternate" hreflang={other} href={`${DOCS_URL}${alternate}`} />}
   {CA ? (
