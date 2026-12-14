@@ -2417,7 +2417,7 @@ Who wrote it does not matter; every import is reviewed the same way:
    a path that leaves the skill, a link, a special file, two names that
    differ only in case, an encrypted entry, a compiled program (whatever its
    name), a name with hidden characters, more than 1,000 files, 5 MB in one
-   file or 25 MB in all.
+   file or 25 MB in all (an uploaded archive is at most 10 MB).
 2. **Reviewed for safety.** Every file goes through the scanner's
    [skill safety rules](checks#skill-safety-rules) and its other rules. A
    **blocking** finding (a key written in it, decode-and-run, a reverse
