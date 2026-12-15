@@ -33,7 +33,7 @@ irm {{claudeCodePs1}} | iex
 ```
 
 It asks whether to set up Claude Code, Claude Desktop or both, opens the
-browser for you to approve the sign-in (within five minutes), then:
+browser for you to approve the sign-in (within ten minutes), then:
 
 1. makes one gateway key on your plan;
 2. writes it into Claude Code's settings (`~/.claude/settings.json`) with the
@@ -133,7 +133,7 @@ settings file.
 | What you see | What to do |
 |---|---|
 | "No response from the gateway", or a reply that never comes | Check the [gateway address](#check-it); from Iran it must be the gateway address above. |
-| The sign-in "code expired" | A sign-in code lasts five minutes: run the setup again and approve it straight away. Signing in does not need a VPN. |
+| The sign-in "code expired" | A sign-in code lasts ten minutes: run the setup again and approve the page that opens in your browser. Signing in does not need a VPN. |
 | Claude Code, Node.js or an npm package could not be downloaded | From Iran these sites need a VPN: turn it on and run the setup again. |
 | `402` or "move up to a bigger plan" | Your plan's credit is used up, or the model is not in your plan: upgrade or top up. |
 | `401` | The key was revoked or replaced: run the setup again. |
