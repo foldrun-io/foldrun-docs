@@ -400,7 +400,7 @@ When work is refused, the answer carries a code:
 | Code | Meaning | What to do |
 |---|---|---|
 | `top_up_required` | nothing paid into the wallet yet<!-- brand: foldrun( --><!-- brand: ) cloudagent: , on a brand that sells no plan --> | `foldrun billing top-up <usd>` |
-| `subscription_required` | no plan, and nothing paid into the wallet | <!-- brand: foldrun( -->top up (only a brand that sells plans sends it)<!-- brand: ) cloudagent: `{{cli}} billing plan starter`, `pro` or `max` --> |
+| `subscription_required` | no plan, and nothing paid into the wallet (a brand that sells plans) | `foldrun billing plan starter`, `pro` or `max` |
 | `allowance_used` | the plan's share is used, extra usage is off | wait for the reset, or turn extra usage on |
 | `extra_usage_cap` | this period's limit is reached | raise the limit, or wait for the period to renew |
 | `extra_usage_unfunded` | extra usage is on but the balance cannot cover it | top up |
@@ -532,8 +532,8 @@ partners whose compute is absorbed by arrangement.
 ## Plan limits
 
 Every team pays as it goes and holds the same figures: those of a team
-with no plan (`wallet`), until a plan bought before 15 December 2026
-ends.<!-- brand: foldrun -->
+with no plan (`wallet`). A team still on a plan bought before 15 December
+2026 keeps that plan's figures until it ends, then has these.<!-- brand: foldrun -->
 
 <!-- brand: cloudagent
 Each plan also sets how much an account may hold.
