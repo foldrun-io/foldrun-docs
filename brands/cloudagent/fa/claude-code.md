@@ -36,9 +36,9 @@ irm {{claudeCodePs1}} | iex
 پس از ذخیره شدن فایل توسط اسکریپت:
 
 1. اگر با حساب Claude.ai وارد شده‌اید، ابتدا خارج شوید (منوی حساب ← Log out).
-2. **Help ← Troubleshooting ← Enable Developer Mode**
-3. **Developer ← Configure Third-Party Inference…**
-4. از انتخابگر پیکربندی (بالا سمت راست) گزینه **Import configuration…** را بزنید و فایل `cloudagent-claude-desktop.json` را از پوشه Downloads انتخاب کنید.
+2. از منوی بالای برنامه (در ویندوز منوی ☰ بالا سمت چپ) **Help ← Troubleshooting ← Enable Developer Mode** را بزنید. این گزینه در Settings نیست.
+3. حالا در همان منوی بالا، منوی تازهٔ **Developer ← Configure Third-Party Inference…** را باز کنید (نه بخش Developer در Settings).
+4. بالا سمت راست پنجره، از فهرست **Default** (نه Expert) گزینه **Import configuration…** را بزنید و فایل `cloudagent-claude-desktop.json` را از پوشه Downloads انتخاب کنید.
 5. **Apply Changes** و سپس **Save & Restart** را بزنید.
 6. در صفحه ورود، با همین پیکربندی وارد شوید، نه با گزینه «Sign in with Claude.ai».
 

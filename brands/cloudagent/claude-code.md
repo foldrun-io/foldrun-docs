@@ -50,10 +50,13 @@ settings only when it starts.
 After the setup saved the file:
 
 1. If you are signed in to Claude.ai, sign out first (account menu → Log out).
-2. **Help → Troubleshooting → Enable Developer Mode**.
-3. **Developer → Configure Third-Party Inference…**
-4. The configuration picker (top right) → **Import configuration…** → choose
-   `cloudagent-claude-desktop.json` in Downloads.
+2. In the app's menu bar (on Windows, the ☰ menu at the top left):
+   **Help → Troubleshooting → Enable Developer Mode**. It is not in Settings.
+3. The new **Developer** menu in that same menu bar → **Configure
+   Third-Party Inference…** (not the Developer tab in Settings).
+4. The **Default** list at the top right of that window (not Expert) →
+   **Import configuration…** → choose `cloudagent-claude-desktop.json` in
+   Downloads.
 5. **Apply Changes**, then **Save & Restart**.
 6. On the sign-in screen, start with this configuration, not "Sign in with
    Claude.ai".
