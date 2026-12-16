@@ -2330,10 +2330,23 @@ folder, then report the verdict in one sentence.
 فایل کامل را می‌خواند. پس ایجنت می‌تواند مهارت‌های زیادی را با هزینه چند توکن برای
 هر کدام همراه داشته باشد؛ و همین دلیل اصلی بیرون بردن یک روش از `agent.md` است.
 
-مهارت‌ها در `skills/` خود ایجنت، مال پروژه، کتابخانه حساب، و قرارداد مشترک میان
-کلاینت‌ها یعنی `.agents/skills/` که ابزارهای دیگر می‌خوانند و می‌نویسند، پیدا
-می‌شوند. مهارتی که اینجا نوشته شود در آن‌ها قرار می‌گیرد، و مهارتی که آن‌ها نصب کنند
-اینجا دیده می‌شود. [گالری](#the-gallery--platform-maintained-tools-and-skills) پلتفرم
+مهارت‌ها در `skills/` خود ایجنت، `skills/` پروژه و کتابخانه حساب پیدا می‌شوند؛
+روی کامپیوتر شما و روی پلتفرم یکسان. اجرا `.agents/skills/` (برای Codex و دیگر
+ابزارهای Agent Skills) و `.claude/skills/` (برای Claude Code) را نمی‌خواند: این‌ها
+پوشه‌های ابزارهای کدنویسی‌اند و دیپلوی آن‌ها را نمی‌برد، و `foldrun check` می‌گوید
+مهارتی را که فقط آنجاست جابه‌جا کنید. برای داشتن یک نسخه برای همه ابزارها، مهارت را
+در `skills/<name>/` نگه دارید و پوشه ابزارها را به آن لینک کنید؛ هر دو ابزار لینک
+پوشه مهارت را دنبال می‌کنند:
+
+```sh
+mkdir -p .claude/skills .agents/skills
+ln -s ../../skills/tidy .claude/skills/tidy
+ln -s ../../skills/tidy .agents/skills/tidy
+```
+
+koder روی کامپیوتر شما هر سه پوشه را می‌خواند. (در نسخه‌های قبلی، `foldrun run`
+محلی `.agents/skills/` را هم می‌خواند، که دیپلوی هیچ‌وقت آن را نمی‌برد؛ پس چنین
+مهارتی روی کامپیوتر کار می‌کرد و روی پلتفرم نبود.) [گالری](#the-gallery--platform-maintained-tools-and-skills) پلتفرم
 مهارت‌های بیشتری اضافه می‌کند (`modern-website`، `motion-video`، `xlsx`، `docx`،
 `pptx`، `pdf`، `data-analysis`، `skill-creator`، `mcp-builder`، `webapp-testing`؛
 [فهرست کامل](#the-gallery--platform-maintained-tools-and-skills)) که فقط برای ایجنتی
