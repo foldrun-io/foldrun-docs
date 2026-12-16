@@ -4,7 +4,7 @@
 
 | | کلید API | ورود |
 |---|---|---|
-| چطور | یک کلید بسازید (صفحهٔ کلیدهای API یا `{{cli}} keys create`) و آن را بچسبانید | یک بار برنامه را در مرورگر تأیید کنید |
+| چطور | یک کلید در صفحهٔ کلیدهای API بسازید، یا با CLI: `{{cli}} keys create <label>` برای CLI و `{{cli}} keys create <label> --gateway` برای Claude Desktop (کلیدی که مدل‌ها را صدا می‌زند)؛ و آن را بچسبانید | یک بار برنامه را در مرورگر تأیید کنید |
 | CLI | `{{cli}} login --token <key>` | `{{cli}} login` |
 | Claude Desktop | نوع اعتبار **Static API key** | نوع اعتبار **Interactive sign-in** |
 | کلید | همان که ساخته‌اید؛ تا هر زمان که تعیین کنید | ساختهٔ همین ورود، با نام برنامه: `cli · <machine>` یا `Claude Desktop` |
