@@ -36,6 +36,29 @@ The same findings appear in four other places, from the same rules in
   into a file and hidden text are reported as deploy warnings: the deploy
   goes ahead and says so, unless `deploy_block:` says to refuse it (below).
 
+## Frontmatter in your editor
+
+The dashboard's Markdown editors and the flow page's Text view complete the same
+fields and values. On a blank frontmatter line you can browse every current
+field. Inside a job block you get that job's fields. Inline and block YAML lists
+offer the same choices. Hook names carry their event, and the file you are
+editing determines which hooks fit. An agent’s skill list uses the nearest definition and offers skills the model may start. Its private scripts and skills appear only inside that agent. A skill's Claude Code hook mapping keeps
+its own format. Type `[[` for links or `${` for vault names.
+
+For a YAML editor or coding agent, run `foldrun check --schema agent` or read
+`GET /v1/schemas/agent` without a key. Replace `agent` with `agents-md`,
+`flow`, `tool`, `skill`, `eval`, `hook` or `step`. Apply the JSON Schema to the
+YAML mapping between the Markdown fences. For `step`, apply it to the options
+under one numbered flow line. Run `foldrun check` for checks that need other
+files or runner rules.
+
+Run `foldrun workspace vocabulary --json` in a project for its names, including
+agents, flows, tools, skills, hooks, scripts, linkable files and the OKF types
+already in use. Secret entries contain names only. Use `--to <project>` for the
+deployed vocabulary, including models supplied by the platform. Outside a local
+project, the command uses the project selected with `foldrun workspaces use`.
+Use `--local` to require a local project. With an older core, the default vocabulary comes from the platform and `check --schema` reads the platform schema when a platform is configured.
+
 ## Reading a finding
 
 ```
@@ -455,14 +478,12 @@ come from the same list (agents, AGENTS.md, flows and the rules on their lines,
 tools, skills, evals and hooks, library copies included), so what the editor
 suggests and what `check` and the flow parser accept cannot drift apart.
 
-### config/output-fitted
+### config/removed-field
 
-*warn, online only.* A `max_output_tokens:` (an agent's, a flow's default
-or one flow line's) above the price list's ceiling for the model that agent runs on
-[foldrun's models](providers#foldruns-models). The agent still runs, with the
-ceiling as its limit, and its log says so. Write a number at or under the
-ceiling, or run the agent on your own key. Checked the way
-[config/effort-fitted](#config-effort-fitted) is.
+*warn.* Delete the `max_output_tokens:` line wherever it appears in agent
+or flow frontmatter or on a flow line. foldrun ignores this field.
+Each reply can use the model's full allowance. If the maximum is unknown,
+the runtime's default applies.
 
 ### config/cron-never-fires
 

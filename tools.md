@@ -50,15 +50,15 @@ carries one, and a `/where cloud` turn says cloud once and tags nothing.
 | Search | `Grep` | no tag |
 | Write | `Write` | no tag |
 | Edit | `Edit`, `MultiEdit`, `NotebookEdit` | no tag |
-| Run | `Bash`, `bash`, `bash_outside`, `foldrun_code` | sandbox; outside sandbox (`bash_outside`, or the sandbox off) |
+| Run | `Bash`, `bash`, `bash_outside` | sandbox; outside sandbox (`bash_outside`, or the sandbox off) |
 | Run | `code_run` | cloud (a fresh sandbox of its own, no network) |
 | Run | `cloud_jobs` | cloud (waiting for jobs too) |
 | Install | `install`, `mcp__foldrun_install__install` | sandbox / outside sandbox |
 | Find symbol | `Symbols`, `symbols`, `mcp__foldrun_symbols__symbols` | no tag |
 | Search the web (Fetch, Browse by its action; `web_search`, `web_fetch` and `web_browse` name it themselves; a bare `web` call is plain Web when neither the recorded display nor the input names the action) | `web`, `web_search`, `web_fetch`, `web_browse`, `WebSearch`, `WebFetch` | cloud; outside sandbox from this computer (`/where web here`) |
-| Extract (Transcribe for audio and video; granted by `text`) | `extract_text`, `mcp__foldrun_text__extract_text`, `foldrun_extract` | cloud / outside sandbox |
+| Extract (Transcribe for audio and video; granted by `text`) | `extract_text`, `mcp__foldrun_text__extract_text`, `file_extract` | cloud / outside sandbox |
 | Read docs | `docs`, `docs_read` (foldrun's own docs too, library `foldrun`<!-- brand: keep -->) | cloud |
-| Generate | `video` (`generate` and `foldrun_generate` are reserved for the `generate` tool, not shipped yet) | cloud / outside sandbox |
+| Generate | `video` (`generate` and `file_generate` are reserved for the `generate` tool, not shipped yet) | cloud / outside sandbox |
 | Debate | `debate`, `foldrun_debate`, `mcp__foldrun_second__debate` | cloud / outside sandbox |
 | Review | `review`, `foldrun_review`, `mcp__foldrun_second__review` | cloud / outside sandbox |
 | Ask you | `ask`, `ask_person`, `mcp__foldrun_ask__ask_person` | no tag |
@@ -2352,7 +2352,9 @@ Two of them work when a person starts the skill in koder with
   `$0`, `$1`… (or `$ARGUMENTS[0]`…) one word each, counted from 0 and split
   as a shell splits words (`"two words"` is one), `$name` the word
   `arguments:` names. `${CLAUDE_SKILL_DIR}` is the skill's folder and
-  `${CLAUDE_PROJECT_DIR}` the project's. When nothing in the skill takes
+  `${CLAUDE_PROJECT_DIR}` the project's. koder fills `${CLAUDE_EFFORT}` with
+  the level the model and provider support for this turn. For example,
+  `/model effort xhigh` can run as `high`. If the model uses its default, the variable stays as written. When nothing in the skill takes
   what was typed, it is added at the end as `ARGUMENTS: …`. `\$` keeps a
   `$` as written.
 - `disallowed-tools:` turns tools off for the turn the skill starts:
@@ -2441,8 +2443,9 @@ Who wrote it does not matter; every import is reviewed the same way:
    which foldrun never runs) are shown in plain words and need your OK.
 3. **Converted.** `${CLAUDE_SKILL_DIR}/x` becomes the path the skill will
    have here (`workspace/skills/<name>/x`, or the library's); a Codex
-   `agents/openai.yaml` is kept as it is (foldrun reads it); each change is
-   listed with its reason.
+   `agents/openai.yaml` is kept as it is (foldrun reads it). Each change is
+   listed with its reason. Binary attachments such as images, PDFs and zip
+   files keep their original bytes. Only text files get substitutions.
 4. **Installed on your confirm**, into `skills/<name>/` or
    `library/skills/<name>/`, as one revision (History undoes it), with a
    small `.import.json` beside it saying where it came from. Nothing is

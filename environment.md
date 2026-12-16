@@ -59,12 +59,19 @@ setting and never editable from a web page.
 | `admission.wait_seconds` | `FOLDRUN_ADMISSION_WAIT_SECONDS` | `3` | How long a start waits in that line for a permit before it is answered `429` (or `503`) with `Retry-After`. It waits before it touches the database. 0: no line. |
 | `admission.install_cap` | `FOLDRUN_ADMISSION_INSTALL_CAP` | `0` | Deploys, starts and uploads at once across every account; past it a request is answered `503` with `Retry-After`. Answers, approvals, stops and a worker finishing an agent never count against it. 0: no cap. |
 | `admission.retry_after_seconds` | `FOLDRUN_ADMISSION_RETRY_AFTER` | `3` | What a turned-away request is told to wait. |
+| `gateway.batch_concurrency` | `FOLDRUN_GATEWAY_BATCH_CONCURRENCY` | `8` | Messages batch requests running at once across all workers. Console only. |
+| `gateway.batch_concurrency_per_team` | `FOLDRUN_GATEWAY_BATCH_CONCURRENCY_PER_TEAM` | `2` | Messages batch requests one team may have running at once. Console only. |
+| `gateway.batch_max_requests` | `FOLDRUN_GATEWAY_BATCH_MAX_REQUESTS` | `10000` | Requests accepted in one Messages batch; a batch with more is refused with `400`. Console only. |
+| `gateway.batch_max_bytes` | `FOLDRUN_GATEWAY_BATCH_MAX_BYTES` | `33554432` | Size of a whole batch body in bytes (32 MiB); a larger body is refused with `413`. Console only. |
+| `gateway.batch_in_progress_per_team` | `FOLDRUN_GATEWAY_BATCH_IN_PROGRESS_PER_TEAM` | `5` | Unfinished batches one team may have; the next is refused with `429`. Console only. |
+| `gateway.batch_retries` | `FOLDRUN_GATEWAY_BATCH_RETRIES` | `3` | Times a batch request is tried again later after a busy Messages answer. Console only. |
 | `admission.permit_seconds` | `FOLDRUN_ADMISSION_PERMIT_SECONDS` | `120` | Longest a permit is held; one a request never gave back lapses after this. Owners only. |
 | `pods.search_max` | `FOLDRUN_SEARCH_MAX_PODS` | `3` | The most search pods one account's pool grows to. |
 | `pods.browser_max` | `FOLDRUN_BROWSER_MAX_PODS` | `4` | The most browser pods one account's pool grows to. |
 | `pods.browser_vcpu` | `FOLDRUN_BROWSER_VCPU` | `1` | vCPU a browser pod (an account's pool pod and the per-agent browse pod) holds: its request and its limit, always equal, and what its seconds are billed at. A pod keeps the size it was made with. Owners only. |
 | `pods.code_timeout_s` | `FOLDRUN_CODE_TIMEOUT_S` | `300` | The time limit a [code_run](api-usage#server-tool-code-in-a-cloud-sandbox) call gets when it names none, in seconds (at most 900). The server tool always uses it; `POST /v1/code` may ask for less or more up to 900. The hold is the size × this time at the compute prices; the charge is the seconds it ran. |
 | `pods.code_jobs_max` | `FOLDRUN_CODE_JOBS_MAX` | `20` | How many code_run calls may be live at once across the install (being admitted, queued or running); past it a new call is a `429`. Owners only. |
+| `limits.code_run_at_once` | `FOLDRUN_CODE_RUN_AT_ONCE` | `2` | How many code sandboxes one team can hold at once (1–1000). Counts admitted, queued and running `code_run` calls and live `code_execution` containers, including time between calls. At the limit, a new call or container gets HTTP 429. Calls into a container the team already holds can continue. |
 | `pods.browser_memory_gib` | `FOLDRUN_BROWSER_MEMORY_GIB` | `3` | GiB of memory a browser pod holds (request = limit, and billed at). Chromium needs about 1.5 GiB at the least. Owners only. |
 | `pods.browser_disk_gib` | `FOLDRUN_BROWSER_DISK_GIB` | `4` | GiB of scratch disk a browser pod is allowed (request = limit, and billed at). Owners only. |
 | `pods.search_vcpu` | `FOLDRUN_SEARCH_VCPU` | `0.25` | vCPU a search pod holds (request = limit, and billed at). Owners only. |

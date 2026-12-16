@@ -71,7 +71,6 @@ refused. See [The four jobs](four-jobs).
 |---|---|---|
 | `model` | `fable` \| `opus` \| `sonnet` \| `haiku`, a pinned version (`opus-5.5`), a full id, or `provider/model` (any model behind foldrun's proxy, e.g. `openai/gpt-5.5`) | a family name is **that family's latest**, so agents don't rot when a new model ships; a version pins one. Unset is `sonnet`. The old words `fast`, `default` and `max` are no longer model names: `foldrun check` and the deploy refuse them and name the family to write (`haiku`, `sonnet`, `opus`); a project already stored with one keeps running on that family, and the run's trail says which to write. The dashboard editor offers every model of foldrun's catalogue by its `provider/model` name, with its price and who pays (plan credit or top-ups); `foldrun account model prices` lists the same |
 | `effort` | `low` \| `medium` \| `high` \| `xhigh` \| `max` | how long it thinks before answering. Unset leaves the model's own default. In a `foldrun code` session, `/model effort` changes it; the same line runs on this computer and in the cloud |
-| `max_output_tokens` | a whole number, 1 to 1048576 | the longest one model reply may be, in tokens — on every provider, each under its own name. Lower keeps replies short, cheap and quick; higher lets an agent that writes long documents finish one in a reply. A flow or a flow line may set its own. On [foldrun's models](providers#foldruns-models) the price list's ceiling for the model applies too (the lower wins; above it is a [check warning](checks#config-output-fitted)); unset there is the ceiling, and elsewhere the runtime's default |
 | `second_model` | `provider/model` of another provider than `model:` — `openai/gpt-5.5` | the model that answers the `debate` and `review` tools ([below](#a-second-opinion-debate-and-review)). Only with one of them in `tools:`; in `foldrun code` on [foldrun's models](providers#foldruns-models), and in cloud runs. In a `foldrun code` session, `/model second` sets it and the tools in one save |
 | `budget` | a number in USD | the most this agent may spend in **one run**, across every place it has in the flow. It stops mid-turn at what is left; a later turn of its own in the same run is refused before it starts. Unset is no limit. Per run only — a cap over a day, week or month belongs in `AGENTS.md` |
 
@@ -90,12 +89,15 @@ Match the model to the work, not to the importance of the desk. An agent that
 orders findings other agents produced is a `haiku` agent even when its output is
 the point of the week; one that weighs two arguments and picks one is not.
 
+The editor offers project names inside both `subagents: [` and a block list. See [Frontmatter in your editor](checks.md#frontmatter-in-your-editor) for the local vocabulary and YAML schema.
+
 ## What it may do
 
 | field | |
 |---|---|
 | `tools` | the one grant list — built-in groups, exact SDK names, and your own tools |
 | `disallowedTools` | subtract from what it would otherwise have, read the way `tools:` grants: a group by its name takes away what that group adds (`code` Bash; `write` Write and Edit, reading stays; `read` Read, Glob and Grep; `search`, `history`, `desks`, `ask`, `peers`, `text`, `symbols`, `install` the whole group); one of your own tools (a folder tool or a `scripts:` entry) by its name or `[[link]]`, and it is never set up, so its secrets are not loaded; an exact SDK name (`Bash`) as written |
+| `tool_search` | `false` sends every tool's definition on every model call. By default, tools from the agent's own MCP servers and `apis:` and rarely used platform tools (browse, extract, docs, code run, debate, review) are kept out of the request once there are many of them (in a run: when their definitions would fill 10% or more of the model's context window; in `foldrun code`: more than 20 of them), and the model finds them with a tool search by name, server, purpose or argument; what it finds is loaded from the next call to the end of the step. Its file and shell tools, `scripts:`, `ask`, `peers`, `install`, colleagues and web search and fetch are always loaded. Search grants nothing: it only finds tools the agent already has, and `disallowedTools` still applies. Works on every model |
 | `skills` | an allowlist. **Absent inherits every skill in scope**; `[]` withholds all of them. The platform's [gallery skills](tools#the-gallery--platform-maintained-tools-and-skills) (`modern-website`, `xlsx`, `pdf`, `data-analysis`, … — `foldrun gallery` lists them) come only by name |
 | `agents` | colleagues it may consult mid-run — an answer, no tools |
 | `subagents` | colleagues it may delegate a whole job to — own context, own tools, never more than its own ([below](#delegating-to-a-sub-agent)) |

@@ -226,73 +226,45 @@ accounts by rank (`rank="1"` … `"5"`) and never by name.
 
 ## Pay as you go
 
-foldrun has no subscription (since 15 December 2026). A team tops up one
-prepaid wallet (Billing → Balance, `foldrun billing top-up <usd>`, any amount
-from the least top-up) and pays as it goes, at the listed prices, for every
-model call, platform tool, run's compute and traffic, and stored file. Nothing
-renews, and nothing is charged until it is used; money you top up never
-expires. Until money has been paid into the wallet, new work is refused
-(`402 top_up_required`) before anything is held or charged; the balance, the
-billing pages and the history keep working. The platform's own accounts,
-accounts the operator fully waives and self-hosted installs are not charged.
-
-A team that bought a Starter, Pro or Max plan before then keeps it to the end
-of the period it paid for. It is not renewed, nothing more is charged for it,
-and no mail asks for a renewal; after it the team pays as it goes, with its
-pay-as-you-go switch and monthly limit as it left them. Billing → Plan and
-`foldrun billing plans` show the day it ends.
+Every credit is worth $0.01. Top up under Billing → Balance or with
+`foldrun billing top-up <usd>`. Credits pay for every model call, platform
+tool, cloud run, stored file and network transfer. Top-ups never expire.
+If a request needs more credits than are available, it stops before the
+work starts. The [HTTP 402 response](api#errors) says how many credits
+remain and links to the team's billing page.
 
 <!-- /brand -->
 <!-- brand: cloudagent
 ## The subscription
 
-Every hosted account works under one subscription in three sizes, **Starter**,
-**Pro** or **Max**, paid from the balance for thirty days at a time and renewed
-from it (Billing → Plans, `{{cli}} billing plan starter|pro|max`). Prices are
-set by the operator and shown on Billing → Plans and `{{cli}} billing plans`; a size with no price is not on sale. Starter's allowance
-is 0.4 of Pro's, Max's five times Pro's. The operator sets the figures:
-`/v1/pricing` lists the dollar shares and storage in force, and Billing →
-Plans and `{{cli}} billing plans` show how much of each is used and the
-storage your plan includes. The planned figures (27 Nov 2026) are model usage of $40 a week and
-$170 a period on Starter, $100 and $425 on Pro, $500 and $2,125 on Max,
-weighed at list price (a weight, nothing is charged for it), and stored files
-of 2 GB on Starter, 5 GB on Pro and 25 GB on Max; beyond what a plan includes,
-storage is charged by the GB-month. There is no separate cap on what the
-models cost the platform: the allowance is the limit. A move up starts at once, for the
-difference over the days left; a move down starts at the renewal. Without a
-subscription, new work is refused before anything is held or charged —
-unless the account pays as it goes from its wallet
-([below](#pay-as-you-go-from-the-wallet)); the balance, the billing pages,
-buying a plan and the history keep working. The
-old platform plans (Free, Starter $29, Pro $99, Scale $499) were retired on
-29 Nov 2026; nothing of them remains.
-The platform's own accounts, accounts the operator fully waives and
-self-hosted installs are not charged.
+You can use CloudAgent with credits alone. A Starter, Pro or Max plan
+adds two amounts each month. Billing → Plans shows your plan's figures.
+Use `{{cli}} billing plans` to see prices and `{{cli}} billing plan starter|pro|max`
+to buy a plan. Upgrades start immediately at the prorated price. Downgrades
+take effect at renewal.
 
-Each plan puts a **plan credit** in the wallet each period, in dollars (the
-amount for each plan is on Billing → Plans).
-It pays for everything at list price — model calls, platform tools, compute
-and traffic — and is spent first, before anything you topped up. The Billing
-page and `{{cli}} billing` show it as money: the credit, what was spent, what
-is left and when it ends. There is no weekly limit. Unused plan credit ends
-with the period and does not carry over; money you topped up never expires.
-While some plan credit is left (and the balance is not below zero) the wallet
-is not low and runs start. A member who can see only some projects is shown
-the balance and whether plan credit is left, not the account's spend. (A plan
-whose credit the platform has not set keeps the older **allowance**, shown as
-a share used for this month and this week with the time each resets.)
+- **Credits** pay for every tool, cloud run, model, compute, network and
+  storage. A plan's included credits expire at the end of the period.
+  Credits you top up never expire.
+- **Subscription credit** pays only for Claude tokens at standard speed on
+  direct `/v1/messages` calls. It expires at the end of the period. Claude
+  spends it first. Once it runs out, the call
+  continues on credits and returns `foldrun-paid-from: credits`. If both
+  balances are empty, the call returns `402 subscription_credit_used`.
 
-Work goes on the plan credit (or allowance) first. Past it, or
-on a model the plan does not cover, work waits for the reset — unless the
-account turned **extra usage** on (`{{cli}} billing extra-usage on`). Then it
-is paid from the balance at the listed price, up to an optional **limit** for
-the plan period (`--limit <usd>`; `--no-limit` removes it). Extra usage is off
-by default. Calls and runs check what is spent and held against the limit
-together, so work started at once cannot pass it between them. Under a limit,
-a model call is held at the most it could cost (every input byte a token, room
-for what the provider adds, every output token it may ask for), not at a guess,
-and charged what it really cost when it ends — so near the limit a call may be
-refused that would have fit. With no limit, a call is held at its estimate.
+The subscription does not cover fast mode. You pay the fast price from credits.
+For example, with 12,400 subscription credit left and 0 credits, Claude can
+still answer at standard speed. Fast mode, a web search or a cloud run
+returns `402 credits_empty`.
+The [error](api#errors) names both balances and the monthly amounts in
+`plan_adds`. Follow `top_up_url` to add credits.
+
+You can set a **monthly spending limit** for the plan period in Billing →
+Plans or with `{{cli}} billing limit <usd>`. Clear it with
+`{{cli}} billing limit none` to spend up to your balance.
+The limit counts both completed charges and active holds. Each model call
+paid from credits reserves its upper bound, even without a monthly limit.
+You pay for actual usage when the call finishes.
 
 ### Renewal
 
@@ -327,7 +299,7 @@ and tools.
 
 <!-- /brand -->
 <!-- brand: cloudagent
-Where the operator offers it, a plan is not required: an account that has
+A plan is optional. A team that has
 **paid money into its wallet** (a card top-up, `{{cli}} billing top-up <usd>`)
 may run agents, flows and koder and call the platform's models with no plan
 at all, paying as it goes at the same list prices for models, compute and
@@ -335,13 +307,11 @@ tools. A plan is the better deal, because its allowance is worth more than
 its price; the wallet alone is for whoever wants no subscription.
 -->
 
-- **Pay as you go is on** for such an account, with a **monthly limit** for
-  the calendar month (UTC) that starts at the operator's default and is
-  yours to change: `foldrun billing pay-as-you-go on --limit <usd>`,
-  `--no-limit` for none beyond the balance, `off` to stop new work (Billing →
-  Plans shows the same switch and limit). An account that had a plan keeps
-  the choice it made there, so a plan ending never turns spending on by
-  itself.
+- **Monthly spending limit.** Without a plan the limit resets at the start
+  of each UTC calendar month. A new wallet starts with the operator’s default.
+  If a plan ends, its limit carries over. Set a limit in Billing → Plans or
+  with `foldrun billing limit <usd>`. Use `foldrun billing limit none` to
+  remove the limit and spend up to the wallet balance.
 - **Prepaid only.** Work is admitted only while the wallet holds enough for
   it beside everything already running; it never runs on credit. A run the
   wallet already paid for may finish on the small finishing allowance every
@@ -351,9 +321,8 @@ its price; the wallet alone is for whoever wants no subscription.
 - New accounts with no plan work at the base limits (2 vCPU and 4 GiB at
   once, five runs at a time)<!-- brand: foldrun( --><!-- brand: ) cloudagent: , until they choose a plan -->.
 
-Refusals carry `pay_as_you_go_off` (402: switch it on<!-- brand: foldrun( --><!-- brand: ) cloudagent: , or choose a plan -->), `top_up_required` (402: nothing paid into the wallet yet<!-- brand: foldrun( --><!-- brand: ) cloudagent: , on a brand that sells no plan -->),
-`extra_usage_unfunded` (402: top up) and `extra_usage_cap` (402: this
-month's limit is reached).
+A request that needs more credits returns `402 credits_empty`. A monthly
+spending limit has its own code, `extra_usage_cap`.
 
 ### Platform tools
 
@@ -364,14 +333,11 @@ server tools (`web_search`, `web_fetch`, `web_browse`, `docs_read` on
 (`/v1/search`, `/v1/fetch`), the cloud browser for a laptop (`/v1/browse`)
 and a library's docs (`/v1/docs`); an agent's own web or docs tool in a run is paid
 as the run's compute instead. Extract is charged by what it read, wherever
-it runs: `/v1/extract`, a stored file's text, `foldrun_extract` on
+it runs: `/v1/extract`, a stored file's text, `file_extract` on
 `/v1/messages`, an agent's `extract_text`, a run's inputs, and the images and
 PDFs a key set to `media: text` has read before its model calls (since 16 Dec
-2026; it was free). Each call is paid from the
-plan's allowance first; past it, from the balance only with extra usage on,
-else it is refused like any other work. Where a plan's credit pays Claude
-models only, these tools are paid from top-ups alone, as the [models paid
-from top-ups only](#models-paid-from-top-ups-only) are. A call that fails costs nothing.
+2026; it was free). Tools spend credits even when Claude calls them on
+`/v1/messages`. A failed call costs nothing.
 
 | Tool | Price |
 |---|---|
@@ -390,26 +356,17 @@ set is not for sale: such a file is refused (`503`, `not_priced`).
 **code_run** (cloud code execution) is charged like compute, not per call.
 Before it starts, the worst case (the size × the whole time limit) is held;
 the charge is the seconds the command was seen to run, never more than the
-time limit, and the rest of the hold is released. Where the plan's
-allowance has some room but not all of the hold, what is left of the plan is
-held on the plan and the rest on the balance (extra usage must be on for
-that part, else the call is refused); the charge is taken from the plan
-first. A call that never started is free; one cut off after it started is
+time limit, and the rest of the hold is released. Credits cover the hold and
+the charge. A call that never started is free. One cut off after it started is
 charged the seconds it was seen to run. On the Usage page it is the
 **Code sandboxes** meter: the seconds charged and their credits. The
 operator's compute waiver covers it; a models waiver does not.
 
-When work is refused, the answer carries a code:
-
-| Code | Meaning | What to do |
-|---|---|---|
-| `top_up_required` | nothing paid into the wallet yet<!-- brand: foldrun( --><!-- brand: ) cloudagent: , on a brand that sells no plan --> | `foldrun billing top-up <usd>` |
-| `subscription_required` | no plan, and nothing paid into the wallet (a brand that sells plans) | `foldrun billing plan starter`, `pro` or `max` |
-| `allowance_used` | the plan's share is used, extra usage is off | wait for the reset, or turn extra usage on |
-| `extra_usage_cap` | this period's limit is reached | raise the limit, or wait for the period to renew |
-| `extra_usage_unfunded` | extra usage is on but the balance cannot cover it | top up |
-| `model_not_in_plan` | the model is outside the plan, extra usage is off | pick a covered model, or turn extra usage on |
-| `billing_unreadable` | billing could not be read; nothing was charged | try again |
+When a request returns `402 credits_empty`, check `balances.credits` and
+`needs` in the [API error](api#errors). A positive balance can be too low
+if other work has reserved credits. Top up at `top_up_url` or retry after
+that work finishes. A `503 billing_unreadable` means the balance could
+not be checked. Retry after the delay in `Retry-After`.
 
 A scheduled run whose plan ended before it was dispatched is marked failed
 (`not started: …`), its hold released and nothing charged.
@@ -571,7 +528,7 @@ limited and every figure reads "not set".
 | **end customers** | the [end customers](runs#end-customers) the account has named on runs and gateway calls, or an admin added, and not forgotten. Every id is recorded first; for a record-only period nothing is refused, so the customers you serve are all recorded (register ones that have not called lately with `foldrun customers add`). After it, only a **new** id past the figure is refused; one already recorded never is, whatever the count. An admin frees a place by forgetting one (`foldrun customers forget`, API keys → Customers) |
 | **run history and backups kept** | how long the plan keeps run history and backups **at least**. Shown only: nothing is deleted because of the plan, and the platform keeps them as long as its own window (90 days on foldrun's hosted platform) |
 | **audit log kept** | how long the plan keeps the audit log **at least**. Shown only, the same way (365 days on foldrun's hosted platform) |
-| **Fable models** | whether the plan's credit pays for Fable models (Max's alone, at the figures set today). On a plan without them a Fable call is refused, naming the smallest plan that has them, or, with pay as you go on, paid from the wallet; the model list (`GET /v1/models` through the gateway) leaves Fable out. Every place that decides it reads this one figure: the Claude logins, foldrun's keys, a run's funding, the model list, the plan cards and the price list |
+| **Fable models** | whether the plan's credit pays for Fable models (Max's alone, at the figures set today). On a plan without them a Fable call uses wallet credits. The model list (`GET /v1/models` through the gateway) leaves Fable out. Every place that decides it reads this one figure: the Claude logins, foldrun's keys, a run's funding, the model list, the plan cards and the price list |
 
 An account with no plan (wallet only) has the smallest figures. A plan
 whose renewal is being retried (up to three days past its period) keeps its
@@ -696,7 +653,7 @@ snapshot id (`claude-haiku-4-5-20251001`) is priced as its alias.
   gateway reserves its estimate against the cap, so twenty calls at once
   cannot all pass it; one past it is refused until the next day.
 - **The wallet pays for it.** A call starts only while the account's
-  balance is above zero; plan credits are spent first, then bought credits.
+  available credits cover the hold. Included monthly credits are spent before top-ups.
 - **A run that has started finishes.** A run already using foldrun's models
   may go a little past a zero balance to end (up to
   `models.supply.finish_grace_usd`, $1 a run by default); a new run, or a new
@@ -706,30 +663,12 @@ snapshot id (`claude-haiku-4-5-20251001`) is priced as its alias.
 
 ### Models paid from top-ups only
 
-Some models are paid **only from what you topped up** in the wallet, at the
-price list — never from a plan's credit or its allowance: today OpenAI's
-models and Amazon Bedrock's (the console setting
-`models.supply.wallet_only`). Your subscription pays for Claude; these are
-extra.
-
-- **With a top-up balance** the model is offered and each call is metered
-  and charged to the top-ups: these calls are a statement line of their own
-  per run or job, apart from your other model calls. No pay-as-you-go
-  switch is needed: choosing the model is the choice. Before a call, the
-  top-ups, less what is already held for work in flight, must cover its
-  **upper bound** — its input counted generously and all of the output it
-  asks for (`max_tokens`) — not only its estimate; what is charged is what
-  it used. A smaller `max_tokens` needs less room. A monthly pay-as-you-go
-  limit you set still applies.
-- **With no top-up balance** — plan credit alone does not count — a call is
-  refused with `402 wallet_only_unfunded`, saying the model is paid from
-  top-ups only and how to top up (`foldrun billing top-up <usd>`). The same
-  code answers a call the top-ups cannot cover beside work in flight, and a
-  key whose wallet budget is 0 (it spends plan credit only: give it a wallet
-  budget on the API keys page — a top-up does not help that key). The
-  model list (`GET /v1/account/model`, koder's `/model`, Settings → Models)
-  shows it as not usable here, with the same reason, and **wallet top-ups**
-  as who pays.
+OpenAI and Amazon Bedrock calls use credits. The available credits must
+cover the call's upper bound, including the requested output. A smaller
+`max_tokens` can reduce the amount held. You pay for actual usage.
+If the balance cannot cover the hold, the call returns `402 credits_empty`.
+The monthly spending limit still applies. If the key’s wallet budget is zero,
+change its budget on the API keys page before retrying.
 
 ## Prompt caching
 

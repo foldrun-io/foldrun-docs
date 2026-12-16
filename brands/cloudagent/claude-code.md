@@ -1,9 +1,10 @@
 # Claude Code with CloudAgent
 
 Use Claude Code (the terminal app and the Code tab in Claude Desktop) on your
-CloudAgent subscription: no Anthropic account and no model key to buy. Your
-plan's credit pays for every call, then your wallet. This page sets it up in
-one command, shows how to check it, and how to fix it by hand.
+CloudAgent subscription: no Anthropic account and no model key to buy. At
+standard speed, Claude uses your subscription credit first, then your wallet.
+Your subscription does not cover fast mode. You pay the fast price from
+wallet credits.
 
 ## Before you start
 
@@ -60,6 +61,13 @@ After the setup saved the file:
 5. **Apply Changes**, then **Save & Restart**.
 6. On the sign-in screen, start with this configuration, not "Sign in with
    Claude.ai".
+
+Or, with no file and no key: in that same window choose **Gateway**, set the
+gateway base URL to `{{api}}` and the credential kind to **Interactive sign-in**,
+then Apply. Claude Desktop opens {{app}} with its code filled in; check it is
+the code Desktop shows and approve. Its key is on the API keys page as
+"Claude Desktop" and lasts 30 days, then Desktop asks for one click again;
+signing out in Desktop revokes it ([signing in apps](sign-in)).
 
 Use Desktop's **Code** tab. To go back to your own Claude account later,
 choose "Sign in with Claude.ai" on the sign-in screen.
@@ -135,7 +143,8 @@ settings file.
 | "No response from the gateway", or a reply that never comes | Check the [gateway address](#check-it); from Iran it must be the gateway address above. |
 | The sign-in "code expired" | A sign-in code lasts ten minutes: run the setup again and approve the page that opens in your browser. Signing in does not need a VPN. |
 | Claude Code, Node.js or an npm package could not be downloaded | From Iran these sites need a VPN: turn it on and run the setup again. |
-| `402` or "move up to a bigger plan" | Your plan's credit is used up, or the model is not in your plan: upgrade or top up. |
+| `402` in fast mode | Top up your credits or switch back to standard speed. |
+| `402` at standard speed or "move up to a bigger plan" | Your plan's credit is used up, or the model is not in your plan: upgrade or top up. |
 | `401` | The key was revoked or replaced: run the setup again. |
 | Anything else | Run `{{cli}} doctor`: it checks the road from this computer and names the cause and the fix. |
 

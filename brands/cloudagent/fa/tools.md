@@ -51,15 +51,15 @@ tools/bounce-verify/       your code — tool.md plus the program it runs
 | Search | `Grep` | بدون برچسب |
 | Write | `Write` | بدون برچسب |
 | Edit | `Edit`، `MultiEdit`، `NotebookEdit` | بدون برچسب |
-| Run | `Bash`، `bash`، `bash_outside`، `foldrun_code` | سندباکس؛ بیرون از سندباکس (`bash_outside`، یا وقتی سندباکس خاموش است) |
+| Run | `Bash`، `bash`، `bash_outside` | سندباکس؛ بیرون از سندباکس (`bash_outside`، یا وقتی سندباکس خاموش است) |
 | Run | `code_run` | cloud (یک سندباکس تازه و مخصوص خودش، بدون شبکه) |
 | Run | `cloud_jobs` | cloud (برای انتظار کشیدن برای jobها هم) |
 | Install | `install`، `mcp__foldrun_install__install` | سندباکس / بیرون از سندباکس |
 | Find symbol | `Symbols`، `symbols`، `mcp__foldrun_symbols__symbols` | بدون برچسب |
 | Search the web (بسته به عملش Fetch یا Browse؛ `web_search`، `web_fetch` و `web_browse` خودشان نامش را می‌گویند؛ یک فراخوانی ساده `web` وقتی نه نمایش ثبت‌شده و نه ورودی عمل را نام نبرد، همان Web ساده است) | `web`، `web_search`، `web_fetch`، `web_browse`، `WebSearch`، `WebFetch` | cloud؛ بیرون از سندباکس از همین کامپیوتر (`/where web here`) |
-| Extract (برای صدا و ویدیو Transcribe؛ با `text` در اختیار قرار می‌گیرد) | `extract_text`، `mcp__foldrun_text__extract_text`، `foldrun_extract` | cloud / بیرون از سندباکس |
+| Extract (برای صدا و ویدیو Transcribe؛ با `text` در اختیار قرار می‌گیرد) | `extract_text`، `mcp__foldrun_text__extract_text`، `file_extract` | cloud / بیرون از سندباکس |
 | Read docs | `docs`، `docs_read` (مستندات خود CloudAgent هم، کتابخانه `foldrun`<!-- brand: keep -->) | cloud |
-| Generate | `video` (`generate` و `foldrun_generate` برای ابزار `generate` رزرو شده‌اند که هنوز منتشر نشده است) | cloud / بیرون از سندباکس |
+| Generate | `video` (`generate` و `file_generate` برای ابزار `generate` رزرو شده‌اند که هنوز منتشر نشده است) | cloud / بیرون از سندباکس |
 | Debate | `debate`، `foldrun_debate`، `mcp__foldrun_second__debate` | cloud / بیرون از سندباکس |
 | Review | `review`، `foldrun_review`، `mcp__foldrun_second__review` | cloud / بیرون از سندباکس |
 | Ask you | `ask`، `ask_person`، `mcp__foldrun_ask__ask_person` | بدون برچسب |
@@ -2322,7 +2322,7 @@ folder, then report the verdict in one sentence.
 | `when_to_use` | از Claude Code: توضیح بیشتر درباره زمان استفاده، که به توضیحی که مدل با آن انتخاب می‌کند افزوده می‌شود |
 | `argument-hint` | از Claude Code: راهنمایی که koder هنگام تایپ `/<skill>` نشان می‌دهد |
 
-مهارت Codex این تنظیمات را در `agents/openai.yaml` کنار `SKILL.md` نگه می‌دارد و CloudAgent آن را هم می‌خواند: `allow_implicit_invocation: false` زیر `policy:` یعنی فقط یک شخص آن را شروع می‌کند، و `display_name` زیر `interface:` برچسب مهارت است. دو فیلد دیگر Claude Code وقتی شخصی مهارت را در koder با `/<skill> …` شروع کند کار می‌کنند. `arguments:` نام کلمه‌هایی است که پس از نام مهارت تایپ می‌شوند و متن مهارت آن‌ها را مانند Claude Code به کار می‌برد: `$ARGUMENTS` همهٔ آن به همان شکلی که تایپ شده، `$0`، `$1`… هر کدام یک کلمه (شمارش از ۰، و `"two words"` یک کلمه است)، و `$name` کلمه‌ای که `arguments:` نام برده؛ `${CLAUDE_SKILL_DIR}` پوشهٔ مهارت است. اگر چیزی در مهارت آن را نگیرد، در پایان به شکل `ARGUMENTS: …` افزوده می‌شود. `disallowed-tools:` ابزارها را برای نوبتی که مهارت شروع می‌کند خاموش می‌کند: `Write`، یک سرور MCP (`mcp__crm`) یا یک فرمان با الگو (`Bash(git push *)`). این محدودیت نوبت را هدایت می‌کند و دیوار امنیتی نیست؛ دیوار همان sandbox و پرسش‌های koder است. فیلدهای دیگر مانند `allowed-tools`، `model`، `effort`، `context`، `agent`، `background`، `hooks`، `paths` و `shell` مهارت را از کار نمی‌اندازند، اما در CloudAgent اثری ندارند؛ `allowed-tools` هیچ ابزاری را از پیش مجاز نمی‌کند، این تنظیمات روی ایجنت است، و `koder check` برای هر کدام یادداشتی می‌دهد ([skill/portability](checks#skill-portability)).
+مهارت Codex این تنظیمات را در `agents/openai.yaml` کنار `SKILL.md` نگه می‌دارد و CloudAgent آن را هم می‌خواند: `allow_implicit_invocation: false` زیر `policy:` یعنی فقط یک شخص آن را شروع می‌کند، و `display_name` زیر `interface:` برچسب مهارت است. دو فیلد دیگر Claude Code وقتی شخصی مهارت را در koder با `/<skill> …` شروع کند کار می‌کنند. `arguments:` نام کلمه‌هایی است که پس از نام مهارت تایپ می‌شوند و متن مهارت آن‌ها را مانند Claude Code به کار می‌برد: `$ARGUMENTS` همهٔ آن به همان شکلی که تایپ شده، `$0`، `$1`… هر کدام یک کلمه (شمارش از ۰، و `"two words"` یک کلمه است)، و `$name` کلمه‌ای که `arguments:` نام برده؛ `${CLAUDE_SKILL_DIR}` پوشهٔ مهارت است. koder به‌جای `${CLAUDE_EFFORT}` سطح تلاش همین نوبت را پس از تطبیق با مدل و ارائه‌دهنده می‌گذارد. برای نمونه، `/model effort xhigh` ممکن است با سطح `high` اجرا شود. اگر مدل از مقدار پیش‌فرض خودش استفاده کند، متغیر همان‌طور که نوشته شده باقی می‌ماند. اگر مهارت از آرگومان‌ها استفاده نکند، در پایان به شکل `ARGUMENTS: …` افزوده می‌شود. `disallowed-tools:` ابزارها را برای نوبتی که مهارت شروع می‌کند خاموش می‌کند: `Write`، یک سرور MCP (`mcp__crm`) یا یک فرمان با الگو (`Bash(git push *)`). این محدودیت نوبت را هدایت می‌کند و دیوار امنیتی نیست؛ دیوار همان sandbox و پرسش‌های koder است. فیلدهای دیگر مانند `allowed-tools`، `model`، `effort`، `context`، `agent`، `background`، `hooks`، `paths` و `shell` مهارت را از کار نمی‌اندازند، اما در CloudAgent اثری ندارند؛ `allowed-tools` هیچ ابزاری را از پیش مجاز نمی‌کند، این تنظیمات روی ایجنت است، و `koder check` برای هر کدام یادداشتی می‌دهد ([skill/portability](checks#skill-portability)).
 
 چند فیلد دیگر Claude Code در CloudAgent کاری نمی‌کنند: `agent` و `background` همراه `context: fork` (اینجا ایجنت زیرایجنت‌هایش را با `subagents:` تعیین می‌کند)، `paths` (الگوی فایل‌هایی که در Claude Code مهارت را بارگذاری می‌کنند؛ اینجا تگ‌های `when:` همین کار را می‌کنند) و `shell` (bash یا powershell برای خط‌های `` !`command` ``، که اینجا اجرا نمی‌شوند). `koder check` هر کدام را یادداشت می‌کند.
 
@@ -2382,8 +2382,9 @@ koder روی کامپیوتر شما هر سه پوشه را می‌خواند. 
    داده می‌شوند و تأیید شما را لازم دارند.
 3. **تبدیل می‌شود.** `${CLAUDE_SKILL_DIR}/x` به مسیری که مهارت اینجا خواهد داشت
    تبدیل می‌شود (`workspace/skills/<name>/x` یا مسیر کتابخانه)؛ فایل
-   `agents/openai.yaml` در Codex همان‌طور نگه داشته می‌شود؛ هر تغییر با دلیلش
-   فهرست می‌شود.
+   `agents/openai.yaml` در Codex همان‌طور نگه داشته می‌شود. هر تغییر با دلیلش
+   فهرست می‌شود. فایل‌های باینری همراه مهارت مثل تصویر، PDF و zip بدون تغییر
+   می‌مانند. جایگزینی متغیرها فقط در فایل‌های متنی انجام می‌شود.
 4. **با تأیید شما نصب می‌شود**، در `skills/<name>/` یا `library/skills/<name>/`، به
    صورت یک revision (تاریخچه آن را برمی‌گرداند)، با یک `.import.json` کوچک کنارش که
    می‌گوید از کجا آمده. چیزی حذف نمی‌شود. نامی که گرفته شده، نام تازه یا جایگزینی
