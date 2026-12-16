@@ -753,8 +753,6 @@ The reply carries Anthropic's blocks: `server_tool_use` named `advisor`, then `a
 
 Charged as two model calls: the executor's tokens at its price, and each advisor call's tokens at the advisor model's price, both from the same payer. A run's own model calls (an agent's step) cannot use it: no agent file field grants it yet.
 
-Not yet the same as Anthropic's: an advisor from another provider that answers an overload or a too-long prompt only by an error code may be reported as `unavailable`.
-
 ### Server tool: a second opinion from another provider's model
 
 `foldrun_debate_20261127` (`foldrun_debate`) is foldrun's own. The model you
