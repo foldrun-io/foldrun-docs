@@ -420,7 +420,30 @@ text}` یا `{url, screenshot}` پاسخ می‌دهد (همان چیزی که �
 `200` پاسخ داده می‌شود و با فاصله‌ها باز نگه داشته می‌شود، و از آن به بعد خطا، شیء خطا (`{"type": "error", "error": {"code", ...}}`) در همان بدنه `200` است، پس پیش از صفحه، `type` را بخوانید. چنین پاسخ دیرهنگامی header
 `idempotent-replayed` ندارد: headerهایش پیش از معلوم شدن نتیجه فرستاده شده‌اند. فراخوانی بدون این header تا ۵۵ ثانیه برای مرورگر صبر می‌کند؛ فراخوانی‌ای که یک Idempotency-Key هنوز در حال اجرا را تکرار کند در آن صورت با `504` (`timeout`) پاسخ می‌گیرد، و همان کلید پس از پایان آن فراخوانی به آن پاسخ می‌دهد.
 
-هر ابزار سرور دیگری (`code_execution`، یک MCP toolset، `mcp_servers`، ابزاری که در میانه گفتگو اضافه شده) با یک `400` رد می‌شود
+### ابزار سرور: اجرای کد Anthropic
+
+ابزار اجرای کد خود Anthropic با همان نام‌های خودش اینجا کار می‌کند، اما روی sandbox کد CloudAgent اجرا می‌شود نه روی Anthropic؛ پس برنامه یا SDK‌ای که برای API آنتروپیک نوشته شده به هیچ تغییری نیاز ندارد. بفرستید
+`{"type": "code_execution_20250825", "name": "code_execution"}` (یا `code_execution_20260120`، `code_execution_20260521`؛ هر سه اینجا یکسان رفتار می‌کنند). هر جا `code_run` روشن است این هم روشن است و به همان شکل در `foldrun-server-tools` نام برده می‌شود.
+
+مدل دو زیرابزار Anthropic را می‌گیرد: `bash_code_execution` (`command`) و `text_editor_code_execution` (`command`: `view`، `create` یا `str_replace`، با `path`، `file_text`، `old_str`، `new_str`، `view_range`). پاسخ بلوک‌های Anthropic را دارد: `server_tool_use` با نام زیرابزار، سپس `bash_code_execution_tool_result` (`{type: "bash_code_execution_result", stdout, stderr, return_code, content: []}`) یا `text_editor_code_execution_tool_result` (`..._view_result`، `..._create_result`، `..._str_replace_result`)، یا یک خطا، `{type: "..._tool_result_error", error_code}`، با کدهای Anthropic: `unavailable`، `execution_time_exceeded`، `invalid_tool_input`، `too_many_requests`، `file_not_found`. فرمانی که با یک سیگنال پایان یافته `return_code` برابر ۱۲۸ به‌علاوه شماره آن سیگنال دارد. `usage.server_tool_use` مقدار `code_execution_requests` را اضافه می‌کند.
+
+**یک container برای گفتگو.** اولین فراخوانی یک container می‌سازد و همه فراخوانی‌های بعدی درخواست در آن اجرا می‌شوند: فایل‌هایی که در `/work` (پوشه کاری) یا `/tmp` نوشته شده‌اند برای فراخوانی بعدی آنجا هستند و برنامه‌هایی که در پس‌زمینه شروع شده‌اند به کار ادامه می‌دهند. `container` سطح بالای پاسخ (`{id, expires_at}`؛ در stream، در `message_delta.delta.container`) آن را نام می‌برد؛ برای ادامه در آن، در درخواست بعدی `"container": "<id>"` (یا `{"id": "<id>"}`) را بفرستید، و همیشه همراه ارسال دوباره پس از `pause_turn`. یک container پس از ۵ دقیقه بدون فراخوانی پایان می‌یابد و فایل‌ها و برنامه‌هایش هم با آن؛ درخواستی که containerی پایان‌یافته را نام ببرد `400` می‌گیرد: آن را بدون `container` دوباره بفرستید تا یکی تازه بگیرید. فقط containerهای تیم خودتان را می‌توان نام برد.
+
+sandbox همان sandbox ابزار `code_run` است: بدون هیچ شبکه‌ای، Linux x86_64، bash، Python 3 و Node.js، بدون نصب چیزی از شبکه، اندازه small (۱ vCPU، ۱ GiB، ۲ GiB دیسک)، و هر فرمان محدود به سقف زمانی پیش‌فرض پلتفرم. `max_uses` (فراخوانی‌های bash و فایل با هم) در هر نوبت اگر تعیین نشود ۵۰ و حداکثر ۲۰۰ است.
+
+هزینه با قیمت‌های محاسبه: اندازه container × ثانیه‌هایی که روشن بوده، از شروع اولین فرمانش تا پایانش، شامل زمان بین فراخوانی‌ها، تا وقتی روشن است (حداکثر ۵ دقیقه بیکار پس از آخرین فراخوانی). راه‌اندازی آن هزینه ندارد.
+
+هنوز ارائه نمی‌شود: بلوک‌های `container_upload` و Files API، و `container.skills` (درخواستی که یکی از این‌ها را داشته باشد رد می‌شود و هرگز فرستاده نمی‌شود)؛ فایل‌هایی که در `$OUTPUT_DIR` نوشته می‌شوند برگردانده نمی‌شوند (`content` همیشه خالی است)؛ و حالت REPL و فراخوانی برنامه‌نویسانه ابزار در نسخه‌های جدیدتر.
+
+```sh
+curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01" \
+  -H "content-type: application/json" \
+  -d '{"model": "claude-sonnet-4-5", "max_tokens": 2000,
+       "tools": [{"type": "code_execution_20250825", "name": "code_execution"}],
+       "messages": [{"role": "user", "content": "Write primes.py printing the primes under 100, then run it."}]}'
+```
+
+هر ابزار سرور دیگری (یک MCP toolset، `mcp_servers`، ابزاری که در میانه گفتگو اضافه شده، `code_execution_20250522` که فقط Python است) با یک `400` رد می‌شود
 (`server_tool_not_offered`): هرگز به ارائه‌دهنده فرستاده نمی‌شود.
 
 ### ابزار سرور: نظر دوم از مدل یک ارائه‌دهنده دیگر {#server-tool-a-second-opinion-from-another-providers-model}

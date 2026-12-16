@@ -739,9 +739,67 @@ known. A call without the header waits for a browser up to 55 seconds; one that
 repeats an Idempotency-Key still running then answers `504` (`timeout`),
 and the same key answers it once that call is done.
 
-Any other server tool (`code_execution`, an MCP toolset, `mcp_servers`, a
-tool added mid-conversation) is refused with a `400`
-(`server_tool_not_offered`): it is never passed on to the provider.
+### Server tool: Anthropic's code execution
+
+Anthropic's own code execution tool works here by its own names, run on
+foldrun's code sandbox rather than Anthropic's, so an app or SDK written for
+Anthropic's API needs no change. Send `{"type": "code_execution_20250825",
+"name": "code_execution"}` (or `code_execution_20260120`,
+`code_execution_20260521`; the three behave the same here). It is on wherever
+`code_run` is on, and named in `foldrun-server-tools` the same way.
+
+The model gets Anthropic's two sub-tools: `bash_code_execution` (`command`)
+and `text_editor_code_execution` (`command`: `view`, `create` or
+`str_replace`, with `path`, `file_text`, `old_str`, `new_str`,
+`view_range`). The reply carries Anthropic's blocks: `server_tool_use` with
+the sub-tool's name, then `bash_code_execution_tool_result` (`{type:
+"bash_code_execution_result", stdout, stderr, return_code, content: []}`) or
+`text_editor_code_execution_tool_result` (`..._view_result`,
+`..._create_result`, `..._str_replace_result`), or an error,
+`{type: "..._tool_result_error", error_code}`, in Anthropic's codes:
+`unavailable`, `execution_time_exceeded`, `invalid_tool_input`,
+`too_many_requests`, `file_not_found`. A command ended by a signal has
+`return_code` 128 + its number. `usage.server_tool_use` adds
+`code_execution_requests`.
+
+**One container for the conversation.** The first call makes a container,
+and every later call in the request runs in it: files written in `/work` (the
+working directory) or `/tmp` are there for the next call, and programs
+started in the background keep running. The reply's top-level `container`
+(`{id, expires_at}`; on a stream, in `message_delta.delta.container`) names
+it; send `"container": "<id>"` (or `{"id": "<id>"}`) on the next request,
+and always with a `pause_turn` resend, to carry on in it. A container ends
+after 5 minutes with no call, and its files and processes with it; a request
+naming one that has ended is a `400`: send it again without `container` for
+a new one. Only your team's containers can be named.
+
+The sandbox is `code_run`'s: no network at all, Linux x86_64, bash, Python 3
+and Node.js, nothing installed from the network, the small size (1 vCPU,
+1 GiB, 2 GiB disk), each command limited by the platform's default time
+limit. `max_uses` (bash and file calls together) is 50 a turn when unset,
+200 at most.
+
+Charged at the compute prices on the container's size × the seconds it was
+up: from its first command's start until it ends, the time between calls
+included, as long as it is up (at most 5 idle minutes after the last call).
+Its start is not charged.
+
+Not offered yet: `container_upload` blocks and the Files API, and
+`container.skills` (a request with one is refused, never passed on); files
+written to `$OUTPUT_DIR` are not returned (`content` is always empty); the
+REPL state and programmatic tool calling of the newer versions.
+
+```sh
+curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01" \
+  -H "content-type: application/json" \
+  -d '{"model": "claude-sonnet-4-5", "max_tokens": 2000,
+       "tools": [{"type": "code_execution_20250825", "name": "code_execution"}],
+       "messages": [{"role": "user", "content": "Write primes.py printing the primes under 100, then run it."}]}'
+```
+
+Any other server tool (an MCP toolset, `mcp_servers`, a tool added
+mid-conversation, the Python-only `code_execution_20250522`) is refused with
+a `400` (`server_tool_not_offered`): it is never passed on to the provider.
 
 ### Server tool: a second opinion from another provider's model
 
