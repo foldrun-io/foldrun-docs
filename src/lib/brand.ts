@@ -445,10 +445,11 @@ export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME, doc
         // heading as {#anchor}: links into the page (checks#config-x, which
         // koder prints) and the language switch land on the same section.
         const kids = (node.children ?? []) as readonly Node[];
-        const tail = kids[kids.length - 1];
-        const pinned = persian(ctx) && tail?.type === "text" ? ANCHOR.exec(tail.value ?? "") : null;
-        if (pinned) {
-          ctx.setField(tail, "value", (tail.value ?? "").slice(0, pinned.index));
+        const last = kids[kids.length - 1];
+        const tail = last?.type === "text" ? last as Extract<Node, { type: "text" }> : null;
+        const pinned = persian(ctx) && tail ? ANCHOR.exec(tail.value) : null;
+        if (pinned && tail) {
+          ctx.setField(tail, "value", tail.value.slice(0, pinned.index));
           // Taken: a later heading with the same words gets -1; an earlier one
           // that already has it is the author's mistake, said at build time.
           if (slugger.slug(unsmart(pinned[1])) !== unsmart(pinned[1])) throw new Error(`brand: {#${unsmart(pinned[1])}} is already the id of an earlier heading on this page`);
