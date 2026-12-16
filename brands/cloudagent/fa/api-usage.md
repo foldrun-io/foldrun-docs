@@ -126,7 +126,7 @@ Idempotency-Key: <a UUID you generate, one per operation>
 | 403 | `permission_error` | نقش یا دامنه دسترسی شما این را پوشش نمی‌دهد |
 | 404 | `not_found_error` | چنین چیزی وجود ندارد |
 | 409 | `invalid_request_error` | تعارض: اجرایی که از قبل فعال است (`overlap: skip`)، فایلی که زیر `ifMatch` تغییر کرده، درخواست idempotentی که هنوز در جریان است، یا حسابی که حداکثر تعداد اجراهای در انتظار نوبت را دارد (`code: "waiting_cap"`، با `limit` و `waiting`؛ [چند اجرا می‌توانند منتظر بمانند](budgets-and-billing#how-many-runs-may-wait)؛ یک وب‌هوک یا ایمیل ورودی این را به صورت `503` با `Retry-After` دریافت می‌کند) |
-| 413 | `request_too_large` | بدنه بزرگ‌تر از ۱۰ مگابایت |
+| 413 | `request_too_large` | بدنه بزرگ‌تر از ۱۰ مگابایت، یا استقرار بزرگ‌تر از ۱۰ مگابایت پس از رمزگشایی یا ۱۶ مگابایت JSON |
 | 422 | `invalid_request_error` | خودداری از خواندن: استقراری با مشکل، یا Idempotency-Key‌ای که با بدنه‌ای متفاوت دوباره استفاده شده |
 | 429 | `rate_limit_error` | محدودیت نرخ: به اندازه `Retry-After` صبر کنید؛ یا، با `code: "busy_account"`، حساب از قبل به حد استقرارها، شروع اجراها یا بارگذاری‌های در جریان خود رسیده است ([شلوغی در ورودی](#busy-at-the-door)) |
 | 503 | `api_error` | با `code: "busy_install"`، کل نصب به سقف خود برای استقرارها، شروع اجراها و بارگذاری‌ها رسیده است ([شلوغی در ورودی](#busy-at-the-door))؛ به اندازه `Retry-After` صبر کنید |
