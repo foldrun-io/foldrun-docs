@@ -142,7 +142,6 @@ a2a: { publish: false }  # true: outside agents may call it over A2A (admin only
 | `verify: judge: <claim>` | یک مدل ادعا را در برابر خروجی ارزیابی می‌کند |
 | `verify: contains:` / `not-contains:` / `matches:` / `file:` | بررسی‌های ارزان، بدون شل |
 | `model:` / `effort:` | جایگزینی پیش‌فرض فلو برای این ایجنت |
-| `max_output_tokens:` | بیشترین طول یک پاسخ، به توکن، برای این ایجنت |
 | `loop: 3` / `until: <condition>` | تکرار تا وقتی برقرار شود، حداکثر ۵ بار |
 | `each: lines` | یک بار اجرا برای هر خط از نتیجه قبلی |
 | `each: rows of <path>` | یک بار اجرا برای هر ردیف CSV |
