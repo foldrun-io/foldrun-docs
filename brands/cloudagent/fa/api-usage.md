@@ -210,7 +210,7 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 به ارائه‌دهنده یک ابزار ساده داده می‌شود، CloudAgent هر جستجو یا دریافت را خودش اجرا می‌کند، و پاسخ به شکل Anthropic برمی‌گردد: بلوک‌های `server_tool_use` و
 `web_search_tool_result` / `web_fetch_tool_result`، `pause_turn` برای یک نوبت طولانی (برای ادامه، گفتگو را دوباره بفرستید)، `usage.server_tool_use` برای شمارش‌ها. streaming هم کار می‌کند و متن همان‌طور که نوشته می‌شود می‌رسد.
 هر جستجو یا دریافتی که موفق بوده با قیمتی که در
-[قیمت ابزارهای پلتفرم](budgets-and-billing#platform-tools) آمده حساب می‌شود، ابتدا از سهمیه اشتراک شما، سپس از موجودی وقتی مصرف اضافه روشن است؛ موردی که ناموفق باشد هزینه‌ای ندارد.
+[قیمت ابزارهای پلتفرم](budgets-and-billing#platform-tools) آمده حساب می‌شود، از اعتبار کیف پول شما پرداخت می‌شود. موردی که ناموفق باشد هزینه‌ای ندارد.
 
 ```sh
 curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01" \
