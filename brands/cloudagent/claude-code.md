@@ -61,6 +61,13 @@ After the setup saved the file:
 6. On the sign-in screen, start with this configuration, not "Sign in with
    Claude.ai".
 
+Or, with no file and no key: in that same window choose **Gateway**, set the
+gateway base URL to `{{api}}` and the credential kind to **Interactive sign-in**,
+then Apply. Claude Desktop opens {{app}} with its code filled in; check it is
+the code Desktop shows and approve. Its key is on the API keys page as
+"Claude Desktop" and lasts 30 days, then Desktop asks for one click again;
+signing out in Desktop revokes it ([signing in apps](sign-in)).
+
 Use Desktop's **Code** tab. To go back to your own Claude account later,
 choose "Sign in with Claude.ai" on the sign-in screen.
 
