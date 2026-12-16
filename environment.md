@@ -59,6 +59,12 @@ setting and never editable from a web page.
 | `admission.wait_seconds` | `FOLDRUN_ADMISSION_WAIT_SECONDS` | `3` | How long a start waits in that line for a permit before it is answered `429` (or `503`) with `Retry-After`. It waits before it touches the database. 0: no line. |
 | `admission.install_cap` | `FOLDRUN_ADMISSION_INSTALL_CAP` | `0` | Deploys, starts and uploads at once across every account; past it a request is answered `503` with `Retry-After`. Answers, approvals, stops and a worker finishing an agent never count against it. 0: no cap. |
 | `admission.retry_after_seconds` | `FOLDRUN_ADMISSION_RETRY_AFTER` | `3` | What a turned-away request is told to wait. |
+| `gateway.batch_concurrency` | `FOLDRUN_GATEWAY_BATCH_CONCURRENCY` | `8` | Messages batch requests running at once across all workers. Console only. |
+| `gateway.batch_concurrency_per_team` | `FOLDRUN_GATEWAY_BATCH_CONCURRENCY_PER_TEAM` | `2` | Messages batch requests one team may have running at once. Console only. |
+| `gateway.batch_max_requests` | `FOLDRUN_GATEWAY_BATCH_MAX_REQUESTS` | `10000` | Requests accepted in one Messages batch; a batch with more is refused with `400`. Console only. |
+| `gateway.batch_max_bytes` | `FOLDRUN_GATEWAY_BATCH_MAX_BYTES` | `33554432` | Size of a whole batch body in bytes (32 MiB); a larger body is refused with `413`. Console only. |
+| `gateway.batch_in_progress_per_team` | `FOLDRUN_GATEWAY_BATCH_IN_PROGRESS_PER_TEAM` | `5` | Unfinished batches one team may have; the next is refused with `429`. Console only. |
+| `gateway.batch_retries` | `FOLDRUN_GATEWAY_BATCH_RETRIES` | `3` | Times a batch request is tried again later after a busy Messages answer. Console only. |
 | `admission.permit_seconds` | `FOLDRUN_ADMISSION_PERMIT_SECONDS` | `120` | Longest a permit is held; one a request never gave back lapses after this. Owners only. |
 | `pods.search_max` | `FOLDRUN_SEARCH_MAX_PODS` | `3` | The most search pods one account's pool grows to. |
 | `pods.browser_max` | `FOLDRUN_BROWSER_MAX_PODS` | `4` | The most browser pods one account's pool grows to. |
