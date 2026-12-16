@@ -116,11 +116,13 @@ response uses HTTP 200 with `result.isError` set to `true`.
 
 <!-- brand: cloudagent
 For a subscriber, `balances.subscription_credit` is what remains for Claude
-messages on `/v1/messages`. When it runs out, a call paid from credits carries
-`foldrun-paid-from: credits`. If a later model round first switches to credits
+messages at standard speed on `/v1/messages`. When it runs out, a call paid
+from credits carries `foldrun-paid-from: credits`. If a later model round first switches to credits
 after streaming starts, the stream sends a `foldrun-paid-from` event with
 `"paid_from": "credits"`. With both balances empty, the API returns
 `subscription_credit_used` and `needs.balance` is `subscription_credit`.
+Fast mode always uses credits. If there are too few, the error is
+`credits_empty` even with subscription credit left.
 `plan_adds` lists the monthly grants, for example
 `{"subscription_credit": 50000, "credits": 300}`. Without a plan,
 `plan_adds` and `balances.subscription_credit` are both `null`.
@@ -176,9 +178,10 @@ for a program that already reads it. A body the platform's keys cannot
 price says which check refused it in `error.code`, with the message as before:
 `unpriced_field` (a request field billed or run outside tokens, such as auto
 mode's `safeguards`), `server_tool` (a provider-run tool foldrun does not run),
-`long_cache`, `unpriced_part`, `unpriced_media`. Parts of a beta the gateway
-leaves out that are optional go with it: Claude Code's advisor tool (unless a
-`tool_choice` forces it or the conversation used it) and fast mode's `speed`.
+`long_cache`, `unpriced_part`, `unpriced_media`. When the gateway leaves out
+the advisor beta, it drops Claude Code's advisor tool unless `tool_choice`
+forces it or the conversation used it. On `/v1/messages` the gateway keeps
+`speed: "fast"` and checks the model's [fast price](api-usage#calling-models).
 The Anthropic SDKs keep the whole body on
 the exception they raise (`err.body` in TypeScript, `e.body` in Python), so
 `error.foldrun` is there to read.

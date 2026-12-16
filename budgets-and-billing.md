@@ -246,14 +246,16 @@ take effect at renewal.
 - **Credits** pay for every tool, cloud run, model, compute, network and
   storage. A plan's included credits expire at the end of the period.
   Credits you top up never expire.
-- **Subscription credit** pays only for Claude tokens on direct
-  `/v1/messages` calls. It expires at the end of the period. Claude spends it
-  first. Once it runs out, the call
+- **Subscription credit** pays only for Claude tokens at standard speed on
+  direct `/v1/messages` calls. It expires at the end of the period. Claude
+  spends it first. Once it runs out, the call
   continues on credits and returns `foldrun-paid-from: credits`. If both
   balances are empty, the call returns `402 subscription_credit_used`.
 
+The subscription does not cover fast mode. You pay the fast price from credits.
 For example, with 12,400 subscription credit left and 0 credits, Claude can
-still answer a message. A web search or a cloud run returns `402 credits_empty`.
+still answer at standard speed. Fast mode, a web search or a cloud run
+returns `402 credits_empty`.
 The [error](api#errors) names both balances and the monthly amounts in
 `plan_adds`. Follow `top_up_url` to add credits.
 
@@ -331,7 +333,7 @@ server tools (`web_search`, `web_fetch`, `web_browse`, `docs_read` on
 (`/v1/search`, `/v1/fetch`), the cloud browser for a laptop (`/v1/browse`)
 and a library's docs (`/v1/docs`); an agent's own web or docs tool in a run is paid
 as the run's compute instead. Extract is charged by what it read, wherever
-it runs: `/v1/extract`, a stored file's text, `foldrun_extract` on
+it runs: `/v1/extract`, a stored file's text, `file_extract` on
 `/v1/messages`, an agent's `extract_text`, a run's inputs, and the images and
 PDFs a key set to `media: text` has read before its model calls (since 16 Dec
 2026; it was free). Tools spend credits even when Claude calls them on

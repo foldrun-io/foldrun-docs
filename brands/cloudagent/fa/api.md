@@ -104,9 +104,9 @@ CloudAgent نوشته است، و هرگز متنی گرفته‌شده از د�
 کدام بررسی آن را رد کرده است و پیام همان پیام قبلی است:
 `unpriced_field` (فیلدی از درخواست که بیرون از توکن‌ها هزینه دارد یا اجرا می‌شود، مانند
 `safeguards` در حالت auto)، `server_tool` (ابزاری که ارائه‌دهنده اجرا می‌کند و CloudAgent اجرا نمی‌کند)،
-`long_cache`، `unpriced_part`، `unpriced_media`. بخش‌هایی از یک قابلیت beta که درگاه
-کنار می‌گذارد و اختیاری هستند همراه با آن حذف می‌شوند: ابزار advisor در Claude Code (مگر آنکه یک
-`tool_choice` آن را اجباری کند یا گفت‌وگو از آن استفاده کرده باشد) و `speed` در حالت fast.
+`long_cache`، `unpriced_part`، `unpriced_media`. وقتی درگاه betaی مربوط به advisor را کنار می‌گذارد، ابزار advisor در Claude Code را هم حذف می‌کند، مگر آنکه
+`tool_choice` آن را اجباری کند یا گفت‌وگو از آن استفاده کرده باشد. در مسیر `/v1/messages` درگاه
+`speed: "fast"` را نگه می‌دارد و [تعرفهٔ حالت سریع](api-usage#calling-models) مدل را بررسی می‌کند.
 SDKهای Anthropic کل بدنه را روی
 exceptionی که ایجاد می‌کنند نگه می‌دارند (`err.body` در TypeScript، `e.body` در Python)، پس
 `error.foldrun` برای خواندن آنجا هست.

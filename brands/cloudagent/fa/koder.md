@@ -759,7 +759,7 @@ worker `sandbox: own`ی که چون سندباکس خاموش است نمی‌ت
 **Todos** است، ابزار `web` بر اساس عملش **Search the web**، **Fetch** یا **Browse** است،
 خواندن مستندات **Read docs** است، LS همان **List** است، و
 `ask_person`، `debate`، `review`، `peers_message`، `web_search`، `web_fetch`،
-`foldrun_extract` (و، وقتی عرضه شود، `foldrun_generate`) به صورت **Ask you**، **Debate**،
+`file_extract` (و، وقتی عرضه شود، `file_generate`) به صورت **Ask you**، **Debate**،
 **Review**، **Message a peer**، **Search the web**، **Fetch**، **Extract**
 (**Transcribe** برای صدا و ویدیو) و **Generate** خوانده می‌شوند. ابزارهای یک نوبت ابری
 همان عنوان‌های یک نوبت محلی را به کار می‌برند. ابزار MCP خودتان

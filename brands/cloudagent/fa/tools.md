@@ -51,15 +51,15 @@ tools/bounce-verify/       your code — tool.md plus the program it runs
 | Search | `Grep` | بدون برچسب |
 | Write | `Write` | بدون برچسب |
 | Edit | `Edit`، `MultiEdit`، `NotebookEdit` | بدون برچسب |
-| Run | `Bash`، `bash`، `bash_outside`، `foldrun_code` | سندباکس؛ بیرون از سندباکس (`bash_outside`، یا وقتی سندباکس خاموش است) |
+| Run | `Bash`، `bash`، `bash_outside` | سندباکس؛ بیرون از سندباکس (`bash_outside`، یا وقتی سندباکس خاموش است) |
 | Run | `code_run` | cloud (یک سندباکس تازه و مخصوص خودش، بدون شبکه) |
 | Run | `cloud_jobs` | cloud (برای انتظار کشیدن برای jobها هم) |
 | Install | `install`، `mcp__foldrun_install__install` | سندباکس / بیرون از سندباکس |
 | Find symbol | `Symbols`، `symbols`، `mcp__foldrun_symbols__symbols` | بدون برچسب |
 | Search the web (بسته به عملش Fetch یا Browse؛ `web_search`، `web_fetch` و `web_browse` خودشان نامش را می‌گویند؛ یک فراخوانی ساده `web` وقتی نه نمایش ثبت‌شده و نه ورودی عمل را نام نبرد، همان Web ساده است) | `web`، `web_search`، `web_fetch`، `web_browse`، `WebSearch`، `WebFetch` | cloud؛ بیرون از سندباکس از همین کامپیوتر (`/where web here`) |
-| Extract (برای صدا و ویدیو Transcribe؛ با `text` در اختیار قرار می‌گیرد) | `extract_text`، `mcp__foldrun_text__extract_text`، `foldrun_extract` | cloud / بیرون از سندباکس |
+| Extract (برای صدا و ویدیو Transcribe؛ با `text` در اختیار قرار می‌گیرد) | `extract_text`، `mcp__foldrun_text__extract_text`، `file_extract` | cloud / بیرون از سندباکس |
 | Read docs | `docs`، `docs_read` (مستندات خود CloudAgent هم، کتابخانه `foldrun`<!-- brand: keep -->) | cloud |
-| Generate | `video` (`generate` و `foldrun_generate` برای ابزار `generate` رزرو شده‌اند که هنوز منتشر نشده است) | cloud / بیرون از سندباکس |
+| Generate | `video` (`generate` و `file_generate` برای ابزار `generate` رزرو شده‌اند که هنوز منتشر نشده است) | cloud / بیرون از سندباکس |
 | Debate | `debate`، `foldrun_debate`، `mcp__foldrun_second__debate` | cloud / بیرون از سندباکس |
 | Review | `review`، `foldrun_review`، `mcp__foldrun_second__review` | cloud / بیرون از سندباکس |
 | Ask you | `ask`، `ask_person`، `mcp__foldrun_ask__ask_person` | بدون برچسب |
