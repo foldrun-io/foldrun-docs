@@ -52,8 +52,9 @@ example: on for accounts in the beta, and read by nothing.
 
 `code-run` is the first real one: cloud code execution
 ([`code_run` and `/v1/code`](api-usage#server-tool-code-in-a-cloud-sandbox)),
-on for every account. It is a switch the operator can turn off, for everyone
-or for one account; nobody has to turn it on.
+on for every account of the hosted platform. It is a switch the operator can
+turn off, for everyone or for one account; nobody has to turn it on. A
+self-hosted install has it off: it has no sandboxes to run it in.
 
 ## The example
 
