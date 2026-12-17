@@ -743,7 +743,7 @@ credential پاسخ می‌دهد: توکن *خودِ* مجوز است، پس ۲
 
 ```
 X-Foldrun-Version: v2026.10.01.3   # the platform's version
-X-Foldrun-Api: 2026-11-22          # the API contract — moves only on a breaking change
+X-Foldrun-Api: 2026-10-01          # the API contract — moves only on a breaking change
 X-Foldrun-Cli: 0.6.0               # the CLI released with this version (absent when unknown)
 ```
 
