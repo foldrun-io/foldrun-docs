@@ -246,20 +246,28 @@ agents:
 است: کدام مغز، در برابر اینکه چقدر فکر کند. `haiku` + `effort: max` یک ترکیب
 واقعی است: مدل ارزان، که به آن گفته شده وقت بگذارد.
 
-تعیین مدل بر اساس نزدیک‌ترین سطح است (خط فلو، سپس فلو، سپس ایجنت) و ردگیری اجرا
-می‌گوید کدام سطح برنده شده، پس پاسخ «چرا این با haiku اجرا شد» را از خود اجرا
-می‌توان فهمید، نه با باز کردن سه فایل.
+تنظیم‌های `model:` و `effort:` خود ایجنت اولویت دارند. frontmatter فلو برای
+هر تنظیمی که ایجنت مشخص نکرده پیش‌فرض می‌دهد. در این مثال scout مدل Haiku را
+از فلو می‌گیرد و analyst با مدل Opus و میزان تلاش `xhigh` خودش شروع می‌کند.
+برای تغییر مدل یا میزان تلاش در تلاش مجدد، از نگاشت `retry:` همان مرحله
+استفاده کنید. ردگیری اجرا منبع هر تنظیم را نشان می‌دهد.
 
 ```markdown
 ---
 name: digest
-model: haiku             # every agent here, unless its flow line says otherwise
+model: haiku
 ---
 
 1. [[scout]] — list the URLs
 2. [[analyst]] — the one hard job
-   model: opus
-   effort: xhigh
+   retry: {times: 1, model: fable}
+```
+
+در frontmatter فایل `agents/analyst/agent.md`:
+
+```yaml
+model: opus
+effort: xhigh
 ```
 
 مدل را با کار جور کنید، نه با اهمیت میز کار. ایجنتی که یک صفحه را می‌خواند و
