@@ -12,10 +12,11 @@ tools/bounce-verify/       your code — tool.md plus the program it runs
   └── run.py
 ```
 
-هیچ فیلدی نوع ابزار را نمی‌گوید: فیلدهایش آن را می‌گویند.
+CloudAgent از روی فیلدهای `tool.md` تشخیص می‌دهد که ابزار را چگونه فراخوانی کند.
 
 | آنچه در `tool.md` نوشته شده | ابزار چیست |
 |---|---|
+| `transport: script` همراه یک بلوک کد | برنامهٔ شما در خود `tool.md` |
 | `run: run.py` | کد خود شما، برنامه‌ای کنار `tool.md` |
 | `base: https://…` | یک API از نوع HTTP |
 | `url: https://…` همراه `operations:` یا `mutations:` | یک API از نوع GraphQL |
@@ -31,6 +32,24 @@ tools/bounce-verify/       your code — tool.md plus the program it runs
 
 تا ایجنتی نام ابزاری را نیاورد، آن ابزار قابل فراخوانی نیست. کل مدل امنیتی همین
 است: با خواندن یک `agent.md` می‌فهمید آن ایجنت تا کجا می‌تواند اثر بگذارد.
+
+ساده‌ترین ابزار فقط یک فایل دارد. در `tools/hello/tool.md` بنویسید و با `tools: [hello]` آن را به ایجنت بدهید.
+
+````markdown
+---
+name: hello
+transport: script
+description: Print a greeting
+---
+
+```js
+console.log("Hello");
+```
+````
+
+برای ابزار تک‌فایلی، `transport: script` را نگه دارید تا اجراکننده بلوک کد را به‌عنوان برنامه بخواند. هشدار `tool/transport-field` روش جدا کردن برنامه در فایل دوم را نشان می‌دهد.
+
+اگر فقط یک مهارت به برنامه نیاز دارد، در `skills/report/SKILL.md` بنویسید که ایجنت دستور `python3 workspace/skills/report/scripts/check.py` را با شِل اجرا کند. این دستور به دسترسی شِل مانند `tools: [code]` نیاز دارد. برای ایجنت بدون شِل، از ابزار پوشه‌ای بالا استفاده کنید.
 
 ## نام هر ابزار {#what-each-tool-is-called}
 
@@ -516,7 +535,7 @@ access token)، هرگز refresh token ذخیره‌شده یا client secret؛ 
 <account>/library/
 ├── tools/<name>.md
 ├── skills/<name>/SKILL.md
-├── knowledge/ · memory/ · scripts/
+├── knowledge/ · memory/
 ```
 
 قاعده انتخاب این است: **نزدیک‌ترین برنده است**. نسخه خود ایجنت بر نسخه پروژه‌اش
@@ -1710,7 +1729,7 @@ web:
     allowed_domains: [portal.example.com, "*.example-cdn.com"]
     deny: [eval, download, upload]
     boundaries: true
-    init: [scripts/stub-analytics.js]
+    init: [tools/browser/stub-analytics.js]
     state_key: BROWSER_STATE_KEY
 ```
 
@@ -2212,7 +2231,7 @@ HTTP که بلندتر از ۱۲٬۰۰۰ کاراکتر (حدود ۳٬۰۰۰ ت�
 
 این برای ایجنتی اعمال می‌شود که بتواند فایل را دوباره بخواند، یعنی ایجنتی که Read یا
 Grep را در اختیار دارد (گروه `read`، یا `web` که Read را همراه می‌آورد). ایجنتی که
-فقط `apis:` یا `scripts:` را در اختیار دارد ابزاری برای باز کردن آن ندارد، پس مثل
+فقط `apis:` را در اختیار دارد ابزاری برای باز کردن آن ندارد، پس مثل
 قبل کل نتیجه را تا ۲۰٬۰۰۰ کاراکتر می‌گیرد.
 
 هیچ چیز از دست نمی‌رود: تا ۱۸ اکتبر ۲۰۲۶ این نتایج در ۲۰٬۰۰۰ کاراکتر بریده می‌شدند و

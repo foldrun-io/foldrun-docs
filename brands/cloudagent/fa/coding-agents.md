@@ -29,9 +29,8 @@ koder deploy               # push the account (or `deploy <workspace>`) to the p
 | `workspaces/<name>/evals/` | آزمون‌هایی برای ایجنت‌ها، با همان ایده آزمون‌های واحد |
 | `workspaces/<name>/skills/` | روندی که یک ایجنت می‌تواند دنبال کند، با نام در `skills:` |
 | `workspaces/<name>/tools/` | یک ابزار پوشه‌ای: تعریف و کد آن کنار هم |
-| `workspaces/<name>/scripts/` | کدی که ایجنت‌ها فراخوانی می‌کنند، با ارجاع در `scripts:` |
 | `workspaces/<name>/state/` | آنچه اجراها انباشته می‌کنند. برای خواندن شماست و هرگز با استقرار بازنویسی نمی‌شود |
-| `library/` | مهارت‌ها، ابزارها، اسکریپت‌ها و دانشی که همه پروژه‌های اینجا به‌اشتراک می‌گذارند |
+| `library/` | مهارت‌ها، ابزارها و دانشی که همه پروژه‌های اینجا به‌اشتراک می‌گذارند |
 | `.claude/agents/<name>.md` | یک زیرایجنت Claude Code؛ **به‌عنوان** یک ایجنت مستقر می‌شود |
 
 `knowledge/` چیزی است که شما به ایجنت‌ها می‌گویید؛ `memory/` چیزی است که خودشان به آن رسیده‌اند. آنچه در هر اجرا دوباره ساخته می‌شود یک فایل است؛ آنچه در طول اجراها انباشته می‌شود `state/` است.
@@ -183,7 +182,6 @@ second_model: openai/gpt-5.5         # with tools: [debate, review]: another pro
 disallowedTools: [Bash]     # subtract from what it would otherwise have
 skills: [house-style]         # from skills/, the library, or the platform's gallery (modern-website, xlsx, pdf, data-analysis, … — `koder gallery` lists them; by name only)
 hooks: [no-force-push]      # from hooks/ or the library: code at every tool call
-scripts: [summarise.py]     # from scripts/, each becomes a callable tool
 apis: [{ name: crm }]       # an HTTP API, as a tool
 mcpServers: {}              # an MCP server, as a tool
 remotes: []                 # outside A2A agents [{name, card, secret?}] — the a2a_send/status/reply/cancel tools
