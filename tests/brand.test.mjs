@@ -11,6 +11,31 @@ import { findings } from "../scripts/check-brand.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
+test("CLI pattern docs distinguish step edits from dashboard insertions", async () => {
+  const { withoutBrandMarks } = await import("../customer-docs.mjs");
+  const cli = withoutBrandMarks(fs.readFileSync(path.join(here, "../cli.md"), "utf8"));
+  const patterns = cli.split("## Patterns\n")[1].split("\n## ")[0].replace(/\s+/g, " ");
+  assert.match(patterns, /same parallel, router, review, compare, and workers patterns as the dashboard/);
+  assert.match(patterns, /\*\*Run a command\*\* and \*\*Run for each item\*\* patterns insert new steps/);
+  assert.match(patterns, /`command --at <n>` and `fan-out --at <n>` edit an existing step/);
+});
+
+test("the CLI router example tells the decider to emit every advertised case marker", () => {
+  const cli = fs.readFileSync(path.join(here, "../cli.md"), "utf8");
+  const example = cli.match(/^foldrun flow add publish router .+$/m)?.[0] ?? "";
+  const markers = [...example.matchAll(/--case (\w+)=/g)].map(([, marker]) => marker);
+  assert.deepEqual(markers, ["BUG", "QUESTION", "DOCS"]);
+  const instruction = example.match(/--instruction '([^']+)'/)?.[1] ?? "";
+  assert.match(instruction, /Start a line/);
+  for (const marker of markers) assert.ok(instruction.includes(marker), marker);
+});
+
+test("the CLI loop docs show how to clear verification after disabling the loop", () => {
+  const cli = fs.readFileSync(path.join(here, "../cli.md"), "utf8").replace(/\s+/g, " ");
+  assert.match(cli, /`loop --at … --off` and `evaluator --at … --off` remove `loop:` and `until:`\. The judge check still runs\./);
+  assert.match(cli, /To remove it too, use `foldrun flow set <flow> --at <step> verify=`/);
+});
+
 test("check-brand fails on the name, a host, a command and an unfilled fact", () => {
   const page = `<p>Install foldrun with <code>npm i -g foldrun</code>, then <code>foldrun deploy</code>.</p>
 <a href="https://dash.foldrun.io/login">Sign in</a> <a href="mailto:hello@foldrun.io">mail</a> <p>{{api}}</p>`;
