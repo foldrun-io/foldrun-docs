@@ -50,7 +50,7 @@ ours, not the library's. They would be choosing which of our two codepaths has
 today's bug.
 
 The library is an implementation detail on purpose. Anyone who genuinely needs
-Puppeteer's own API has a better door already: a `scripts:` entry with
+Puppeteer's own API has a better door already: a folder tool with
 `runtime: { packages: [puppeteer] }`, where they write Puppeteer directly and
 we stay out of it.
 
