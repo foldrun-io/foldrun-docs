@@ -640,7 +640,7 @@ docs action=get library=/vercel/next.js version=16 query="generateMetadata and o
 بدون شبکه اجرا می‌کنند که با قیمت‌های محاسبات حساب می‌شود
 ([استفاده از API](api-usage#server-tool-code-in-a-cloud-sandbox)). در یک اجرا،
 دسترسی `code` خود ایجنت تغییری نمی‌کند. `koder` روی این کامپیوتر وقتی web در
-cloud باشد و حساب آن را داشته باشد (بتا)، `code_run` را به مدل پیشنهاد می‌کند؛
+cloud باشد و حساب آن را داشته باشد (برای همه حساب‌ها روشن است، مگر اپراتور خاموشش کرده باشد)، `code_run` را به مدل پیشنهاد می‌کند؛
 `disallowedTools: [code_run]` (یا `[code]`) آن را کنار می‌گذارد.
 
 ### ویدیو: `video` {#video--video}

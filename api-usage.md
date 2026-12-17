@@ -707,9 +707,8 @@ curl "$GATEWAY/v1/docs" -H "x-api-key: $KEY" -H "content-type: application/json"
 foldrun's cloud and gives back what it printed. It is for an AI app or a
 coding agent that has no sandbox of its own: run untrusted code, try a
 script, compute something. In agents and flows an agent's own `code` tool is
-unchanged (it runs in the agent's sandbox). It is in the beta: on for an
-account in the beta (`foldrun account beta on`, or Settings → General) or
-when the operator turns on `code-run`; otherwise each call is
+unchanged (it runs in the agent's sandbox). It is on for every account;
+the operator may turn it off (the `code-run` flag), and then each call is
 `not_enabled`. The gateway names `code_run_20261201` in `foldrun-server-tools`
 only to an account it is on for.
 
