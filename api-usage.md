@@ -878,6 +878,16 @@ An unsupported server tool (such as an MCP toolset), or a server tool added
 mid-conversation, gets HTTP `400` (`server_tool_not_offered`). A request
 with `mcp_servers` gets HTTP `400` (`provider_state_not_offered`).
 
+### Server tool: an advisor model
+
+Anthropic's advisor tool works here by its own name: `{"type": "advisor_20260301", "name": "advisor", "model": "claude-opus-5-5"}`. A faster executor model calls `advisor` (with no input) when it wants a plan; foldrun calls the advisor model with the whole conversation so far (the system prompt, the tool list, every turn, the executor's latest step; thinking left out, images and files named but not sent) and hands the advice back. Claude Code's `/advisor` uses it as it is. The advisor may be any model foldrun serves, the executor's own provider included. Its beta header (`advisor-tool-2026-03-01`) is accepted and never sent on.
+
+Fields: `model` (required), `max_uses` (no limit when unset or `null`; counted over a turn, `pause_turn` resends included), `max_tokens` (1024 to 32,000; 4,096 when unset; the advisor is told its budget), `caching` (`{"type": "ephemeral", "ttl": "5m" | "1h"}` or `null`: the advisor's prompt is cached from call to call), `allowed_callers` (must include `"direct"`). `defer_loading` is refused for now.
+
+The reply carries Anthropic's blocks: `server_tool_use` named `advisor`, then `advisor_tool_result` with `{type: "advisor_result", text}` (`stop_reason` too when the tool set `max_tokens`; cut advice ends with `[Advisor output truncated at max_tokens=N.]`), or `{type: "advisor_tool_result_error", error_code}`: `max_uses_exceeded`, `too_many_requests`, `overloaded`, `prompt_too_long`, `execution_time_exceeded`, `model_not_found` or `unavailable`; the executor carries on without advice. `usage.iterations` lists each executor round (`message`) and each advisor call (`advisor_message`, at the advisor model's price); the top-level counts are the executor's. The advice is always plain text (`advisor_result`): Anthropic's encrypted `advisor_redacted_result` from an earlier conversation cannot be read here and is shown to the model as unreadable.
+
+Charged as two model calls: the executor's tokens at its price, and each advisor call's tokens at the advisor model's price, both from the same payer. A run's own model calls (an agent's step) cannot use it: no agent file field grants it yet.
+
 ### Server tool: a second opinion from another provider's model
 
 `foldrun_debate_20261127` (`foldrun_debate`) is foldrun's own. The model you
