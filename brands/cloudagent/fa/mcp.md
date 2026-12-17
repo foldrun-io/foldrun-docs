@@ -80,7 +80,7 @@ koder mcp disconnect <id>          # asks first; --yes on a pipe
 | ابزار | کار | مسیر |
 |---|---|---|
 | `whoami` | حساب، نقش و پروژه‌هایی که این کلید برایشان عمل می‌کند | `GET /v1/me` |
-| `list_workspaces` | پروژه‌هایی که می‌تواند باز کند | `GET /v1/workspaces` |
+| `list_workspaces` | پروژه‌هایی که می‌تواند باز کند | `GET /v1/projects` |
 | `inbox` | آنچه منتظر شماست: تأییدها، پرسش‌ها، مشکلات، اصلاحات پیشنهادی، اجراهای ناموفق شما (`bucket`، `kind`، `workspace`) | `GET /v1/me/inbox` |
 | `list_approvals` | هر دروازه‌ای که منتظر یک فرد است، و هر پرسشی که یک ایجنت می‌پرسد | `GET /v1/approvals` |
 | `list_flows` | فلوهای یک پروژه | `GET …/flows` |
@@ -99,7 +99,7 @@ koder mcp disconnect <id>          # asks first; --yes on a pipe
 | `send_session_message` | پیام به یک نشست koder (`to`، `text`، `from` نشانی بازگشت شما)؛ نشست آن را در نوبت بعدی‌اش می‌خواند | `POST …/sessions/<id>/messages` |
 | `session_messages` | آنچه برای یک گفت‌وگو فرستاده شده: صندوق ورودی شما با `waiting: true`، یک رشته گفت‌وگو با `with` | `GET …/sessions/<id>/messages` |
 | `mark_session_messages_read` | علامت زدن شناسه‌هایی که خوانده‌اید، تا دیگر در انتظار نمایش داده نشوند | `POST …/sessions/<id>/messages/take` |
-| `create_workspace` | یک پروژه جدید و خالی: یک `AGENTS.md` و هیچ چیز دیگر؛ وقتی نام گرفته شده باشد رد می‌شود | `POST /v1/workspaces` |
+| `create_workspace` | یک پروژه جدید و خالی: یک `AGENTS.md` و هیچ چیز دیگر؛ وقتی نام گرفته شده باشد رد می‌شود | `POST /v1/projects` |
 | `write_file` | ساخت یا جایگزینی یک فایل: یک ایجنت، یک فلو، دانش، یک مهارت، `AGENTS.md` (`message` برای نسخه، `if_match` در ادامه) | `PUT …/source` |
 | `delete_file` | حذف یک فایل یا پوشه | `DELETE …/source` |
 

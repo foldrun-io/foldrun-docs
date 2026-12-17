@@ -104,7 +104,7 @@ koder agent network crm-sync inherit                  # back to the workspace's 
 ```
 
 هر دو فقط همان یک خط `network:` در `agent.md` را می‌نویسند و چیز دیگری را نه. از طریق
-API این کار `PATCH /v1/workspaces/<ws>/agents/<agent>` با `{ "network": … }` است
+API این کار `PATCH /v1/projects/<ws>/agents/<agent>` با `{ "network": … }` است
 (`null` یعنی ارث‌بری).
 
 ## چگونه اعمال می‌شود {#how-it-is-held}
@@ -266,7 +266,7 @@ network: api.example.com would be refused (network: trusted) — allowed, becaus
 همان دامنه باز کند، هر کاری که اسکریپتش امتحان کند.
 
 ```sh
-curl -X POST "$KODER_URL/v1/workspaces/$WS/flows/build/run" \
+curl -X POST "$KODER_URL/v1/projects/$WS/flows/build/run" \
   -H "authorization: Bearer $KODER_TOKEN" -H "content-type: application/json" \
   -d '{"task": "check the deploy", "allowedHosts": ["preview-42.example.com"]}'
 ```

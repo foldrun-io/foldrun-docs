@@ -7,7 +7,7 @@
 ## احراز هویت {#authentication}
 
 ```sh
-curl -H "Authorization: Bearer $KODER_TOKEN" "$KODER_URL/v1/workspaces"
+curl -H "Authorization: Bearer $KODER_TOKEN" "$KODER_URL/v1/projects"
 ```
 
 کلید از صفحه **کلیدهای API** ساخته می‌شود و یک نقش (بیننده، ویرایشگر، ادمین) و دامنه‌ای از پروژه‌ها دارد که از دسترسی کسی که آن را ساخته گسترده‌تر نیست. داشبورد به جای آن از کوکی نشست استفاده می‌کند؛ هر دو از یک مسیر واحد عبور می‌کنند. چند مسیر فقط مخصوص خود شخص هستند و کلید را رد می‌کنند؛ بخش
@@ -136,12 +136,12 @@ Idempotency-Key: <a UUID you generate, one per operation>
 ## یک نشانی {#one-address}
 
 CloudAgent در یک نشانی به برنامه‌ها پاسخ می‌دهد، همه چیز زیر `/v1`: مسیرهای مدل (`/v1/messages`، `/v1/models`) و مسیرهای پلتفرم
-(`/v1/workspaces`، `/v1/keys`، `/v1/account/…`) با هم، برای کلیدهای API، CLI و Claude Code به یک شکل؛ با یک کلید، که به صورت `x-api-key` یا
+(`/v1/projects`، `/v1/keys`، `/v1/account/…`) با هم، برای کلیدهای API، CLI و Claude Code به یک شکل؛ با یک کلید، که به صورت `x-api-key` یا
 `Authorization: Bearer` در هر دو نیمه فرستاده می‌شود، و یک بدنه خطا.
 
 ```sh
-curl -H "x-api-key: $KODER_TOKEN" https://api.cloudagent.ir/v1/workspaces
-curl -H "x-api-key: $KODER_TOKEN" https://api.cloudagent.ir/v1/workspaces/my-desk/runs
+curl -H "x-api-key: $KODER_TOKEN" https://api.cloudagent.ir/v1/projects
+curl -H "x-api-key: $KODER_TOKEN" https://api.cloudagent.ir/v1/projects/my-desk/runs
 ```
 
 
@@ -287,7 +287,7 @@ curl "$GATEWAY/v1/search" -H "x-api-key: $KEY" -H "content-type: application/jso
 poll کردن رایگان است.
 
 دریافت در اینجا گفتگویی ندارد که URL را از آن بگیرد، پس هر نشانی عمومی‌ای را که نام ببرید می‌خواند؛ redirect فقط درون فهرست دامنه‌های شما دنبال می‌شود، و فقط به URLی که اعتبارنامه‌هایش (یک `user:password`، یک مقدار query شبیه
-`token=`) همان‌هایی باشند که خودتان نوشته‌اید. برای خواندن یک فایل (PDF، تصویر، صدای ضبط‌شده) به صورت متن، از `POST /v1/workspaces/{ws}/storage/extract` استفاده کنید.
+`token=`) همان‌هایی باشند که خودتان نوشته‌اید. برای خواندن یک فایل (PDF، تصویر، صدای ضبط‌شده) به صورت متن، از `POST /v1/projects/{ws}/storage/extract` استفاده کنید.
 
 ### ابزار سرور: یک صفحه در مرورگر ابری {#server-tool-a-page-in-a-cloud-browser}
 
@@ -555,7 +555,7 @@ curl "$GATEWAY/v1/review" -H "x-api-key: $KEY" \
 
 ## صفحه‌بندی {#pagination}
 
-هنوز cursor وجود ندارد. فهرست‌هایی که می‌توانند بزرگ شوند (اجراها) جدیدترین را اول برمی‌گردانند و `limit` می‌گیرند (`/v1/workspaces/<ws>/runs?limit=`، پیش‌فرض ۵۰، حداکثر ۵۰۰). بقیه (فلوها، ایجنت‌ها، کلیدها، سکرت‌ها، پروژه‌ها) کامل برمی‌گردند. cursor، هر وقت اضافه شود، یک پارامتر اختیاری جدید خواهد بود و نسخه API را جلو نخواهد برد.
+هنوز cursor وجود ندارد. فهرست‌هایی که می‌توانند بزرگ شوند (اجراها) جدیدترین را اول برمی‌گردانند و `limit` می‌گیرند (`/v1/projects/<ws>/runs?limit=`، پیش‌فرض ۵۰، حداکثر ۵۰۰). بقیه (فلوها، ایجنت‌ها، کلیدها، سکرت‌ها، پروژه‌ها) کامل برمی‌گردند. cursor، هر وقت اضافه شود، یک پارامتر اختیاری جدید خواهد بود و نسخه API را جلو نخواهد برد.
 
 ## شلوغی در ورودی {#busy-at-the-door}
 
