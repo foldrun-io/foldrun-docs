@@ -51,13 +51,13 @@ CLI محلی کار می‌کند، جز `deploy`، `pull`، `runs`، `logs`، `
 ```sh
 api() { p=$1; shift; curl -sS -H "authorization: Bearer $KODER_TOKEN" "$KODER_URL/v1/$p" "$@"; }
 
-api workspaces/$WS/runs                       # recent runs, newest first
-api workspaces/$WS/runs/<id>                  # the full trail of one
-api workspaces/$WS/runs/<id>/stream           # follow a live one (SSE)
-api workspaces/$WS/flows/<flow>/run -X POST   # start one
+api projects/$WS/runs                       # recent runs, newest first
+api projects/$WS/runs/<id>                  # the full trail of one
+api projects/$WS/runs/<id>/stream           # follow a live one (SSE)
+api projects/$WS/flows/<flow>/run -X POST   # start one
 ```
 
-| مسیر (`/v1/workspaces/<ws>` مگر آنکه ذکر شده باشد) | متدها | برای |
+| مسیر (`/v1/projects/<ws>` مگر آنکه ذکر شده باشد) | متدها | برای |
 |---|---|---|
 | `/` | GET DELETE PATCH | خود پروژه |
 | `/deploy` | POST | آنچه `koder deploy` فراخوانی می‌کند |

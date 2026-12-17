@@ -56,7 +56,7 @@ blobها بر اساس محتوا آدرس‌دهی می‌شوند و به فض
 خودش بتواند با GET دریافت کند. اشتراک‌گذاری یک لینک عمومی به یک فایل است:
 
 ```
-POST /v1/workspaces/<ws>/shares   { "path": "storage/cover.jpg", "ttlDays": 7 }
+POST /v1/projects/<ws>/shares   { "path": "storage/cover.jpg", "ttlDays": 7 }
 → https://<your-install>/s/<token>
 ```
 

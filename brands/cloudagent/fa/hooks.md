@@ -109,7 +109,7 @@ koder hook test no-force-push --event '{"tool":{"name":"Bash","input":{"command"
 koder check
 ```
 
-`koder hook test` هوک را روی رایانه شما دقیقاً همان‌طور اجرا می‌کند که یک ایجنت اجرا می‌کند. `POST /v1/workspaces/<ws>/hooks/<name>/test` همین کار را روی پلتفرم انجام می‌دهد ([API](api) را ببینید). رویداد یک هوک تحویل یک درخواست است (`{"method": "POST",
+`koder hook test` هوک را روی رایانه شما دقیقاً همان‌طور اجرا می‌کند که یک ایجنت اجرا می‌کند. `POST /v1/projects/<ws>/hooks/<name>/test` همین کار را روی پلتفرم انجام می‌دهد ([API](api) را ببینید). رویداد یک هوک تحویل یک درخواست است (`{"method": "POST",
 "url": "…", "headers": {…}, "body": "…", "secrets": {"NAME": "test value"}}`) و آزمون آن با همان موتور روی رایانه شما، در داشبورد و روی پلتفرم اجرا می‌شود.
 
 ## هوک‌های تحویل {#delivery-hooks}

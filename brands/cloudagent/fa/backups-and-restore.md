@@ -97,7 +97,7 @@ diff یک نسخه همان یک تغییر است؛ اسنپ‌شات آن کل
   لاگ ممیزی ثبت می‌شود.
 
 ```http
-POST /v1/workspaces/<ws>/restore
+POST /v1/projects/<ws>/restore
 { "to": "3d", "dryRun": true }
 { "to": "<to.id from the dry run>", "confirm": "<ws>", "expectRemoved": [ … ] }
 ```
