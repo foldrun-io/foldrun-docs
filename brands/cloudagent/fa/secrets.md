@@ -96,6 +96,7 @@ secrets: MEDIUM_COOKIES, RESEND_API_KEY materialised in the sandbox for browser;
 ```yaml
 ---
 name: crm_sync
+description: مخاطبان به‌روزشده را با سامانهٔ CRM همگام می‌کند.
 run: sync.py
 secrets: proxied      # reads FOLDRUN_EGRESS, sends ${NAME} in its headers
 ---
