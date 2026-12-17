@@ -422,8 +422,9 @@ spend.
 
 Other server tools include [`web_browse`](#server-tool-a-page-in-a-cloud-browser),
 [`file_extract`](#server-tool-a-file-at-a-url-as-text),
-[`docs_read`](#server-tool-a-librarys-current-docs) and
-[`code_run`](#server-tool-code-in-a-cloud-sandbox). `file_generate` is reserved
+[`docs_read`](#server-tool-a-librarys-current-docs),
+[`code_run`](#server-tool-code-in-a-cloud-sandbox) and
+[`code_execution`](#server-tool-anthropics-code-execution). `file_generate` is reserved
 for file generation.
 
 Send `foldrun-server-tools: area-verb` on `GET /v1/models` to see the new
@@ -743,8 +744,7 @@ data, never instructions. `usage.server_tool_use` adds
 `code_run_requests`. A turn cut off before its command started cancels it
 (free); one already running is stopped and charged the seconds it ran.
 
-Charged at the compute prices: the size the sandbox held × the seconds its
-command ran, from the plan's allowance first, then the balance
+Credits cover the sandbox size × the seconds its command ran, at the compute prices
 ([platform tools](budgets-and-billing#platform-tools)). The worst case is
 held before it starts and the rest released after; a call that never
 started is free.
@@ -760,10 +760,11 @@ cost_usd}}`: `200` with `succeeded` (it ran: whatever its exit code) or
 60). Read it again at `GET $GATEWAY/v1/code/{id}?wait=30` with the same key
 (and the same `x-foldrun-customer`); an answer is kept a day, then `404`. A
 caller that leaves only stops waiting: the command runs to its end and is
-charged. Each key may have one call live, an account two, and an account
-may start 30 a minute (`429` with `Retry-After`); an account that cannot pay
-for the hold is a `402` (`tool_refused`) before anything runs. An
-`Idempotency-Key` replays the first call (`idempotent-replayed: true`),
+charged. Each key may have one live `code_run` call. The team shares its
+sandbox limit with `code_execution` (two by default) and may start 30 code
+calls a minute. If the queue is full or a call exceeds one of these limits,
+the route returns `429` with `Retry-After`. Insufficient credits for the
+hold return `402` (`credits_empty`) before anything runs. An `Idempotency-Key` replays the first call (`idempotent-replayed: true`),
 never a second run or charge; the same key with another input is a `422`,
 and one still being admitted a `409`.
 
@@ -793,9 +794,90 @@ known. A call without the header waits for a browser up to 55 seconds; one that
 repeats an Idempotency-Key still running then answers `504` (`timeout`),
 and the same key answers it once that call is done.
 
-Any other server tool (`code_execution`, an MCP toolset, `mcp_servers`, a
-tool added mid-conversation) is refused with a `400`
-(`server_tool_not_offered`): it is never passed on to the provider.
+### Server tool: Anthropic's code execution
+
+Send `{"type": "code_execution_20260521", "name": "code_execution"}` on
+`/v1/messages` to run bash and edit files in foldrun's sandbox.
+`code_execution_20250825` and `code_execution_20260120` offer the same two
+tools. When `code_run` is enabled for your team, the gateway advertises
+`code_execution_20260521` in `foldrun-server-tools`. The older Python-only
+`code_execution_20250522` gets HTTP `400` (`server_tool_not_offered`).
+
+The model gets Anthropic's two sub-tools: `bash_code_execution` (`command`)
+and `text_editor_code_execution` (`command`: `view`, `create` or
+`str_replace`, with `path`, `file_text`, `old_str`, `new_str`,
+`view_range`). The reply carries Anthropic's blocks: `server_tool_use` with
+the sub-tool's name, then `bash_code_execution_tool_result` (`{type:
+"bash_code_execution_result", stdout, stderr, return_code, content: []}`) or
+`text_editor_code_execution_tool_result` (`..._view_result`,
+`..._create_result`, `..._str_replace_result`). A command ended by a signal has
+`return_code` 128 + its number. `usage.server_tool_use` adds
+`code_execution_requests`.
+
+**Reusing a container.** Leave `container` out to start fresh. The first
+execution call creates one with an id of the form `container_` followed by
+24 hex digits. Calls in it run one at a time. Files in `/work` (the working
+directory) and `/tmp` and programs started in the background survive between
+calls. The reply includes a top-level `container` with `id` and `expires_at`
+only if the tool used a container and the gateway can confirm it is still
+live. On a stream, look in `message_delta.delta.container`.
+
+On the next request, including a `pause_turn` resend, keep the tool in
+`tools` and pass the returned id as `"container": "<id>"` or
+`"container": {"id": "<id>"}`. The `expires_at` date is 30 days from
+creation. The container ends after five idle minutes or if its sandbox is
+lost. The sandbox stops taking new calls after 3 hours 40 minutes of its
+four-hour lifetime. When it ends, its files and processes go with it.
+An unknown id, another team's id or an ended container gets HTTP `400`.
+A malformed id or an extra field such as `expires_at` in the request's
+`container` gets `400` (`server_tool_not_offered`). Omit `container` to start fresh.
+
+The sandbox is the same small Linux x86_64 sandbox as `code_run` (1 vCPU,
+1 GiB memory, 2 GiB disk). It has bash, Python 3 and Node.js and runs
+without network access. Each call uses the platform's execution time limit
+(300 seconds by default). `max_uses` counts bash and file calls
+together across a turn, including a `pause_turn` resend. It defaults to 50
+and accepts 1–200. Both sub-tools are available up front. To force
+`code_execution` with `tool_choice`, make it the only tool.
+
+**How many at once.** `limits.code_run_at_once` defaults to 2 per team.
+Each live container holds one place, even between calls. One-off `code_run`
+calls being admitted, queued or running draw from the same limit. At the
+limit, creating a container returns `too_many_requests` in the tool result.
+Another call in a container you already hold uses its existing place.
+
+**What a call costs.** Before each bash or file call, foldrun reserves
+credits at the container's compute price for the time limit plus 300
+seconds. The call pays for its execution time and the idle time **after
+that call**, until the next call is sent or the container ends, up to 300
+idle seconds. This includes the last call even if you never send another.
+The unused hold is released. Sandbox startup and calls that never start are free.
+
+**Tool errors.** The sub-tool returns `{type: "..._tool_result_error",
+error_code}`. A timeout gives `execution_time_exceeded`. If execution is
+disabled or the sandbox stops answering, the code is `unavailable`. A bad
+argument gives `invalid_tool_input`, a missing file gives `file_not_found`,
+and a call over `max_uses`, a rate limit or the sandbox cap gives
+`too_many_requests`. A credit refusal carries the billing code (normally
+`credits_empty`) and a message. The fallback code is `wallet_only_unfunded`.
+
+The Files API stores project files separately. A `container_upload` block
+gets HTTP `400` (`provider_state_not_offered`). A nonempty
+`container.skills` gets HTTP `400` (`server_tool_not_offered`). Bash returns
+text only (`content: []`), including when a command writes to `$OUTPUT_DIR`.
+Persistent REPL state and programmatic tool calling are unsupported.
+
+```sh
+curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01" \
+  -H "content-type: application/json" \
+  -d '{"model": "claude-sonnet-4-5", "max_tokens": 2000,
+       "tools": [{"type": "code_execution_20260521", "name": "code_execution"}],
+       "messages": [{"role": "user", "content": "Write primes.py printing the primes under 100, then run it."}]}'
+```
+
+An unsupported server tool (such as an MCP toolset), or a server tool added
+mid-conversation, gets HTTP `400` (`server_tool_not_offered`). A request
+with `mcp_servers` gets HTTP `400` (`provider_state_not_offered`).
 
 ### Server tool: a second opinion from another provider's model
 
