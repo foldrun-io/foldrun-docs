@@ -73,7 +73,7 @@ CloudAgent آن را صدا می‌زند؛ **خروجی** یعنی CloudAgent �
 
 ## A2A {#a2a}
 
-`/a2a/<account>/<ws>/flows/<flow>`، با یک کلید A2A. A2A 1.0 (اتصال JSON-RPC). برای ایجنت‌های دیگر. فلوهایی را سرویس می‌دهد که با `a2a:` منتشر شده‌اند.
+`/v1/inbound/<id>`، با یک کلید A2A. A2A 1.0 (اتصال JSON-RPC). برای ایجنت‌های دیگر. فلوهایی را سرویس می‌دهد که با `a2a:` منتشر شده‌اند.
 
 | | فلوها | ایجنت‌ها | چگونه، یا چرا نه |
 |---|---|---|---|
@@ -85,7 +85,7 @@ CloudAgent آن را صدا می‌زند؛ **خروجی** یعنی CloudAgent �
 
 ## وب‌هوک {#webhook}
 
-`POST /v1/hooks/<account>/<ws>/<flow>`، با توکن هوک فلو. Standard Webhooks (امضاها)، HTTP. برای سیستمی که رویداد می‌فرستد: GitHub، Stripe، یک فرم. فلویی با `trigger: webhook`.
+`POST /v1/inbound/<id>`، با توکن هوک فلو. Standard Webhooks (امضاها)، HTTP. برای سیستمی که رویداد می‌فرستد: GitHub، Stripe، یک فرم. فلویی با `trigger: webhook`.
 
 | | فلوها | ایجنت‌ها | چگونه، یا چرا نه |
 |---|---|---|---|
@@ -97,7 +97,7 @@ CloudAgent آن را صدا می‌زند؛ **خروجی** یعنی CloudAgent �
 
 ## ایمیل {#email}
 
-`POST /v1/inbox/<account>/<ws>/<flow>` از inbound parse یک ارائه‌دهنده ایمیل، با توکن فلو. JSON یا فرم inbound-parse. فلویی با `trigger: email`.
+`POST /v1/inbound/<id>` از inbound parse یک ارائه‌دهنده ایمیل، با توکن فلو. JSON یا فرم inbound-parse. فلویی با `trigger: email`.
 
 | | فلوها | ایجنت‌ها | چگونه، یا چرا نه |
 |---|---|---|---|
