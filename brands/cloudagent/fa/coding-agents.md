@@ -110,7 +110,7 @@ trigger: manual          # manual | schedule | webhook | email | flow | once | w
 schedule: "0 9 * * 1"    # cron, when trigger: schedule
 timezone: Australia/Sydney
 owner: ana@example.com   # who answers for it; else the workspace's, else the account's
-model: sonnet            # a default for every agent in this flow
+model: sonnet            # fallback for agents without their own model
 effort: low
 overlap: skip            # skip | queue — what a second run does while one is live
 priority: normal         # high | normal | low — where its runs stand in the queue
@@ -120,13 +120,14 @@ a2a: { publish: false }  # true: outside agents may call it over A2A (admin only
 
 1. [[researcher]] — Find three sources on {{topic}}.
 2. [[writer]] — Draft from what the researcher found.
-   model: opus
    verify: judge: the draft cites every source
 3?. [[editor]] — Tighten it.
 4!. [[publisher]] — Publish it.
 ```
 
 `3?.` اختیاری است و ممکن است رد شود. `4!.` پیش از اجرا به تأیید یک انسان نیاز دارد. `[[flow:other-flow]]` به‌جای یک ایجنت، فلوی دیگری را در جای آن اجرا می‌کند.
+
+برای اینکه ایجنت `writer` در این مثال از Opus استفاده کند، `model: opus` را در frontmatter فایل `agents/writer/agent.md` قرار دهید. مقدارهای `model` و `effort` ایجنت بر پیش‌فرض‌های فلو اولویت دارند.
 
 با تورفتگی زیر یک خط فلو، هر کدام از این قاعده‌ها برای آن ایجنت:
 
@@ -141,7 +142,7 @@ a2a: { publish: false }  # true: outside agents may call it over A2A (admin only
 | `verify: <shell>` | ایجنت ناموفق می‌شود مگر آنکه دستور با کد ۰ خارج شود؛ پاسخ در `$FOLDRUN_REPLY_FILE` است و شناسه این تلاش در `$FOLDRUN_STEP_ATTEMPT_ID` (مدرک را با آن مهر بزنید: تلاش دوباره نباید با مدرک تلاش قبلی موفق شود)؛ یک خط نوشته‌شده در `$FOLDRUN_FAIL_RUN_FILE` همراه با کد خروج غیرصفر کل اجرا را پایان می‌دهد، بدون تلاش دوباره یا نجات |
 | `verify: judge: <claim>` | یک مدل ادعا را در برابر خروجی ارزیابی می‌کند |
 | `verify: contains:` / `not-contains:` / `matches:` / `file:` | بررسی‌های ارزان، بدون شل |
-| `model:` / `effort:` | جایگزینی پیش‌فرض فلو برای این ایجنت |
+| `retry: {times: 1, model: opus, effort: high}` | تغییر مدل یا میزان تلاش فقط برای تلاش مجدد روی خط ایجنت |
 | `loop: 3` / `until: <condition>` | تکرار تا وقتی برقرار شود، حداکثر ۵ بار |
 | `each: lines` | یک بار اجرا برای هر خط از نتیجه قبلی |
 | `each: rows of <path>` | یک بار اجرا برای هر ردیف CSV |
