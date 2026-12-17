@@ -77,7 +77,7 @@ budget: 5
 ## وب‌هوک‌ها و صندوق‌های ورودی {#webhooks-and-inboxes}
 
 یک فلوی `webhook` یک نشانی هوک دارد
-(`/v1/hooks/<account>/<workspace>/<flow>?token=…`) و یک فلوی `email` یک
+(`/v1/inbound/<id>`) و یک فلوی `email` یک
 نشانی صندوق ورودی با همین شکل. توکن مشتق می‌شود و ذخیره نمی‌شود؛ چرخاندن آن
 (`POST …/hooks/<flow>/rotate`) همه نشانی‌های قدیمی را یک‌باره از کار می‌اندازد. در فلویی با
 `signature: standard | github | stripe | slack | hmac` و یک `signing_secret:`،
