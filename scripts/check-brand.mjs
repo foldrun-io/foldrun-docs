@@ -25,7 +25,7 @@ import path from "node:path";
 /** [pattern for one whole token, why it stays]. A token is the run of
  *  letters, digits and ._-/:@$~ around the word. */
 export const ALLOW = [
-  [/^\$?FOLDRUN_(?!(?:TOKEN|URL)$)[A-Z0-9_]+$/, "variables the platform reads or sets in a run (FOLDRUN_REPLY_FILE…); the CLI's own two are KODER_TOKEN/KODER_URL on CloudAgent"],
+  [/^(?:process\.env\.|\$)?FOLDRUN_(?!(?:TOKEN|URL)$)[A-Z0-9_]+$/, "variables the platform reads or sets in a run (FOLDRUN_REPLY_FILE…); the CLI's own two are KODER_TOKEN/KODER_URL on CloudAgent"],
   [/^(?:X-Foldrun-[A-Za-z-]+|x-foldrun-(?:[a-z-]+|\*)?|Foldrun-Keepalive):?$/, "HTTP header names the platform sends and reads (X-Foldrun-Signature, x-foldrun-customer…)"],
   [/^foldrun-(?:signup|pricing)-(?:url|api)$/, "meta names @foldrun/ui's header reads its sign-up and pricing addresses from (never shown)"],
   [/^(?:foldrun-(?:server-tools|media-to-text|paid-from|call-id):?)$/, "answer and request headers the API names (foldrun-server-tools, foldrun-call-id…)"],
@@ -55,6 +55,8 @@ export function findings(html) {
   const out = [];
   // Anchors are the same in both builds by design.
   const text = html
+    // Shiki can split one protocol name between adjacent colour spans.
+    .replace(/<\/span><span style="color:#[0-9a-f]+;--shiki-dark:#[0-9a-f]+">/gi, "")
     // A value the platform sends or takes as it is, marked in the source (brand.ts, KEEP).
     .replace(/(<code data-brand="keep">)[^<]*(<\/code>)/g, "$1$2")
     .replace(/\sid="[^"]*"/g, ' id=""')

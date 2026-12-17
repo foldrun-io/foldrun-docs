@@ -90,3 +90,9 @@ test("no doc keeps a mark the raw readers would show", async () => {
     assert.doesNotMatch(out, /\{\{(?:cli|env|site|api|app|docs|support|install|gateway|claudeCodeSh|claudeCodePs1)\}\}/, `${f} shows a CloudAgent fact`);
   }
 });
+
+test("highlighting can split either a protocol token or a brand name", () => {
+  const split = '</span><span style="color:#24292e;--shiki-dark:#a5d6ff">';
+  assert.deepEqual(findings(`"foldrun.runs.${split}v1"`), []);
+  assert.deepEqual(findings(`"fold${split}run"`).map(([token]) => token), ["foldrun"]);
+});
