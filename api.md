@@ -369,7 +369,7 @@ Successful starts with an explicit budget or caps include `launchCapsHeld: true`
 
 For agent starts that send any of `budget`, `caps` or `allowedHosts`, use the `Idempotency-Key` header for safe retries. Combining any of those fields with `request` returns 400.
 
-MCP’s run tools accept the same inputs as flow and agent starts. For A2A put those options inside `message.metadata.foldrun`. Scheduled and webhook deliveries use the flow’s configured caps.
+MCP’s run tools accept the same inputs as flow and agent starts. For A2A put those options inside `message.metadata.foldrun`<!-- brand: keep -->. Scheduled and webhook deliveries use the flow’s configured caps.
 
 `POST .../run` takes `task` (the input), `from` (start at the agent numbered N — a rerun of
 the interesting half), `tags`, and `test` (`true` for a [test run](runs#test-runs):
