@@ -222,6 +222,22 @@ The operator watches it on the metrics scrape:
 `foldrun_queue_account_oldest_pending_seconds`, each for the five busiest
 accounts by rank (`rank="1"` … `"5"`) and never by name.
 
+## Welcome credits
+
+When the team owner verifies their email, the team gets **500 welcome
+credits ($5)** by default. Each person gets one gift. Creating another team,
+changing your email or verifying the same address again won’t renew it. You can run
+your first flow without topping up.
+
+Welcome credits pay for models, compute, tools, storage and network traffic.
+They’re spent before top-ups and expire **30 days after the grant**. Check
+**Billing → Balance** or run `foldrun billing` to see how much of the gift
+is left and when it expires. The gift is already included in your balance.
+If it runs out or expires and you have no other credits, top up to start
+another run. Top-ups never expire.
+
+The gift doesn’t count toward the payment requirement for Established status.
+
 <!-- brand: foldrun -->
 
 ## Pay as you go
@@ -236,6 +252,9 @@ remain and links to the team's billing page.
 <!-- /brand -->
 <!-- brand: cloudagent
 ## The subscription
+
+Welcome credits cannot buy or renew a plan and never increase subscription
+credit for Claude on `/v1/messages`.
 
 You can use CloudAgent with credits alone. A Starter, Pro or Max plan
 adds two amounts each month. Billing → Plans shows your plan's figures.
@@ -296,19 +315,15 @@ wallet waits for you.
 
 <!-- brand: foldrun -->
 
-A team that has **paid money into its wallet** (a card top-up,
-`foldrun billing top-up <usd>`) runs agents, flows and foldrun code and calls
-foldrun's models paying as it goes, at the list prices for models, compute
-and tools.
+Use welcome credits or top up with `foldrun billing top-up <usd>` to run
+agents, flows and foldrun code. You pay as you go at the list prices for
+models, compute and tools.
 
 <!-- /brand -->
 <!-- brand: cloudagent
-A plan is optional. A team that has
-**paid money into its wallet** (a card top-up, `{{cli}} billing top-up <usd>`)
-may run agents, flows and koder and call the platform's models with no plan
-at all, paying as it goes at the same list prices for models, compute and
-tools. A plan is the better deal, because its allowance is worth more than
-its price; the wallet alone is for whoever wants no subscription.
+A plan is optional. Use welcome credits or top up with
+`{{cli}} billing top-up <usd>` to run agents, flows and koder. You pay as
+you go at the list prices for models, compute and tools.
 -->
 
 - **Monthly spending limit.** Without a plan the limit resets at the start
@@ -320,8 +335,8 @@ its price; the wallet alone is for whoever wants no subscription.
   it beside everything already running; it never runs on credit. A run the
   wallet already paid for may finish on the small finishing allowance every
   run has.
-- **Only money paid counts.** Credit the operator adds, or a payment that was
-  refunded or lost to a dispute, does not open the wallet-only door.
+- **After the gift.** A manual adjustment alone cannot start paid work.
+  Refunded payments and lost disputes do not count toward the amount paid.
 - New accounts with no plan work at the base limits (2 vCPU and 4 GiB at
   once, five runs at a time)<!-- brand: foldrun( --><!-- brand: ) cloudagent: , until they choose a plan -->.
 
@@ -659,7 +674,7 @@ snapshot id (`claude-haiku-4-5-20251001`) is priced as its alias.
 
 ### Models paid from credits
 
-OpenAI and Amazon Bedrock calls use credits. The available credits must
+OpenAI and Amazon Bedrock calls use credits, including the welcome gift. The available credits must
 cover the call's upper bound, including the requested output. A smaller
 `max_tokens` can reduce the amount held. You pay for actual usage.
 If the balance cannot cover the hold, the call returns `402 credits_empty`.
@@ -909,7 +924,7 @@ does not touch the wallet; it is logged and left to the platform's operator.
 
 **Every line says why it exists.** Each ledger line carries a reason —
 usage, pod, fee, checkout, auto-topup, manual, operator, refund, dispute,
-dispute-won, plan, trial, grant-expired, credits-expired — and lines written
+dispute-won, plan, trial, welcome, grant-expired, credits-expired — and lines written
 before the field have theirs derived from their key and note. Statements
 label lines by it. **Burn**, the 30-day spend and month-to-date count usage
 and the daily fees only — not expiries, refunds, chargebacks or an
