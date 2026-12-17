@@ -6,7 +6,7 @@
 
 یک حساب نمی‌تواند فلگ‌هایش را تغییر دهد، به‌جز یک استثنا:
 [بتا](#beta-features). اما می‌تواند آن‌ها را ببیند: **Settings → Feature flags** در
-داشبورد، `koder flags` در ترمینال، یا `GET /v1/account/flags`. هر
+داشبورد، `koder flags` در ترمینال، یا `GET /v1/team/flags`. هر
 فلگ می‌گوید برای این حساب روشن است یا نه، و به چه دلیل.
 
 ## چه چیزی وضعیت یک فلگ را تعیین می‌کند {#what-decides-a-flag}
@@ -41,7 +41,7 @@
 - در داشبورد: **Settings → General → Beta features**؛
 - `koder account beta on` (یا `off`؛ اجرای `koder account beta` به‌تنهایی وضعیت فعلی
   و فلگ‌های بتا را نشان می‌دهد)؛
-- `PUT /v1/account/beta` با `{ "beta": true }` (یا `false`)؛ `GET` پاسخ
+- `PUT /v1/team/beta` با `{ "beta": true }` (یا `false`)؛ `GET` پاسخ
   `{ beta, flags }` را برمی‌گرداند.
 
 هر تغییر در لاگ ممیزی حساب به‌صورت `account.beta_joined` یا

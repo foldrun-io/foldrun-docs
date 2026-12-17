@@ -75,7 +75,7 @@ api projects/$WS/flows/<flow>/run -X POST   # start one
 | `/export` · `/import` | GET · POST | پروژه، یک فلو (`?kind=flow&name=`) یا یک ایجنت به‌صورت .zip؛ وارد کردن یکی (اول `?dryRun=1`، `?overwrite=1` برای جایگزینی) |
 | `/restore` | POST | بازگرداندن منبع پروژه به نقطه‌ای از تاریخچه‌اش؛ اول `dryRun`، سپس `confirm` |
 | `/notify/deliveries` · `/notify/deliveries/<id>/redeliver` | GET · POST | هر وب‌هوک notify: فرستاده‌شده و هر تلاش؛ فرستادن دوباره یکی |
-| `/v1/secrets` · `/v1/schedule` · `/v1/account` · `/v1/keys` | سطح حساب | گاوصندوق سکرت‌ها، ساعت، پیش‌فرض‌ها، کلیدهای API |
+| `/v1/secrets` · `/v1/schedule` · `/v1/team/defaults` · `/v1/keys` | سطح حساب | گاوصندوق سکرت‌ها، ساعت، پیش‌فرض‌ها، کلیدهای API |
 | `/v1/me/notifications` | GET PATCH | ایمیل‌هایی که دریافت می‌کنید، به تفکیک دسته؛ کلید از طرف کسی عمل می‌کند که آن را ساخته |
 
 کلید یک نقش (بیننده، ویرایشگر، ادمین) و یک محدوده پروژه دارد که گسترده‌تر از فردی که آن را ساخته نیست. مسیرهای تیم، پروفایل و MFA فقط مال یک فرد هستند و کلید را رد می‌کنند. مرجع کامل با شکل درخواست و پاسخ، `docs/api.md` پلتفرم است.

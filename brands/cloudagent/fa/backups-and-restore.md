@@ -43,7 +43,7 @@ koder backups                            # the same, in the terminal
 ```
 
 ```http
-GET /v1/account/backups
+GET /v1/team/backups
 ```
 
 هر حساب فقط آرشیوهایی را می‌بیند که خودش در آن‌ها هست، و نام خودش تنها
@@ -127,7 +127,7 @@ koder backups request --what runs --at "2026-09-28 14:00" --to sales --note "a r
 ```
 
 ```http
-POST /v1/account/backups/requests
+POST /v1/team/backups/requests
 { "what": "runs", "workspace": "sales", "target": "2026-09-28 14:00", "note": "…" }
 ```
 
