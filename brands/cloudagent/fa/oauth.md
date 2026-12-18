@@ -8,7 +8,7 @@ description: "همه انواع OAuth و کاری که CloudAgent با هر کد
 CloudAgent در دو نقش با OAuth سروکار دارد:
 
 - **به عنوان کلاینت.** یک ایجنت به Google، Slack، Notion یا یک بانک وصل
-  می‌شود. شما حساب را یک بار وصل می‌کنید ([حساب‌های متصل](secrets#connected-accounts))
+  می‌شود. یک بار اجازهٔ اتصال را می‌دهید ([اتصال‌های OAuth](secrets#oauth-connections))
   و CloudAgent توکن را نگه می‌دارد و آن را تازه می‌کند.
 - **به عنوان سرور احراز مجوز.** یک برنامه هوش مصنوعی مانند claude.ai وارد
   نقطه پایانی MCP در CloudAgent ([MCP](mcp)) می‌شود و CloudAgent توکن را صادر
@@ -56,7 +56,7 @@ CloudAgent در دو نقش با OAuth سروکار دارد:
 | Resource indicators | RFC 8707 | پشتیبانی می‌شود | دو منبع، یک سرور: /v1/mcp و REST API (/v1). هر توکن فقط منبعی را باز می‌کند که برایش صادر شده؛ در هر درخواست یک `resource`. |
 | Issuer در پاسخ authorization | RFC 9207 | پشتیبانی می‌شود | هر پاسخ `iss` را دارد. |
 | نقطه پایانی لغو مجوز | RFC 7009 | پشتیبانی می‌شود | `POST /v1/mcp/oauth/revoke`: یک برنامه اتصال خودش را پایان می‌دهد. |
-| برنامه‌های OAuth برای REST API، با scope | OAuth 2.1, RFC 6749 §3.3, RFC 6750 §3.1 | پشتیبانی می‌شود | یک برنامه شخص ثالث /v1 را از طرف کسی که آن را تأیید کرده و با scopeهایی که او تیک زده فراخوانی می‌کند (`account:read`، `project:read`، `runs:read`، `storage:read`، `project:write`، `flows:run`، `storage:write`)، هرگز بالاتر از نقش او یا بیرون از پروژه‌هایش. توکن‌های `fapp_at_` / `fapp_rt_` در هر فراخوانی دوباره بررسی می‌شوند؛ Connected apps، یا `koder mcp connections <id>`، آن را بررسی می‌کند و پایان می‌دهد. |
+| برنامه‌های OAuth برای REST API، با scope | OAuth 2.1, RFC 6749 §3.3, RFC 6750 §3.1 | پشتیبانی می‌شود | یک برنامه شخص ثالث /v1 را از طرف کسی که آن را تأیید کرده و با scopeهایی که او تیک زده فراخوانی می‌کند (`organization:read`، `project:read`، `runs:read`، `storage:read`، `project:write`، `flows:run`، `storage:write`)، هرگز بالاتر از نقش او یا بیرون از پروژه‌هایش. توکن‌های `fapp_at_` / `fapp_rt_` در هر فراخوانی دوباره بررسی می‌شوند؛ Connected apps، یا `koder mcp connections <id>`، آن را بررسی می‌کند و پایان می‌دهد. |
 | Client credentials برای کلاینت‌های ماشینی | RFC 6749 §4.4 | پشتیبانی می‌شود | یک ادمین یک کلاینت ماشینی را (Connected apps، یا `koder mcp clients add`) با یک نقش، پروژه‌ها و سطح دسترسی ثبت می‌کند؛ refresh token ندارد؛ قطع کردن آن، آن را `invalid_client` می‌کند. |
 | Client assertion امضاشده (private_key_jwt) | RFC 7523 §2.2 | پشتیبانی می‌شود | برنامه‌هایی که `jwks` یا `jwks_uri` را ثبت می‌کنند با assertion وارد می‌شوند؛ هر `jti` فقط یک بار استفاده می‌شود. |
 

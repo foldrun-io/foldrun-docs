@@ -1,14 +1,14 @@
 # Claude Code with CloudAgent
 
 Use Claude Code (the terminal app and the Code tab in Claude Desktop) on your
-CloudAgent subscription: no Anthropic account and no model key to buy. At
+CloudAgent subscription: no Anthropic organization and no model key to buy. At
 standard speed, Claude uses your subscription credit first, then your wallet.
 Your subscription does not cover fast mode. You pay the fast price from
 wallet credits.
 
 ## Before you start
 
-- A CloudAgent account with a plan or wallet credit. Sign up at the dashboard;
+- A CloudAgent organization with a plan or wallet credit. Sign up at the dashboard;
   the setup signs you in.
 - macOS, Linux, WSL or Windows. The setup installs Node.js, Claude Code and
   the `{{cli}}` CLI if they are missing.
@@ -50,7 +50,7 @@ settings only when it starts.
 
 After the setup saved the file:
 
-1. If you are signed in to Claude.ai, sign out first (account menu → Log out).
+1. If you are signed in to Claude.ai, sign out first (organization menu → Log out).
 2. In the app's menu bar (on Windows, the ☰ menu at the top left):
    **Help → Troubleshooting → Enable Developer Mode**. It is not in Settings.
 3. The new **Developer** menu in that same menu bar → **Configure
@@ -69,7 +69,7 @@ the code Desktop shows and approve. Its key is on the API keys page as
 "Claude Desktop" and lasts 30 days, then Desktop asks for one click again;
 signing out in Desktop revokes it ([signing in apps](sign-in)).
 
-Use Desktop's **Code** tab. To go back to your own Claude account later,
+Use Desktop's **Code** tab. To go back to your own Claude organization later,
 choose "Sign in with Claude.ai" on the sign-in screen.
 
 ## The gateway address

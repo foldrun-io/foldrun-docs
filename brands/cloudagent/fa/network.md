@@ -81,7 +81,7 @@ network:
 میزبان پوشش داده می‌شوند. `*.example.com` شامل `api.example.com`،
 `a.b.example.com` و خود `example.com` می‌شود. در YAML یک wildcard را داخل گیومه بگذارید.
 
-سیاست شبکه از `AGENTS.md` حساب و پروژه، فلو و ایجنت خوانده می‌شود. هر سطح می‌تواند دسترسی ارث‌رسیده را محدودتر کند. برای نمونه، پروژه می‌تواند زیر سیاست `trusted` تیم سطح `none` را انتخاب کند و ایجنت می‌تواند `*.example.org` را به `api.example.org` محدود کند. فهرست صریح با دسترسی محدود سطح بالاتر اشتراک گرفته می‌شود، بنابراین ممکن است دسترسی به میزبان‌های ارث‌رسیدهٔ بیرون از فهرست از بین برود. اگر سطح بالاتر `open` باشد، شکل کوتاه فهرست سطح را به `trusted` تغییر می‌دهد. با حذف `allow` از تنظیم، فهرست سطح بالاتر به ارث می‌رسد.
+سیاست شبکه از `AGENTS.md` سازمان و پروژه، فلو و ایجنت خوانده می‌شود. هر سطح می‌تواند دسترسی ارث‌رسیده را محدودتر کند. برای نمونه، پروژه می‌تواند زیر سیاست `trusted` سازمان سطح `none` را انتخاب کند و ایجنت می‌تواند `*.example.org` را به `api.example.org` محدود کند. فهرست صریح با دسترسی محدود سطح بالاتر اشتراک گرفته می‌شود، بنابراین ممکن است دسترسی به میزبان‌های ارث‌رسیدهٔ بیرون از فهرست از بین برود. اگر سطح بالاتر `open` باشد، شکل کوتاه فهرست سطح را به `trusted` تغییر می‌دهد. با حذف `allow` از تنظیم، فهرست سطح بالاتر به ارث می‌رسد.
 
 `koder check` و هر استقرار مقداری را که نتوانند بخوانند رد می‌کنند (سطحی
 که سطح معتبری نیست، سایتی با `https://` یا یک مسیر)، چون ایجنت را
@@ -97,7 +97,7 @@ network:
 koder agent network crm-sync                          # what a run resolves
 koder agent network crm-sync --add api.hubapi.com     # add a site
 koder agent network crm-sync none --remove a.com      # a level, and take one off
-koder agent network crm-sync inherit                  # back to the workspace's or the default
+koder agent network crm-sync inherit                  # back to the project's or the default
 ```
 
 هر دو فقط همان یک خط `network:` در `agent.md` را می‌نویسند و چیز دیگری را نه. از طریق
@@ -133,7 +133,7 @@ password }` را به `launch()` بدهید. (ایجنتی که مجاز است 
 روی یک کلاستر، سیاست شبکه پاد پشتیبان این کار است. ایجنتی که سطحش
 `trusted` یا `none` است در پادی اجرا می‌شود که فقط به پراکسی می‌تواند برسد و به هیچ چیز دیگری نه،
 پس برنامه‌ای که متغیرهای پراکسی را نادیده بگیرد، به جای دور زدن فهرست،
-هیچ مسیری پیدا نمی‌کند؛ به پادهای مرورگر یا جستجوی حساب هم نمی‌تواند برسد،
+هیچ مسیری پیدا نمی‌کند؛ به پادهای مرورگر یا جستجوی سازمان هم نمی‌تواند برسد،
 که همان دنیای بیرون هستند که از طرف یک اجرا دریافت می‌شود. جستجوی وب آن به جای آن
 از طریق پراکسی انجام می‌شود ([جستجو](#search)، در ادامه).
 
@@ -173,7 +173,7 @@ network: example.com is not a site this step may reach (network: trusted). To al
 ### جستجو {#search}
 
 ایجنتی که به فهرستش محصور است (روی یک کلاستر، با فهرست محدود و
-اجباری) نمی‌تواند به موتور جستجوی حساب برسد: آن موتور پادی است که به
+اجباری) نمی‌تواند به موتور جستجوی سازمان برسد: آن موتور پادی است که به
 دنیای بیرون دسترسی دارد، و دیوار فقط اجازه می‌دهد ایجنت به پراکسی خروجی برسد. پس پراکسی
 از طرف ایجنت از آن می‌پرسد: `search`، `answer` و
 `monitor` در ابزار وب (یک کوئری) به **در جستجوی** پراکسی می‌روند، که فقط سندباکس ایجنتی
@@ -181,8 +181,8 @@ network: example.com is not a site this step may reach (network: trusted). To al
 فهرست، و هیچ چیزی درباره آن فهرست را گسترده‌تر نمی‌کند. رد اجرا همین را می‌گوید:
 
 ```
-search: through the egress proxy — the account's search engine answers this step's queries from a fixed set of engines; a query's words leave for those engines, and each query is a line in this trace; a result is data, and fetching it is held to network: like any other site
-search: a query (37 characters, 5 words) sent to yandex, naver, brave, wikipedia through the account's engine — its words may reach those public search engines
+search: through the egress proxy — the organization's search engine answers this step's queries from a fixed set of engines; a query's words leave for those engines, and each query is a line in this trace; a result is data, and fetching it is held to network: like any other site
+search: a query (37 characters, 5 words) sent to yandex, naver, brave, wikipedia through the organization's engine — its words may reach those public search engines
 ```
 
 معنی این، به زبان ساده:
@@ -226,14 +226,14 @@ search: a query (37 characters, 5 words) sent to yandex, naver, brave, wikipedia
 
 فهرست وقتی اجباری می‌شود که هر یک از این سه چنین بگوید:
 
-- `network_enforce: true` در `AGENTS.md` حساب: همه پروژه‌ها؛
+- `network_enforce: true` در `AGENTS.md` سازمان: همه پروژه‌ها؛
 - `network_enforce: true` در `AGENTS.md` یک پروژه: همان پروژه؛
-- `FOLDRUN_NETWORK_ENFORCE=1` روی worker نصب: همه حساب‌ها.
+- `FOLDRUN_NETWORK_ENFORCE=1` روی worker نصب: همه سازمان‌ها.
 
-هر کدام فقط آن را روشن می‌کند. یک پروژه نمی‌تواند چیزی را که حسابش
-روشن کرده خاموش کند. **تنظیمات ← سیاست‌ها ← حفاظ**، در تنظیمات حساب و
+هر کدام فقط آن را روشن می‌کند. یک پروژه نمی‌تواند چیزی را که سازمانش
+روشن کرده خاموش کند. **تنظیمات ← سیاست‌ها ← حفاظ**، در تنظیمات سازمان و
 تنظیمات یک پروژه، این کلید را دارد، و
-`koder account set network_enforce on` هم برای حساب همین کار را می‌کند.
+`koder organization set network_enforce on` هم برای سازمان همین کار را می‌کند.
 
 تا وقتی یکی از آن‌ها چنین نگوید، پراکسی فقط **گزارش می‌دهد**: سایتی بیرون از فهرست
 مجاز است، و رد اجرا آن را برای هر ایجنت در یک اجرا یک بار نام می‌برد:
@@ -343,7 +343,7 @@ network: trusted (agent) — the trusted list (207 sites); added: example.com �
 
 آنچه یک ایجنت محدودشده متفاوت انجام می‌دهد:
 
-- **مرورگر خود CloudAgent، درون سندباکس ایجنت.** پاد مرورگر حساب
+- **مرورگر خود CloudAgent، درون سندباکس ایجنت.** پاد مرورگر سازمان
   استفاده نمی‌شود (به دنیای بیرون دسترسی دارد و پاد محصور نمی‌تواند به آن برسد)، پس ایجنت
   روی ایمیج دارای مرورگرها اجرا می‌شود. Chromium و Chrome پراکسی و
   رمز عبور آن را به صورت گزینه‌های راه‌اندازی می‌گیرند (از طریق یک پراکسی با احراز هویت بررسی شده)؛
@@ -361,8 +361,8 @@ network: trusted (agent) — the trusted list (207 sites); added: example.com �
   متصل رد می‌شوند؛ برای استفاده از آن در آنجا، اتصالش را بردارید.
 - **سایت‌هایی که یک سکرت به آن‌ها اختصاص داده شده** جایی هستند که پراکسی TLS را پایان می‌دهد تا
   سکرت را پر کند. به Chromium گفته می‌شود برای آن‌ها با کلید CA خروجی به آن اعتماد کند؛
-  Firefox در پروفایلی مرور می‌کند که پایگاه داده گواهی‌اش آن را نگه می‌دارد (پروفایل
-  نشست، یا پروفایلی که برای همان فراخوانی ساخته شده)، و رد اجرا
+  Firefox در نمایهی مرور می‌کند که پایگاه داده گواهی‌اش آن را نگه می‌دارد (نمایه
+  نشست، یا نمایهی که برای همان فراخوانی ساخته شده)، و رد اجرا
   `browser: firefox trusts the egress proxy's certificate` را می‌گوید. WebKit فقط به
   مخزن سیستم اعتماد می‌کند، پس پلتفرم CA را برای هر ایجنتی که
   آن را می‌گیرد آنجا قرار می‌دهد: یک init container مخزن را از یک
@@ -449,7 +449,7 @@ Bright Data، ZenRows و یک نشانی خام DevTools همیشه از طری�
   صفحه اجرا می‌شوند)، اسکرین‌شات‌ها، PDFها، ویدیو، HAR، دانلودها (به
   مسیری که فراخوانی نام می‌برد برمی‌گردند)، آپلودها (فایل از
   پروژه فرستاده می‌شود)، `session=` (به صورت وضعیت ذخیره‌سازی مرورگر در
-  `outputs/.browser/<name>/` نگه داشته می‌شود، مانند پاد مرورگر حساب)، ورودهای ذخیره‌شده
+  `outputs/.browser/<name>/` نگه داشته می‌شود، مانند پاد مرورگر سازمان)، ورودهای ذخیره‌شده
   (`state:` و `state_key:`، که از `state/browser/` خوانده و در آن نوشته می‌شوند)،
   شماره‌های aria، `mode=diff` و `mode=crawl`. نمای زنده مانند قبل استریم می‌شود.
 - **مرورگر آن از طریق پراکسی خروجی** و زیر lease خود ایجنت می‌رود:
@@ -475,4 +475,4 @@ browser: CloudAgent's browse service — this step's browse calls run outside it
 egress: browse service × 4 (21.3s total)
 ```
 
-زمان پاد، مانند پاد مرورگر حساب، در صورت‌حساب حساب می‌آید.
+زمان پاد، مانند پاد مرورگر سازمان، در صورت‌حساب سازمان می‌آید.
