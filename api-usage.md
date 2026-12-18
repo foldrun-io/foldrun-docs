@@ -302,7 +302,7 @@ says so.
 ## Calling models
 
 Call models and gateway tools with an **API key with model access**. In
-**Settings → API keys**, select **API key** and turn on **Also let it call
+**API keys**, select **API key** and turn on **Also let it call
 foldrun’s models**, or run `foldrun keys create <label> --model-access`.
 Use the same key for the platform API at its assigned role and project scope.
 For Claude Code, set `ANTHROPIC_BASE_URL` to the returned `gatewayUrl` and
