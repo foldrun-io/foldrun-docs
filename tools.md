@@ -525,7 +525,7 @@ holds its value — bind a key you would not hand the agent.
 
 Most hosted MCP servers (an issue tracker's, a wiki's) do not take a fixed
 key: they expect the client to sign in. Connect one once from its URL —
-**Secrets & connections** → **MCP server — OAuth sign-in**, or
+Settings → Secrets & connections → Connections → **MCP server — OAuth sign-in**, or
 
 ```sh
 foldrun connect LINEAR --mcp https://mcp.linear.app/mcp

@@ -5,7 +5,7 @@
 سازمان یا سهمی از سازمان‌ها. این تصمیم یک فلگ قابلیت (feature flag) است.
 
 یک سازمان نمی‌تواند فلگ‌هایش را تغییر دهد، به‌جز یک استثنا:
-[بتا](#beta-features). اما می‌تواند آن‌ها را ببیند: **Settings → Feature flags** در
+[بتا](#beta-features). اما می‌تواند آن‌ها را ببیند: **Settings → Advanced → Feature flags** در
 داشبورد، `koder flags` در ترمینال، یا `GET /v1/organization/flags`. هر
 فلگ می‌گوید برای این سازمان روشن است یا نه، و به چه دلیل.
 
@@ -38,7 +38,7 @@
 پیوستن یا خروج انتخاب خود سازمان است، که ادمینِ همه
 پروژه‌ها انجام می‌دهد، و هر زمان قابل بازگشت است:
 
-- در داشبورد: **Settings → General → Beta features**؛
+- در داشبورد: **Settings → Advanced → Beta features**؛
 - `koder organization beta on` (یا `off`؛ اجرای `koder organization beta` به‌تنهایی وضعیت فعلی
   و فلگ‌های بتا را نشان می‌دهد)؛
 - `PUT /v1/organization/beta` با `{ "beta": true }` (یا `false`)؛ `GET` پاسخ

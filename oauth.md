@@ -35,7 +35,7 @@ When you are signed in to the platform, `foldrun connect DRIVE_TOKEN --provider 
 
 | What | Spec | Status | How, or why not |
 |---|---|---|---|
-| Authorization code with PKCE (S256) | RFC 6749 §4.1, RFC 7636 | Supported | Secrets & connections or `foldrun connect`. PKCE is on by default. |
+| Authorization code with PKCE (S256) | RFC 6749 §4.1, RFC 7636 | Supported | Settings → Secrets & connections → Connections or `foldrun connect`. PKCE is on by default. |
 | Refresh, and refresh-token rotation | RFC 6749 §6, RFC 9700 §2.2.2 | Supported | Refreshed before every use; a rotated refresh token replaces the stored one. |
 | Client credentials (machine to machine) | RFC 6749 §4.4 | Supported | The "OAuth — client credentials" connection, or `foldrun secrets set NAME --kind m2m`. |
 | Client secret in the form body | RFC 6749 §2.3.1 | Supported | The default (`token_auth: client_secret_post`). |

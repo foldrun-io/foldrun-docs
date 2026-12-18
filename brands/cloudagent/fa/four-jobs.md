@@ -79,10 +79,10 @@ evaluation:
 
 | وظیفه | در داشبورد | در CLI |
 |---|---|---|
-| حاکمیت | Settings → Policies → Governance: مالک، بودجه، قواعد استقرار، توقف موقت، سازمان، API | `koder jobs`، `koder organization set governance.<field>` |
-| محافظ | Settings → Policies → Guardrail: اعمال محدودیت شبکه؛ صفحه هر ایجنت | `koder check --security`، `koder agent network` |
-| مشاهده‌پذیری | Settings → Policies → Observability: اعلان، هشدارها، telemetry؛ Observe، Issues | `koder issues`، `koder organization telemetry` |
-| ارزیابی | Settings → Policies → Evaluation: ارزیاب؛ صفحه Evals | `koder eval --to <project>` |
+| حاکمیت | Settings → Defaults & policies → Governance: مالک، بودجه، قواعد استقرار، توقف موقت، سازمان، API | `koder jobs`، `koder organization set governance.<field>` |
+| محافظ | Settings → Defaults & policies → Guardrail: اعمال محدودیت شبکه؛ صفحه هر ایجنت | `koder check --security`، `koder agent network` |
+| مشاهده‌پذیری | Settings → Defaults & policies → Observability: اعلان، هشدارها، telemetry؛ Observe، Issues | `koder issues`، `koder organization telemetry` |
+| ارزیابی | Settings → Defaults & policies → Evaluation: ارزیاب؛ صفحه Evals | `koder eval --to <project>` |
 
 `koder jobs` هر چهار وظیفه را چاپ می‌کند؛ با `--to <project>`، مقدار هر فیلد
 در آن پروژه، مقدار سازمان، و نحوه ترکیب این دو را نشان می‌دهد. همه آن‌ها صرفاً

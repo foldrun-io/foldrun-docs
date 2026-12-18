@@ -202,3 +202,30 @@ test("OAuth setup in both guides covers saved apps, permissions, callback regist
     assert.match(tools, /80\.0\.0[\s\S]{0,110}Streamable HTTP/);
   }
 });
+
+test("project guides identify the project controls in English and Persian", () => {
+  const read = (file) => fs.readFileSync(path.join(here, "..", file), "utf8");
+  const fa = "brands/cloudagent/fa/";
+  for (const [file, project, organization] of [
+    ["secrets.md", "Project Settings → Secrets", "Organization Settings → Secrets & connections"],
+    [fa + "secrets.md", "تنظیمات پروژه ← سکرت‌ها", "تنظیمات سازمان ← اسرار و اتصال‌ها"],
+  ]) {
+    const text = read(file);
+    for (const section of [text.split("\n## ").slice(1, 2)[0], text.split(/^## .*?(?:Bound to sites|\{#bound-to-sites\})$/m)[1]?.split("\n## ")[0]]) {
+      assert.ok(section?.includes(`**${project}**`), file);
+      assert.ok(section?.includes(`**${organization}**`), file);
+    }
+    assert.match(text, /PATCH \/v1\/secrets\?workspace=/);
+  }
+  for (const [file, project, organization] of [
+    ["notifications.md", "Project Settings → Policies → Pause runs", "Organization Settings → Defaults & policies → Pause runs"],
+    [fa + "notifications.md", "تنظیمات پروژه ← سیاست‌ها ← توقف موقت اجراها", "تنظیمات سازمان ← پیش‌فرض‌ها و سیاست‌ها ← توقف موقت اجراها"],
+  ]) {
+    const alert = read(file).match(/^- `runs_per_hour`(?::| —)[^\n]*(?:\n {2}[^\n]+)*/m)?.[0] ?? "";
+    assert.ok(alert.includes(project), file);
+    assert.ok(alert.includes(organization), file);
+  }
+  const guardrail = read(fa + "network.md");
+  assert.ok(guardrail.includes("**تنظیمات پروژه ← سیاست‌ها ← حفاظ**"));
+  assert.ok(guardrail.includes("**تنظیمات سازمان ← پیش‌فرض‌ها و سیاست‌ها ← حفاظ**"));
+});

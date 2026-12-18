@@ -34,7 +34,7 @@ CloudAgent در دو نقش با OAuth سروکار دارد:
 
 | چه چیزی | مشخصه | وضعیت | چگونه، یا چرا نه |
 |---|---|---|---|
-| Authorization code همراه با PKCE (S256) | RFC 6749 §4.1, RFC 7636 | پشتیبانی می‌شود | رازها و اتصال‌ها یا `koder connect`. PKCE به‌طور پیش‌فرض روشن است. |
+| Authorization code همراه با PKCE (S256) | RFC 6749 §4.1, RFC 7636 | پشتیبانی می‌شود | تنظیمات ← اسرار و اتصال‌ها ← اتصال‌ها یا `koder connect`. PKCE به‌طور پیش‌فرض روشن است. |
 | تازه‌سازی، و چرخش refresh token | RFC 6749 §6, RFC 9700 §2.2.2 | پشتیبانی می‌شود | پیش از هر استفاده تازه می‌شود؛ refresh token چرخش‌یافته جای توکن ذخیره‌شده را می‌گیرد. |
 | Client credentials (ماشین به ماشین) | RFC 6749 §4.4 | پشتیبانی می‌شود | اتصال «OAuth: client credentials»، یا `koder secrets set NAME --kind m2m`. |
 | Client secret در بدنه فرم | RFC 6749 §2.3.1 | پشتیبانی می‌شود | حالت پیش‌فرض (`token_auth: client_secret_post`). |

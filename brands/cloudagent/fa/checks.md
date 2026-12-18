@@ -58,7 +58,7 @@ koder check --rules                # every rule, its level, what it guards again
 | `secrets` | کلید یا رمز عبوری که در یک فایل نوشته شده (`secret/hardcoded`) |
 | `security` | هر یافته امنیتی: `secret/*`، `content/*`، `security/*`، `supply-chain/*` و `flow/outward-ungated` (ایجنتی که بیرون از پروژه کاری انجام می‌دهد، بدون بررسی یا تأیید) |
 
-آن را در `AGENTS.md` سازمان برای همه پروژه‌ها تنظیم کنید، یا در `AGENTS.md` یک پروژه، که اولویت دارد. تنظیمات ← سیاست‌ها ← حاکمیت ← **رد استقرار در صورت**، یا `koder organization set deploy_block secrets`. استقرار ردشده هر یافته و قاعده آن را نام می‌برد. یک `foldrun-ignore` همراه با دلیل (پایین‌تر) می‌تواند یک یافتهٔ امنیتی را بپذیرد.
+آن را در `AGENTS.md` سازمان برای همه پروژه‌ها تنظیم کنید، یا در `AGENTS.md` یک پروژه، که اولویت دارد. تنظیمات ← پیش‌فرض‌ها و سیاست‌ها ← حاکمیت ← **رد استقرار در صورت**، یا `koder organization set deploy_block secrets`. استقرار ردشده هر یافته و قاعده آن را نام می‌برد. یک `foldrun-ignore` همراه با دلیل (پایین‌تر) می‌تواند یک یافتهٔ امنیتی را بپذیرد.
 
 ## بررسی‌های آنلاین و بررسی دوباره روزانه {#online-checks-and-the-daily-rescan}
 
