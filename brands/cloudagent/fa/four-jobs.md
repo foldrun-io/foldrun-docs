@@ -38,7 +38,7 @@ evaluation:
 | فایل | `governance:` | `guardrail:` | `observability:` | `evaluation:` |
 |---|---|---|---|---|
 | `AGENTS.md` | `owner`، `budget`، `priority`، `concurrency`، `compute`، `deploy_block` | `limits`، `network`، `network_enforce`، `hooks` | `alerts`، `telemetry`، `notify`، `capture` | `judge` |
-| یک ایجنت | `owner`، `budget` | `limits`، `network`، `hooks`، `disallowedTools`، `permissionMode`، `secrets`، `sandbox`، `resources` | - | - |
+| یک ایجنت | `owner`، `budget` | `limits`، `network`، `hooks`، `disallowedTools`، `permissionMode`، `secrets`، `sandbox`، `compute` | - | - |
 | یک فلو | `owner`، `approvers`، `approve_within`، `budget`، `priority` | `throttle`، `debounce`، `overlap`، `disable_after`، `live` | `issues`، `sla` | - |
 
 فیلدی که هیچ‌یک از این چهار کار را انجام نمی‌دهد، مانند `name`، `model`، `tools`،

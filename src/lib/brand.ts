@@ -296,7 +296,7 @@ const CLOSE = /^<!--\s*brand:\s*\)\s*(?:cloudagent:\s*([\s\S]*?))?\s*-->$/;
 //                                  platform sends or takes as it is (an
 //                                  enum value, a library id), kept on CloudAgent.
 const KEEP = /^<!--\s*brand:\s*keep\s*-->$/;
-/** A heading's pinned anchor, `## عنوان {#anchor}` (Persian pages). */
+/** A heading's pinned anchor, `## Heading {#anchor}`. */
 // Smart punctuation has already made "--" an en dash and "---" an em dash
 // in the text: read them back as the hyphens the anchor was written with.
 const ANCHOR = /\s*\{#([\w\u2013\u2014-]+)\}\s*$/;
@@ -404,7 +404,25 @@ const persian = (ctx: Ctx): boolean => !!ctx.fileURL && decodeURIComponent(ctx.f
  *  stays Persian, every link from an English one English. */
 const factsFor = (ctx: Ctx): BrandFacts => (persian(ctx) ? CLOUDAGENT : englishFacts(CLOUDAGENT));
 
-/** foldrun's build: the markers go, nothing else changes. */
+/** Keep published anchors across heading renames and translations. */
+function anchoredHeading(slugger: Slugger): NonNullable<MdastPluginDefinition["heading"]> {
+  return (node, ctx) => {
+    const kids = (node.children ?? []) as readonly Node[];
+    const last = kids[kids.length - 1];
+    const tail = last?.type === "text" ? last as Extract<Node, { type: "text" }> : null;
+    const pinned = tail ? ANCHOR.exec(tail.value) : null;
+    if (pinned && tail) {
+      ctx.setField(tail, "value", tail.value.slice(0, pinned.index));
+      // Taken: a later heading with the same words gets -1; an earlier one
+      // that already has it is the author's mistake, said at build time.
+      if (slugger.slug(unsmart(pinned[1])) !== unsmart(pinned[1])) throw new Error(`brand: {#${unsmart(pinned[1])}} is already the id of an earlier heading on this page`);
+    }
+    const id = pinned ? unsmart(pinned[1]) : headingSlug(ctx.textContent(node), slugger);
+    ctx.setField(node, "data", { ...(node.data ?? {}), hProperties: { ...((node.data as { hProperties?: object } | undefined)?.hProperties ?? {}), id } });
+  };
+}
+
+/** foldrun's build removes brand markers and keeps explicit heading anchors. */
 function foldrunMarkers(): MdastPluginDefinition {
   return {
     name: "foldrun-brand-markers",
@@ -423,7 +441,7 @@ function foldrunMarkers(): MdastPluginDefinition {
  *  page that is not a doc is left as written. */
 export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME, docs: readonly string[] = []): MdastPluginDefinition | (() => MdastPluginDefinition) {
   const SWAP_DOCS = new Set(docs);
-  if (name === "foldrun") return foldrunMarkers();
+  if (name === "foldrun") return () => ({ ...foldrunMarkers(), heading: anchoredHeading(new Slugger()) });
   // Where English docs are served on this site ("/en" on CloudAgent's): links
   // written in a <!-- brand: cloudagent --> block point there.
   const enBase = new URL(origins.docs).pathname.replace(/\/+$/, "");
@@ -440,23 +458,7 @@ export function brandWords(origins: BrandOrigins, name: string = BRAND_NAME, doc
     const dropped = new Set<string>();
     return {
       name: "foldrun-brand-words",
-      heading(node, ctx) {
-        // A Persian page keeps the English page's anchor, written after the
-        // heading as {#anchor}: links into the page (checks#config-x, which
-        // koder prints) and the language switch land on the same section.
-        const kids = (node.children ?? []) as readonly Node[];
-        const last = kids[kids.length - 1];
-        const tail = last?.type === "text" ? last as Extract<Node, { type: "text" }> : null;
-        const pinned = persian(ctx) && tail ? ANCHOR.exec(tail.value) : null;
-        if (pinned && tail) {
-          ctx.setField(tail, "value", tail.value.slice(0, pinned.index));
-          // Taken: a later heading with the same words gets -1; an earlier one
-          // that already has it is the author's mistake, said at build time.
-          if (slugger.slug(unsmart(pinned[1])) !== unsmart(pinned[1])) throw new Error(`brand: {#${unsmart(pinned[1])}} is already the id of an earlier heading on this page`);
-        }
-        const id = pinned ? unsmart(pinned[1]) : headingSlug(ctx.textContent(node), slugger);
-        ctx.setField(node, "data", { ...(node.data ?? {}), hProperties: { ...((node.data as { hProperties?: object } | undefined)?.hProperties ?? {}), id } });
-      },
+      heading: anchoredHeading(slugger),
       text(node, ctx) {
         const value = brandText(facts(ctx, node.value), name, factsFor(ctx));
         if (value !== node.value) ctx.setField(node, "value", value);

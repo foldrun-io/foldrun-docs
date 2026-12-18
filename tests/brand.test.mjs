@@ -11,6 +11,23 @@ import { findings } from "../scripts/check-brand.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
+test("the agent compute heading keeps its published anchor on English and Persian pages", async () => {
+  const { createSatteriMarkdownProcessor } = await import("@astrojs/markdown-satteri");
+  const { brandWords } = await import("../src/lib/brand.ts");
+  const { headingIds } = await import("../src/lib/heading-ids.ts");
+  const id = "resources--your-own-numbers";
+  for (const [brand, name] of [["foldrun", "agents.md"], ["cloudagent", "agents.md"], ["cloudagent", "brands/cloudagent/fa/agents.md"]]) {
+    const file = new URL(`../${name}`, import.meta.url);
+    const heading = fs.readFileSync(file, "utf8").split("\n").find(line => line.endsWith(`{#${id}}`));
+    assert.ok(heading);
+    const origins = { site: "https://foldrun.io", app: "https://dash.foldrun.io", docs: "https://docs.foldrun.io" };
+    const renderer = await createSatteriMarkdownProcessor({ syntaxHighlight: false, mdastPlugins: [brandWords(origins, brand)], hastPlugins: [headingIds()] });
+    const { code } = await renderer.render(heading, { fileURL: file });
+    assert.match(code, new RegExp(`<h3 id="${id}">`));
+    assert.doesNotMatch(code, /\{#/);
+  }
+});
+
 test("CLI pattern docs distinguish step edits from dashboard insertions", async () => {
   const { withoutBrandMarks } = await import("../customer-docs.mjs");
   const cli = withoutBrandMarks(fs.readFileSync(path.join(here, "../cli.md"), "utf8"));
