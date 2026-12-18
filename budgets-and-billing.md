@@ -511,7 +511,7 @@ limited and every figure reads "not set".
 | **organizations you own** | organizations one person owns; counted when an organization is handed to them (the largest plan among their organizations decides) |
 | **members** | people in the organization, with invites still waiting counted when a new one is sent |
 | **projects** | projects in the organization |
-| **API keys** | live keys made on purpose (dashboard, `foldrun keys create`, gateway and A2A keys); a `foldrun login` key is your sign-in on one computer and is never counted, and rotating a key is never refused |
+| **API keys** | live keys made on purpose (dashboard or `foldrun keys create`, including keys with model access and A2A keys); a `foldrun login` key is your sign-in on one computer and is never counted, and rotating a key does not count against the key limit |
 | **scheduled flows** | flows with `trigger: schedule` across the organization's projects |
 | **shortest schedule** | the closest two fires of one schedule may be, in minutes |
 | **publish over A2A** | whether flows may be published to outside agents |
@@ -825,7 +825,7 @@ the balance, not billed by Stripe.
 file with the organization's projects, members, an index of every run and the
 whole ledger (`GET /v1/organization/export`). The same place holds **Close
 organization**: type the organization's name and it is suspended at once — no new
-runs, schedules stop firing, its gateway keys are refused and the agents
+runs, schedules stop firing, its model-enabled keys are refused at the gateway and the agents
 already running can no longer call a model, a tool or the network — while the platform operator settles the last
 invoice and any refund. Nothing is deleted by the request itself; people can
 still sign in and take the copy.

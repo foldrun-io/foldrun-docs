@@ -268,7 +268,7 @@ finishes.
 
 The organization's pause holds every project, and only the organization's resume
 lifts it; a project paused on its own stays paused when the organization
-resumes. The organization's pause holds its gateway keys too: a coding agent
+resumes. The organization's pause also holds its keys at the gateway: a coding agent
 on `ANTHROPIC_BASE_URL` is refused with 423 until the resume. Who paused and why is on the page, on every dashboard page while
 the organization is paused, and in the audit log (`project.paused`,
 `organization.resumed`, …). A scheduled fire inside a pause is not reported as a

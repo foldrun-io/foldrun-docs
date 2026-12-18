@@ -10,6 +10,38 @@ import { fileURLToPath } from "node:url";
 import { findings } from "../scripts/check-brand.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const readPage = (name) => fs.readFileSync(path.join(here, "..", name), "utf8");
+
+test("both CloudAgent Claude Code guides use manual setup while the installers use retired keys", () => {
+  for (const path of ["brands/cloudagent/claude-code.md", "brands/cloudagent/fa/claude-code.md"]) {
+    const guide = readPage(path);
+    assert.match(guide, /\{\{cli\}\} login --url \{\{app\}\}/);
+    assert.match(guide, /\{\{cli\}\} keys create laptop --model-access --claude-code --role viewer --url \{\{app\}\}/);
+    assert.doesNotMatch(guide, /claudeCodeSh|claudeCodePs1|--gateway\b/);
+    assert.match(guide, /\[.+?\]\(sign-in#claude-desktop\)/);
+  }
+});
+
+test("both sign-in guides use a project-scoped viewer key for Claude Desktop static credentials", () => {
+  for (const [path, readAccess] of [
+    ["sign-in.md", /grants read access to the selected Project/],
+    ["brands/cloudagent/fa/sign-in.md", /به پروژهٔ انتخاب‌شده دسترسی خواندن/],
+  ]) {
+    const row = readPage(path).split("\n").find((line) => line.startsWith("| Claude Desktop |"));
+    assert.match(row ?? "", /--model-access --role viewer --to <project>/);
+    assert.match(row ?? "", readAccess);
+  }
+});
+
+test("API guides state the transcription billing refusal and unpublished A2A flow response", () => {
+  for (const path of ["api-usage.md", "brands/cloudagent/fa/api-usage.md"]) {
+    const row = readPage(path).split("\n").find((line) => line.startsWith("| `POST /v1/transcribe`"));
+    assert.match(row ?? "", /`503` \(`not_priced`\)/);
+  }
+  const keys = readPage("api.md").split("\n").find((line) => line.startsWith("| `/v1/keys`"));
+  assert.match(keys ?? "", /Minting returns `400` if any named flow is unpublished/);
+  assert.match(keys ?? "", /foldrun a2a publish <flow> --to <project>/);
+});
 
 test("the agent compute heading keeps its published anchor on English and Persian pages", async () => {
   const { createSatteriMarkdownProcessor } = await import("@astrojs/markdown-satteri");

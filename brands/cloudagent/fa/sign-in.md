@@ -5,7 +5,7 @@
 | برنامه | تأیید در مرورگر | کلید API موجود |
 |---|---|---|
 | CLI | `{{cli}} login` را اجرا کنید. کلید با برچسب `cli · <machine>` ساخته می‌شود، ۹۰ روز اعتبار دارد و CLI در حین استفاده آن را تمدید می‌کند. | `{{cli}} login --token <key>` را اجرا کنید. از صفحهٔ **کلیدهای API** یا دستور `{{cli}} keys create <label>` کلید بسازید. |
-| Claude Desktop | **Interactive sign-in** را انتخاب کنید. کلید با برچسب `Claude Desktop` ساخته می‌شود و ۳۰ روز اعتبار دارد. | **Static API key** را انتخاب کنید و کلیدی را که با `{{cli}} keys create <label> --gateway` ساخته‌اید وارد کنید. |
+| Claude Desktop | **Interactive sign-in** را انتخاب کنید. کلید با برچسب `Claude Desktop` ساخته می‌شود و ۳۰ روز اعتبار دارد. | **Static API key** را انتخاب کنید و کلیدی را که با `{{cli}} keys create <label> --model-access --role viewer --to <project>` ساخته‌اید وارد کنید. این کلید در پلتفرم به پروژهٔ انتخاب‌شده دسترسی خواندن هم دارد. |
 
 کلید با نقش شما و دسترسی‌تان به پروژه‌ها صادر می‌شود. کلید مالک سازمان نقش ادمین دارد. صفحهٔ تأیید نشان می‌دهد که آیا کلید به مدل‌های درگاه هم دسترسی دارد یا نه.
 
@@ -15,7 +15,11 @@ CLI از روش کد مجوز OAuth با PKCE استفاده می‌کند. بع
 
 ## Claude Desktop {#claude-desktop}
 
-به **Developer → Configure Third-Party Inference…** بروید و **Gateway** را انتخاب کنید. در **Gateway base URL** نشانی `{{api}}` را بگذارید و در **Credential kind**، گزینهٔ **Interactive sign-in** را انتخاب کنید.
+به **Developer → Configure Third-Party Inference…** بروید و **Gateway** را انتخاب کنید. در **Gateway base URL** نشانی `{{api}}` را بگذارید.
+
+اگر با دستور بالا کلید محدود به یک پروژه ساخته‌اید، در **Credential kind** گزینهٔ **Static API key** را انتخاب کنید، کلید را وارد کنید و تغییرات را اعمال کنید.
+
+برای تأیید در مرورگر، در **Credential kind** گزینهٔ **Interactive sign-in** را انتخاب کنید.
 
 Claude Desktop از روش ورود دستگاه در OAuth استفاده می‌کند. یک کد نشان می‌دهد و داشبورد را با همان کد از قبل واردشده باز می‌کند. اگر از شما خواست، [وارد داشبورد شوید](dashboard-sign-in). بعد مطمئن شوید هر دو کد یکی هستند و تأیید کنید. Claude Desktop کلید API را خودکار می‌گیرد. وقتی از Claude Desktop خارج شوید، کلید لغو می‌شود. بعد از انقضا هم ورود جدید را تأیید کنید.
 
