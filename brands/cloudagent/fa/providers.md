@@ -1,15 +1,17 @@
 # ارائه‌دهنده‌ها، به ترتیب نام {#providers-by-name}
 
-## کلید مدل اختصاصی حساب شما {#your-accounts-own-model-key}
+<span id="your-accounts-own-model-key"></span>
+
+## کلید مدل اختصاصی سازمان شما {#your-organizations-own-model-key}
 
 **خاموش است، مگر اینکه یک ادمین پلتفرم آن را روشن کند** (۲۲ نوامبر ۲۰۲۶). آوردن
 کلید خودتان (این بخش و هر بلوک `provider:`) یک کلید روشن و خاموش برای کل
 پلتفرم است: تنظیم `models.byok` (`FOLDRUN_BYOK=1`). در پلتفرم میزبانی‌شده CloudAgent
 این تنظیم خاموش است: هر فراخوانی مدل از طریق
 [مدل‌های CloudAgent](#foldruns-models) انجام می‌شود و با اعتبار اندازه‌گیری و محاسبه می‌شود. جایی که
-خاموش است، **تنظیمات ← مدل‌ها** فرم کلید را نشان نمی‌دهد، `koder account model set`
+خاموش است، **تنظیمات ← مدل‌ها** فرم کلید را نشان نمی‌دهد، `koder organization model set`
 و `use own` رد می‌شوند (`403`)، کلیدی که پیش‌تر ذخیره شده هرگز خوانده نمی‌شود (با
-`koder account model remove` آن را حذف کنید)، و هر استقرار، ذخیره یا فایل AGENTS.md حساب
+`koder organization model remove` آن را حذف کنید)، و هر استقرار، ذخیره یا فایل AGENTS.md سازمان
 که یک `provider:` را نام ببرد با
 [`config/own-model-key`](checks.md#config-own-model-key) رد می‌شود. نصب خودمیزبان
 با این تنظیم خاموش، روی اعتبارنامه خود همان نصب اجرا می‌شود
@@ -17,25 +19,25 @@
 یک ادمین پلتفرم آن‌ها را روشن کرده است، چگونه کار می‌کنند.
 
 ساده‌ترین راه برای آوردن کلید: **تنظیمات ← مدل‌ها**، یا
-`koder account model set <provider> --key <api key>`، یا
-`PUT /v1/team/model`. یک نام از جدول زیر انتخاب کنید (یا `custom`
+`koder organization model set <provider> --key <api key>`، یا
+`PUT /v1/organization/model`. یک نام از جدول زیر انتخاب کنید (یا `custom`
 همراه با یک base URL و یک قالب)، یک **کلید API** وارد کنید، و هر ایجنت در
 هر پروژه روی آن اجرا می‌شود. به بلوک `provider:` نیازی نیست؛ بلوکی که در
-یک ایجنت، یک پروژه یا فایل AGENTS.md حساب نوشته شده باشد، همچنان بر آن مقدم است.
+یک ایجنت، یک پروژه یا فایل AGENTS.md سازمان نوشته شده باشد، همچنان بر آن مقدم است.
 
-کلید در گاوصندوق حساب ذخیره می‌شود، رمزنگاری‌شده با کلید اختصاصی خود حساب،
+کلید در گاوصندوق سازمان ذخیره می‌شود، رمزنگاری‌شده با کلید اختصاصی خود سازمان،
 به صورت `FOLDRUN_MODEL_PROVIDER`، `FOLDRUN_MODEL_API_KEY` و برای یک
 endpoint سفارشی، `FOLDRUN_MODEL_BASE_URL` و `FOLDRUN_MODEL_FORMAT`. داشبورد
 و API فقط چهار نویسه آخر آن را نشان می‌دهند.
 
-**در یک پلتفرم میزبانی‌شده، هر حساب کلید خودش را می‌آورد یا
+**در یک پلتفرم میزبانی‌شده، هر سازمان کلید خودش را می‌آورد یا
 [مدل‌های CloudAgent](#foldruns-models) را انتخاب می‌کند.** اعتبارنامه مدل خود پلتفرم
-برای حساب‌های اپراتور است (`FOLDRUN_PLATFORM_KEY_ACCOUNTS`)؛ ایجنتی در
-هر حساب دیگری که هیچ‌کدام را نداشته باشد، پیش از شروع رد می‌شود (روی اجرا «no model key: …» نوشته می‌شود) و
-داور یک ارزیابی یا «draft with AI» هم همین را می‌گوید. تا وقتی حساب کلیدی نداشته باشد، هر
+برای سازمان‌های اپراتور است (`FOLDRUN_PLATFORM_KEY_ACCOUNTS`)؛ ایجنتی در
+هر سازمان دیگری که هیچ‌کدام را نداشته باشد، پیش از شروع رد می‌شود (روی اجرا «no model key: …» نوشته می‌شود) و
+داور یک ارزیابی یا «draft with AI» هم همین را می‌گوید. تا وقتی سازمان کلیدی نداشته باشد، هر
 صفحه داشبورد این را در یک بنر اعلام می‌کند و **افزودن کلید مدل** نخستین
 مورد [شروع کار](getting-started.md#the-checklist-on-the-dashboard) است.
-یک بلوک `provider:` در فایل AGENTS.md حساب، کلید آن حساب به شمار می‌آید. یک **توکن ورود Claude**
+یک بلوک `provider:` در فایل AGENTS.md سازمان، کلید آن سازمان به شمار می‌آید. یک **توکن ورود Claude**
 (`sk-ant-oat…`، ساخته‌شده با `claude setup-token`) به عنوان کلید مشتری پذیرفته نمی‌شود:
 شرایط Anthropic اجازه نمی‌دهد یک محصول شخص ثالث مشتریانش را روی
 ورودهای claude.ai اجرا کند. از یک کلید API ارائه‌دهنده استفاده کنید.
@@ -45,28 +47,28 @@ endpoint سفارشی، `FOLDRUN_MODEL_BASE_URL` و `FOLDRUN_MODEL_FORMAT`. دا
 
 ## مدل‌های CloudAgent {#foldruns-models}
 
-در پلتفرم میزبانی‌شده خود CloudAgent، یک حساب می‌تواند به جای کلید خودش روی **کلیدهای CloudAgent**
+در پلتفرم میزبانی‌شده خود CloudAgent، یک سازمان می‌تواند به جای کلید خودش روی **کلیدهای CloudAgent**
 اجرا شود: Anthropic، OpenAI، Google Gemini، DeepSeek، Moonshot Kimi، Z.ai GLM،
 Alibaba Qwen، MiniMax یا Xiaomi MiMo، هر بار یکی
-برای کل حساب. به حساب نزد ارائه‌دهنده نیازی نیست؛ توکن‌ها
+برای کل سازمان. به سازمان نزد ارائه‌دهنده نیازی نیست؛ توکن‌ها
 با اعتبار و بر اساس **تعرفه‌های CloudAgent** محاسبه می‌شوند
 ([بودجه‌ها و صورت‌حساب](budgets-and-billing.md#foldruns-models)).
 
 - **انتخاب آن:** **تنظیمات ← مدل‌ها** ← *CloudAgent's models*، ارائه‌دهنده را
-  انتخاب کنید و *Use* را بزنید. یا `koder account model use foldrun --provider openai`،
-  یا `PUT /v1/team/model` با `{ "source": "foldrun", "supply": "openai" }`.
-  انتخاب با یک ادمین است، مانند کلید. `koder account model use own` (یا
+  انتخاب کنید و *Use* را بزنید. یا `koder organization model use foldrun --provider openai`،
+  یا `PUT /v1/organization/model` با `{ "source": "foldrun", "supply": "openai" }`.
+  انتخاب با یک ادمین است، مانند کلید. `koder organization model use own` (یا
   همان صفحه) به حالت قبل برمی‌گردد: کلیدی که ذخیره کرده‌اید تا وقتی روی
   مدل‌های CloudAgent هستید نگه داشته می‌شود، پس بازگشت فقط یک فرمان است.
-  `--if-version <n>` (همان `choiceVersion` که `koder account model --json`
+  `--if-version <n>` (همان `choiceVersion` که `koder organization model --json`
   نشان می‌دهد؛ در درخواست PUT، `ifVersion`) باعث می‌شود اگر کسی پس از خواندن شما
   انتخاب را تغییر داده باشد، هر دو رد شوند (409)، همان‌طور که صفحه تنظیمات عمل می‌کند.
 - **ترتیبی** که مدل یک ایجنت در آن پیدا می‌شود، جز در یک پله، تغییری نکرده است: ابتدا
-  بلوک `provider:` در ایجنت، پروژه یا فایل AGENTS.md حساب؛
-  سپس مدل‌های CloudAgent، اگر انتخاب شده باشند؛ سپس کلید اختصاصی حساب.
+  بلوک `provider:` در ایجنت، پروژه یا فایل AGENTS.md سازمان؛
+  سپس مدل‌های CloudAgent، اگر انتخاب شده باشند؛ سپس کلید اختصاصی سازمان.
 - **اینکه هر خانواده کدام مدل را اجرا می‌کند**، در آنجا نقشه پلتفرم برای آن
   ارائه‌دهنده است (`haiku` کوچک‌ترین، `sonnet` میانی، `opus` و `fable`
-  بزرگ‌ترین مدل آن)، که در همان صفحه و با `koder account model prices` نشان داده می‌شود. در
+  بزرگ‌ترین مدل آن)، که در همان صفحه و با `koder organization model prices` نشان داده می‌شود. در
   Anthropic هر خانواده همان مدل معمول Claude است. شناسه کامل یک مدل فقط وقتی اجرا می‌شود که در تعرفه‌ها آمده
   باشد؛ هر چیزی که در فهرست نباشد، پیش از انجام فراخوانی رد می‌شود.
 - **`effort:` شما در هر ارائه‌دهنده.** محیط اجرای ایجنت با
@@ -90,12 +92,12 @@ Alibaba Qwen، MiniMax یا Xiaomi MiMo، هر بار یکی
   تعرفه‌ها نیست؛ ابزارهای پولی خود ارائه‌دهنده (جستجوی وب، اجرای کد توسط
   ارائه‌دهنده)، سطح‌های سرویس اولویت‌دار، صدا، بیش از یک پاسخ در هر
   فراخوانی؛ سندی که با URL دریافت شود. تصویری که با URL داده شود، با تعداد
-  توکن ثابتی حساب می‌شود. آنچه مجاز است برای هر ارائه‌دهنده فهرست شده است؛ هیچ چیز دیگری عبور نمی‌کند.
-- **سقف روزانه** (به وقت UTC) برای هر حساب، بر حسب مبلغی که می‌پردازید، که در همان صفحه همراه با
+  توکن ثابتی سازمان می‌شود. آنچه مجاز است برای هر ارائه‌دهنده فهرست شده است؛ هیچ چیز دیگری عبور نمی‌کند.
+- **سقف روزانه** (به وقت UTC) برای هر سازمان، بر حسب مبلغی که می‌پردازید، که در همان صفحه همراه با
   مصرف امروز نشان داده می‌شود. فراخوانی‌ای که از آن بگذرد تا روز بعد رد می‌شود؛ برای افزایش آن
   از پشتیبانی بخواهید. فراخوانی‌ها همچنین وقتی موجودی اعتبار به صفر برسد متوقف می‌شوند.
 - **هرگز جایگزینی بی‌صدا در کار نیست.** اگر مدل‌های CloudAgent خاموش شوند،
-  برای حساب شما برداشته شوند، یا ارائه‌دهنده انتخاب‌شده در دسترس نباشد، هر
+  برای سازمان شما برداشته شوند، یا ارائه‌دهنده انتخاب‌شده در دسترس نباشد، هر
   ایجنتی با ذکر دلیل رد می‌شود؛ هرگز به جای آن روی کلید ذخیره‌شده شما یا
   هر چیز دیگری اجرا نمی‌شود.
 - **محل اندازه‌گیری:** هر فراخوانی روی کلیدهای CloudAgent از درگاه مدل
@@ -104,7 +106,7 @@ Alibaba Qwen، MiniMax یا Xiaomi MiMo، هر بار یکی
   داشبورد. کلید هرگز وارد سندباکس نمی‌شود. صفحه اجرا
   *CloudAgent models · OpenAI* را به عنوان اعتبارنامه ایجنت نشان می‌دهد.
 
-در نصب‌های خودمیزبان در دسترس نیست: آنجا حساب کلید خودش را می‌آورد.
+در نصب‌های خودمیزبان در دسترس نیست: آنجا سازمان کلید خودش را می‌آورد.
 
 `provider: { name: … }` به چه چیزی تبدیل می‌شود: جدول زیر همان چیزی است که
 محیط اجرا به آن باور دارد.
@@ -144,16 +146,16 @@ OpenRouter)؛ اگر تلاش کنید، فایل هشدار می‌دهد.
 | `moonshot` | Moonshot Kimi | anthropic | `https://api.moonshot.ai/anthropic` | bearer |  | همان endpoint که `kimi` دارد. |
 | `zai` | z.ai (GLM) | anthropic | `https://api.z.ai/api/anthropic` | bearer |  |  |
 | `minimax` | MiniMax | anthropic | `https://api.minimax.io/anthropic` | bearer |  |  |
-| `qwen` | Alibaba Qwen (Model Studio) | anthropic | `(per plan — set base_url)` | x-api-key |  | base_url به نوع طرح بستگی دارد: پرداخت به‌ازای مصرف `https://<workspace>.<region>.maas.aliyuncs.com/apps/anthropic`؛ Coding Plan `https://coding-intl.dashscope.aliyuncs.com/apps/anthropic`. فقط شناسه‌های مدل خودش، بدون نگاشت؛ `reasoning_effort` ندارد، از thinking استفاده کنید. |
+| `qwen` | Alibaba Qwen (Model Studio) | anthropic | `(per plan — set base_url)` | x-api-key |  | base_url به نوع طرح بستگی دارد: پرداخت به‌ازای مصرف `https://<alibaba-workspace-id>.<region>.maas.aliyuncs.com/apps/anthropic`؛ Coding Plan `https://coding-intl.dashscope.aliyuncs.com/apps/anthropic`. فقط شناسه‌های مدل خودش، بدون نگاشت؛ `reasoning_effort` ندارد، از thinking استفاده کنید. |
 | `fireworks` | Fireworks AI | anthropic | `https://api.fireworks.ai/inference` | bearer |  | ابزار سمت سرور ندارد؛ thinking تطبیقی ندارد. |
 | `deepinfra` | DeepInfra | anthropic | `https://api.deepinfra.com/anthropic` | bearer |  |  |
 | `sambanova` | SambaNova | anthropic | `https://api.sambanova.ai` | x-api-key |  | ابزار سمت سرور ندارد، فقط تصویر base64. |
 | `vercel` | Vercel AI Gateway | anthropic | `https://ai-gateway.vercel.sh` | bearer |  | شناسه‌های مدل فضای نام دارند، برای مثال openai/gpt-5. |
-| `litellm` | LiteLLM (مال شما) | anthropic | `(per account — set base_url)` | x-api-key |  | base_url همان پراکسی شماست، برای مثال http://litellm.internal:4000. یک endpoint از نوع Anthropic ارائه می‌دهد و با هر چیزی که پشت آن باشد صحبت می‌کند. |
-| `cloudflare-gateway` | Cloudflare AI Gateway | anthropic | `(per account — set base_url)` | x-api-key |  | base_url برابر https://gateway.ai.cloudflare.com/v1/<account>/<gateway>/anthropic است: یک مسیر عبوری به Anthropic همراه با ثبت لاگ؛ برای مدل‌های خود Cloudflare از name: cloudflare استفاده کنید. |
+| `litellm` | LiteLLM (مال شما) | anthropic | `(set base_url for your organization)` | x-api-key |  | base_url همان پراکسی شماست، برای مثال http://litellm.internal:4000. یک endpoint از نوع Anthropic ارائه می‌دهد و با هر چیزی که پشت آن باشد صحبت می‌کند. |
+| `cloudflare-gateway` | Cloudflare AI Gateway | anthropic | `(set base_url for your organization)` | x-api-key |  | base_url برابر https://gateway.ai.cloudflare.com/v1/<account-id>/<gateway>/anthropic است: یک مسیر عبوری به Anthropic همراه با ثبت لاگ؛ برای مدل‌های خود Cloudflare از name: cloudflare استفاده کنید. |
 | `ollama` | Ollama (محلی) | anthropic | `http://localhost:11434` | x-api-key |  | نسخه v0.14 به بعد (ژانویه ۲۰۲۶). `tool_choice` و `cache_control` را نادیده می‌گیرد؛ بودجه‌های thinking را می‌پذیرد ولی اعمال نمی‌کند؛ فقط تصویر base64. هر مقداری برای کلید پذیرفته می‌شود. |
 | `lmstudio` | LM Studio (محلی) | anthropic | `http://localhost:1234` | x-api-key |  |  |
-| `vllm` | vLLM (مال شما) | anthropic | `(per account — set base_url)` | bearer |  | base_url سرور شماست (پیش‌فرض :8000). آن را با `--enable-auto-tool-choice` و یک `--tool-call-parser` راه‌اندازی کنید، وگرنه هیچ حلقه ابزاری بسته نمی‌شود. |
+| `vllm` | vLLM (مال شما) | anthropic | `(set base_url for your organization)` | bearer |  | base_url سرور شماست (پیش‌فرض :8000). آن را با `--enable-auto-tool-choice` و یک `--tool-call-parser` راه‌اندازی کنید، وگرنه هیچ حلقه ابزاری بسته نمی‌شود. |
 | `openai` | OpenAI | responses | `https://api.openai.com/v1` | bearer | بله | از ۳ نوامبر ۲۰۲۶ به‌طور پیش‌فرض Responses API: مدل‌های GPT-6 Astra و GPT-6.1 Sol فقط آنجا ابزار فراخوانی می‌کنند و GPT-6 Luna روی Chat Completions فقط با استدلال خاموش. فایل‌های PDF به صورت فایل ورودی منتقل می‌شوند و `reasoning.effort` بومی است؛ هر نوبت همچنان کل گفتگو را با خود می‌برد (`store: false`). `format: openai` یعنی Chat Completions، برای یک مدل قدیمی‌تر یا پراکسی‌ای که فقط آن را می‌فهمد. |
 | `gemini` | Google Gemini | openai | `https://generativelanguage.googleapis.com/v1beta/openai` | bearer |  | مسیر سازگار با OpenAI از Google. پارامترهای ناشناخته بی‌صدا نادیده گرفته می‌شوند؛ در جدیدترین مدل‌ها استدلال را نمی‌توان خاموش کرد. |
 | `xai` | xAI Grok | openai | `https://api.x.ai/v1` | bearer |  | `max_completion_tokens` و `reasoning_effort` را می‌فرستد. |
@@ -162,7 +164,7 @@ OpenRouter)؛ اگر تلاش کنید، فایل هشدار می‌دهد.
 | `together` | Together AI | openai | `https://api.together.ai/v1` | bearer |  |  |
 | `cerebras` | Cerebras | openai | `https://api.cerebras.ai/v1` | bearer |  | `max_completion_tokens` و `reasoning_effort` را می‌فرستد. |
 | `huggingface` | Hugging Face | openai | `https://router.huggingface.co/v1` | bearer |  | مسیریاب Inference Providers؛ شناسه‌های مدل همان شناسه‌های Hub هستند، برای مثال meta-llama/Llama-3.3-70B-Instruct. |
-| `cloudflare` | Cloudflare Workers AI | openai | `(per account — set base_url)` | bearer |  | base_url برابر https://api.cloudflare.com/client/v4/accounts/<account>/ai/v1 است |
+| `cloudflare` | Cloudflare Workers AI | openai | `(set base_url for your organization)` | bearer |  | base_url برابر https://api.cloudflare.com/client/v4/accounts/<account-id>/ai/v1 است |
 | `nebius` | Nebius Token Factory | openai | `https://api.tokenfactory.nebius.com/v1` | bearer |  |  |
 | `novita` | Novita | openai | `https://api.novita.ai/openai` | bearer |  | یک مسیر به شکل Anthropic هم در `https://api.novita.ai/anthropic` دارد؛ برای دور زدن مترجم آن را با `format: anthropic` صریح بنویسید (شکل هدر تأیید نشده است). |
 | `hyperbolic` | Hyperbolic | openai | `https://api.hyperbolic.xyz/v1` | bearer |  |  |
@@ -200,7 +202,7 @@ openai/gpt-4o-mini` یک حلقه ابزار استریم‌شده را بست: 
 (`name: openai`، `format: responses`، بدون `base_url`):
 `gpt-4o-mini` حلقه را با ۰٫۰۰۵۹ دلار و `gpt-5-mini` با ۰٫۰۳۱۱ دلار بست.
 endpoint اصلی دو چیز را نشان داد که درگاه پنهان کرده بود: `safety_identifier`
-حداکثر ۶۴ نویسه است، پس یک شناسه tenant طولانی اکنون به صورت هش فرستاده می‌شود؛ و
+حداکثر ۶۴ نویسه است، پس یک شناسه organization طولانی اکنون به صورت هش فرستاده می‌شود؛ و
 مدلی که استدلال نمی‌کند (`gpt-4*`، `gpt-3*`، `chatgpt-*`، `gpt-5-chat-*`)
 `reasoning.effort` را کاملاً رد می‌کند؛ مترجم این تنظیم را برای
 آن خانواده‌ها در هر دو مسیر کنار می‌گذارد و این را در خط حذف‌ها اعلام می‌کند. هر شناسه دیگری
@@ -336,8 +338,8 @@ CloudAgent گفتار را رونویسی می‌کند و متن روی صفح�
 و پلتفرم پیش‌تر این را همان‌طور که شما می‌فهمیدید می‌فهمید: با شکست یک میز کار در
 ساعت پنج صبح.
 
-روزی یک بار، از هر بلوک ارائه‌دهنده‌ای که فایل‌های این حساب واقعاً از آن استفاده می‌کنند (بلوک
-حساب، هر پروژه و هر ایجنت)، یک سؤال حداقلی پرسیده می‌شود:
+روزی یک بار، از هر بلوک ارائه‌دهنده‌ای که فایل‌های این سازمان واقعاً از آن استفاده می‌کنند (بلوک
+سازمان، هر پروژه و هر ایجنت)، یک سؤال حداقلی پرسیده می‌شود:
 یک درخواست، یک توکن خروجی، به همان endpoint که یک اجرا استفاده می‌کند، با
 همان کلیدی که یک اجرا می‌فرستد. هزینه آن کسری از یک سنت است و یک سال آن
 کمتر از یک اجرای معمولی هزینه دارد. بلوک‌هایی که endpoint و کلید مشترک دارند
@@ -359,9 +361,9 @@ endpoint هنوز کلید شما را می‌پذیرد، که سؤالی در�
 
 فقط ارائه‌دهنده‌ای که تازه خراب شده گزارش می‌شود. کلیدی که دیروز از کار افتاده بود و
 امروز هم از کار افتاده، خبر تازه‌ای نیست، و هشداری که هر صبح می‌رسد، هشداری است
-که مردم فیلترش می‌کنند. `GET /v1/team/providers` آخرین بررسی و
+که مردم فیلترش می‌کنند. `GET /v1/organization/providers` آخرین بررسی و
 آنچه بررسی خواهد شد را نشان می‌دهد؛ `POST` یک بررسی را فوراً انجام می‌دهد، برای دقیقه پس از جایگزین کردن
-یک کلید. در ترمینال، `koder account providers` همان جدول را چاپ می‌کند
+یک کلید. در ترمینال، `koder organization providers` همان جدول را چاپ می‌کند
 (✓، ✗ همراه با نتیجه، یا · برای هرگز بررسی‌نشده) و `--check` یک بررسی را فوراً انجام می‌دهد؛
 کلید از کار افتاده کد خروج غیرصفر می‌دهد، پس یک اسکریپت استقرار می‌تواند از ادامه کار خودداری کند.
 در داشبورد، **تنظیمات ← مدل‌ها** همین بررسی را برای هر
@@ -395,7 +397,7 @@ supply is configured
 ```
 
 زمان‌های بازنشانی به منطقه زمانی خود ایجنت گفته می‌شوند، که با زنجیره معمول
-(agent → flow → project → account → `FOLDRUN_TIMEZONE` → UTC) تعیین می‌شود، پس
+(agent → flow → project → organization → `FOLDRUN_TIMEZONE` → UTC) تعیین می‌شود، پس
 به اجرایی که در سیدنی زمان‌بندی شده، زمان بازگشت سهمیه‌اش به وقت UTC گفته نمی‌شود.
 
 این خط درباره سه چیز دقت می‌کند:

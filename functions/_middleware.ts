@@ -31,7 +31,18 @@ type Context = { request: Request; next: () => Promise<Response> };
 export const onRequest = async ({ request, next }: Context): Promise<Response> => {
   const url = new URL(request.url);
   const canonical = ALIASES[url.hostname];
-  if (canonical === "docs.cloudagent.ir" && request.headers.get(EDGE_HEADER) === "1") return next();
+  const edge = canonical === "docs.cloudagent.ir" && request.headers.get(EDGE_HEADER) === "1";
+  const renamed = /^(\/en)?\/(team-and-access|workspaces)\/?$/.exec(url.pathname);
+  if (renamed) {
+    const slug = renamed[2] === "team-and-access" ? "organization-and-access" : "projects";
+    url.pathname = `${renamed[1] ?? ""}/${slug}/`;
+    if (canonical) {
+      url.hostname = canonical;
+      url.protocol = "https:";
+    }
+    return Response.redirect(url.toString(), 301);
+  }
+  if (edge) return next();
   if (canonical) {
     url.hostname = canonical;
     url.protocol = "https:";

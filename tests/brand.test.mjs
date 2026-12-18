@@ -96,3 +96,22 @@ test("highlighting can split either a protocol token or a brand name", () => {
   assert.deepEqual(findings(`"foldrun.runs.${split}v1"`), []);
   assert.deepEqual(findings(`"fold${split}run"`).map(([token]) => token), ["foldrun"]);
 });
+
+
+test("old project and organization docs redirect on both brands", async () => {
+  const { onRequest } = await import("../functions/_middleware.ts");
+  const cases = [
+    ["https://docs.foldrun.io/workspaces/?from=guide", "https://docs.foldrun.io/projects/?from=guide"],
+    ["https://docs.cloudagent.ir/team-and-access", "https://docs.cloudagent.ir/organization-and-access/"],
+    ["https://cloudagent-docs.pages.dev/en/workspaces/", "https://docs.cloudagent.ir/en/projects/"],
+    ["https://cloudagent-docs.pages.dev/en/team-and-access/", "https://docs.cloudagent.ir/en/organization-and-access/"],
+  ];
+  for (const [old, expected] of cases) {
+    const response = await onRequest({
+      request: new Request(old, { headers: { "x-cloudagent-edge": "1" } }),
+      next: () => { assert.fail("renamed docs must redirect"); },
+    });
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get("location"), expected);
+  }
+});

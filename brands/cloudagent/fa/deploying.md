@@ -10,14 +10,14 @@
 ```sh
 koder login                              # once per machine: approve in the browser
 koder check                              # first, always — it costs nothing
-koder deploy                             # this folder → the workspace named after it
+koder deploy                             # this folder → the project named after it
 koder deploy --to leads --commit $(git rev-parse HEAD)
 ```
 
 در CI مرورگری وجود ندارد: `KODER_URL` و `KODER_TOKEN` را تنظیم کنید (کلیدی از
 صفحه کلیدهای API، یا با `koder keys create`) تا همان دستورها اجرا شوند. کلید
 CI باید فقط به همان یک پروژه‌ای که مستقر می‌کند دسترسی داشته باشد:
-`koder keys create ci --workspaces leads`.
+`koder keys create ci --projects leads`.
 
 `--commit` ثبت می‌کند فایل‌ها از کدام commit مخزن خودتان آمده‌اند؛
 صفحه پروژه و بخش «نسخه‌ها»ی آن را نشان می‌دهند.

@@ -55,9 +55,9 @@ export const GROUPS: DocGroup[] = [
   {
     title: "The format",
     blurb:
-      "Every field, on every kind of file. What a workspace, an agent, a flow, a " +
+      "Every field, on every kind of file. What a project, an agent, a flow, a " +
       "tool and an eval accept, and what each one does.",
-    slugs: ["workspaces", "four-jobs", "agents", "flows", "tools", "hooks", "knowledge-and-memory"],
+    slugs: ["projects", "four-jobs", "agents", "flows", "tools", "hooks", "knowledge-and-memory"],
   },
   {
     title: "Quality",
@@ -74,9 +74,9 @@ export const GROUPS: DocGroup[] = [
     slugs: ["scheduling", "runs", "harness", "budgets-and-billing", "storage-and-sharing", "extract", "notifications", "secrets", "oauth", "network", "a2a", "doors"],
   },
   {
-    title: "Your account",
-    blurb: "People, roles, keys, getting a workspace onto the platform, and getting it back.",
-    slugs: ["team-and-access", "dashboard-sign-in", "sign-in", "repositories", "deploying", "providers", "backups-and-restore", "feature-flags"],
+    title: "Your Organization",
+    blurb: "People, roles, keys, getting a project onto the platform, and getting it back.",
+    slugs: ["organization-and-access", "dashboard-sign-in", "sign-in", "repositories", "deploying", "providers", "backups-and-restore", "feature-flags"],
   },
   {
     title: "Operating it",

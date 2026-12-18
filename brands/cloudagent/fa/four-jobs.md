@@ -63,7 +63,7 @@ evaluation:
   یک فلو و `AGENTS.md` خوانده می‌شوند. در دانش، حافظه، مهارت‌ها و هر
   سند دیگری، `governance:` و بقیه کلمات خود آن سند هستند
   و همان‌طور که نوشته شده‌اند باقی می‌مانند.
-- **ترتیب ارث‌بری تغییر نکرده است.** `AGENTS.md` حساب، سپس
+- **ترتیب ارث‌بری تغییر نکرده است.** `AGENTS.md` سازمان، سپس
   فایل پروژه، سپس ایجنت، سپس خط فلوی آن: یک بلوک در یک سطح و یک کلید ساده
   در سطح دیگر دقیقاً مانند دو کلید ساده با هم ترکیب می‌شوند.
 
@@ -73,23 +73,23 @@ evaluation:
 برای همه ارزیاب‌های پروژه است: بررسی‌های `judge:` هر ارزیابی و
 هر `verify: judge:` روی خط‌های فلو. ارزیابی‌ای که `model:` خودش را تعیین کند آن را
 نگه می‌دارد. اگر تنظیم نشود، ارزیاب‌ها روی سطح سریع اجرا می‌شوند. فیلد به فیلد، مقدار پروژه برنده است:
-پروژه‌ای که فقط `effort` را تنظیم کند، `model` حساب را نگه می‌دارد.
+پروژه‌ای که فقط `effort` را تنظیم کند، `model` سازمان را نگه می‌دارد.
 
 ## هر وظیفه کجا نمایش داده می‌شود {#where-each-job-shows}
 
 | وظیفه | در داشبورد | در CLI |
 |---|---|---|
-| حاکمیت | Settings → Policies → Governance: مالک، بودجه، قواعد استقرار، توقف موقت، تیم، API | `koder jobs`، `koder account set governance.<field>` |
+| حاکمیت | Settings → Policies → Governance: مالک، بودجه، قواعد استقرار، توقف موقت، سازمان، API | `koder jobs`، `koder organization set governance.<field>` |
 | محافظ | Settings → Policies → Guardrail: اعمال محدودیت شبکه؛ صفحه هر ایجنت | `koder check --security`، `koder agent network` |
-| مشاهده‌پذیری | Settings → Policies → Observability: اعلان، هشدارها، telemetry؛ Observe، Issues | `koder issues`، `koder account telemetry` |
-| ارزیابی | Settings → Policies → Evaluation: ارزیاب؛ صفحه Evals | `koder eval --to <workspace>` |
+| مشاهده‌پذیری | Settings → Policies → Observability: اعلان، هشدارها، telemetry؛ Observe، Issues | `koder issues`، `koder organization telemetry` |
+| ارزیابی | Settings → Policies → Evaluation: ارزیاب؛ صفحه Evals | `koder eval --to <project>` |
 
-`koder jobs` هر چهار وظیفه را چاپ می‌کند؛ با `--to <workspace>`، مقدار هر فیلد
-در آن پروژه، مقدار حساب، و نحوه ترکیب این دو را نشان می‌دهد. همه آن‌ها صرفاً
+`koder jobs` هر چهار وظیفه را چاپ می‌کند؛ با `--to <project>`، مقدار هر فیلد
+در آن پروژه، مقدار سازمان، و نحوه ترکیب این دو را نشان می‌دهد. همه آن‌ها صرفاً
 جایگزین یکدیگر نمی‌شوند: `network_enforce` وقتی هر کدام آن را روشن کند روشن است، `budget` یک پروژه
-و حساب هر دو اعمال می‌شوند، `hooks` از هر دو اجرا می‌شوند، `network`
+و سازمان هر دو اعمال می‌شوند، `hooks` از هر دو اجرا می‌شوند، `network`
 سطح خود را از نزدیک‌ترین تنظیم و سایت‌هایش را از همه سطوح می‌گیرد، `limits` کلید به کلید ادغام می‌شوند، `judge`
-فیلد به فیلد، و `priority` و `concurrency` فقط از حساب
+فیلد به فیلد، و `priority` و `concurrency` فقط از سازمان
 خوانده می‌شوند. برای بقیه (`owner`، `notify`، `alerts`، `telemetry` و موارد دیگر)
-مقدار پروژه به‌طور کامل جایگزین مقدار حساب می‌شود. فیلدهایی که CLI نمی‌تواند تنظیم کند (`limits`،
+مقدار پروژه به‌طور کامل جایگزین مقدار سازمان می‌شود. فیلدهایی که CLI نمی‌تواند تنظیم کند (`limits`،
 `network`، `hooks`، `capture`، …) در `AGENTS.md` نوشته می‌شوند.
