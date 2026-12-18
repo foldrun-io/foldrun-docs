@@ -181,3 +181,24 @@ test("both check references explain when incomplete inventories skip missing-pat
     assert.match(docs.split("### paths/missing")[1].split("\n### ")[0], coverage, file);
   }
 });
+
+test("OAuth setup in both guides covers saved apps, permissions, callback registration and sender constraints", () => {
+  for (const base of ["..", "../brands/cloudagent/fa"]) {
+    const oauth = fs.readFileSync(path.join(here, base, "oauth.md"), "utf8");
+    const cli = oauth.match(/^.*http:\/\/localhost:8642\/callback.*$/m)?.[0] ?? "";
+    assert.match(cli, /connect DRIVE_TOKEN --provider google/);
+    assert.match(cli, /--port/);
+    assert.match(cli, /--new-client/);
+    assert.match(cli, /--client <saved-app>/);
+    assert.match(cli, /hosted callback|نشانی بازگشت میزبانی‌شده/);
+    assert.match(cli, /new app|برنامهٔ جدید/);
+    assert.match(oauth, /saved app|برنامهٔ ذخیره‌شده/i);
+    assert.match(oauth, /organization-wide permission to write secrets|مجوز نوشتن رازها در سطح سازمان/);
+    const tools = fs.readFileSync(path.join(here, base, "tools.md"), "utf8");
+    const recipe = tools.split("Authorization: Bearer ${SERVICE_TOKEN}")[1].split("\n## ")[0];
+    assert.match(recipe, /DPoP/);
+    assert.match(recipe, /gRPC/);
+    assert.match(recipe, /HTTP\/1\.1/);
+    assert.match(tools, /80\.0\.0[\s\S]{0,110}Streamable HTTP/);
+  }
+});
