@@ -40,8 +40,9 @@ project have the same two sections:
 **Add MCP server** and **Add API** save a tool for one project or for the
 entire organization. Organization tools appear once in the organization's
 list. For MCP, enter a sandbox command with pinned package versions or a
-remote URL. For a remote server that needs OAuth, select **OAuth**
-and choose an existing vault credential or connect to the provider.
+remote URL. For a remote server that needs OAuth, set **Sign-in** to
+**OAuth connection** and choose an existing vault connection or select
+**Connect a new one…**. See [Connect a service](oauth#connect-a-service).
 
 In **Organization → Out → Event subscriptions**, enter an HTTPS receiver
 and pick the events to send. Leave **Projects** empty to receive events
