@@ -484,6 +484,31 @@ come from the same list (agents, AGENTS.md, flows and the rules on their lines,
 tools, skills, evals and hooks, library copies included), so what the editor
 suggests and what `check` and the flow parser accept cannot drift apart.
 
+The editor completes real files and folders one level at a time, including
+uploaded files under `storage/`. Type a path in `inputs:`, `preview:`,
+`schema:`, `verify: file:`, or after `rows of` in `each:` and `when:`.
+In a command on a `run:` line or in agent instructions, start with `project/`
+or the older `workspace/` prefix. Hook editors and forms offer current
+events and callable tool names. `foldrun project vocabulary --json` lists
+the project's names and paths.
+
+### paths/missing
+
+*warn.* A literal project or storage path could not be found. The warning
+can suggest a nearby existing path. For a file created during a run, check
+that its producer runs before the step that needs it.
+
+Local and deployed checks run this rule only with a complete path inventory.
+They skip it if the inventory reaches its limit or a directory or storage index
+cannot be read. In that case, a clean check gives no confirmation that the
+referenced paths exist.
+
+### hook/renamed-event
+
+*warn.* A hook's `on:` uses an older event name, such as `tool.call`.
+Use the replacement shown in the warning, such as `tool.before`.
+Existing hooks still run on the renamed event.
+
 ### config/removed-field
 
 An agent's old `size:` or `resources:` is an error. Replace the old

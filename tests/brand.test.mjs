@@ -132,3 +132,20 @@ test("old project and organization docs redirect on both brands", async () => {
     assert.equal(response.headers.get("location"), expected);
   }
 });
+
+test("the Persian PATCH reference lists skills among its accepted list keys", () => {
+  const api = fs.readFileSync(new URL("../brands/cloudagent/fa/api.md", import.meta.url), "utf8");
+  const row = api.split("\n").find(line => line.startsWith("| `/v1/projects/<ws>/agents/<agent>` | PATCH |"));
+  assert.match(row ?? "", /`key` یکی از `subagents`، `agents`، `tools` یا `skills` است/);
+  assert.match(row ?? "", /`skills: \[\]`/);
+});
+
+test("both check references explain when incomplete inventories skip missing-path checks", () => {
+  for (const [file, coverage] of [
+    ["checks.md", /complete path inventory[\s\S]*?reaches its limit[\s\S]*?cannot be read/],
+    ["brands/cloudagent/fa/checks.md", /فهرست کامل مسیرها[\s\S]*?به سقف خود برسد[\s\S]*?ممکن نباشد/],
+  ]) {
+    const docs = fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+    assert.match(docs.split("### paths/missing")[1].split("\n### ")[0], coverage, file);
+  }
+});
