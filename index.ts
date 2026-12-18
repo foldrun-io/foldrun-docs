@@ -24,6 +24,11 @@ export { customerDocs, withoutBrandMarks } from "./customer-docs.mjs";
 
 export const docsDir = () => {
   if (process.env.FOLDRUN_DOCS_DIR) return process.env.FOLDRUN_DOCS_DIR;
+  // Run inside the docs repo itself (a worktree, the pre-push check's copy of
+  // the pushed commit): its own pages, never the sibling checkout's. Reading
+  // ../foldrun-docs there made every new page's links "land nowhere" until main
+  // had the page (18 Dec 2026, dashboard-sign-in).
+  if (fs.existsSync(path.join(process.cwd(), "index.ts")) && fs.existsSync(path.join(process.cwd(), "getting-started.md"))) return process.cwd();
   const sibling = path.join(process.cwd(), "..", "foldrun-docs");
   if (fs.existsSync(path.join(sibling, "index.ts"))) return sibling;
   // The docs site builds from inside this repo, and on Cloudflare Pages the
@@ -71,7 +76,7 @@ export const GROUPS: DocGroup[] = [
   {
     title: "Your account",
     blurb: "People, roles, keys, getting a workspace onto the platform, and getting it back.",
-    slugs: ["team-and-access", "sign-in", "repositories", "deploying", "providers", "backups-and-restore", "feature-flags"],
+    slugs: ["team-and-access", "dashboard-sign-in", "sign-in", "repositories", "deploying", "providers", "backups-and-restore", "feature-flags"],
   },
   {
     title: "Operating it",
