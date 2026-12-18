@@ -145,7 +145,7 @@ The routes are `GET /v1/projects/<ws>/export` and
 
 ### Move a project
 
-In **Project Settings → General → Move project**, choose an organization you
+In **Project Settings → General**, the **Move project** card: choose an organization you
 administer and select **Preview move** to check impact, blockers and capacity.
 When offers are enabled, select **Send offer**. You can also enter the exact
 organization ID or the verified email of its owner. If the owner has several
