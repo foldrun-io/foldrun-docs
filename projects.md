@@ -99,7 +99,7 @@ other.
 Agent import works inside one organization. To move a desk to another organization or
 installation — or to hand someone a flow — export it as a `.zip`:
 
-- **A project:** Settings → **Export and import** → **Export project**.
+- **A project:** Settings → General → **Export and import** → **Export project**.
 - **A flow:** **Export** on its card on the Flows page. The package holds the
   flow, every flow it runs in place (`[[flow:…]]`), every agent those flows name (with
   `on-fail:`, `delegate:` and the colleagues those agents consult or delegate to),
@@ -254,7 +254,7 @@ to the next level with one line in the trace rather than failing the agent.
 
 When something is going wrong — an agent posting what it should not, a
 loop spending money — pause the project, or the whole organization, from its
-Settings → Policies → Pause runs, `foldrun project pause` / `foldrun organization pause`, or
+Project Settings → Policies → Pause runs, Organization Settings → Defaults & policies → Pause runs, `foldrun project pause` / `foldrun organization pause`, or
 the API (`POST /v1/projects/<ws>/pause`, `POST /v1/organization/pause`).
 
 While paused, nothing new starts: a schedule's fire, a webhook delivery, a

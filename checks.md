@@ -105,7 +105,7 @@ findings, `deploy_block:` in `AGENTS.md` controls which ones stop a deploy.
 | `security` | any security finding: `secret/*`, `content/*`, `security/*`, `supply-chain/*`, and `flow/outward-ungated` (an agent that acts outside with no check or approval) |
 
 Set it in the organization's `AGENTS.md` for every project, or in one
-project's `AGENTS.md`, which wins. Settings → Policies → Governance → **Refuse a
+project's `AGENTS.md`, which wins. Settings → Defaults & policies → Governance → **Refuse a
 deploy on**, or `foldrun organization set deploy_block secrets`. A refused
 deploy names each finding and its rule. A `foldrun-ignore` with a reason
 (below) can accept a security finding.
