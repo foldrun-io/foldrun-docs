@@ -148,8 +148,8 @@ The routes renamed on `2026-12-24` still answer at their old paths for 30 days:
 `/v1/hooks`, `/v1/knowledge`, `/v1/memory`) as `/v1/organization/<kind>`, and
 `/v1/cli/team` as `/v1/cli/organization`. Only an operation that existed
 answers. The new route signs the call in and checks its scopes, so a key
-reaches exactly what it reaches on the new path. A call that sends no
-`Foldrun-Version` and has no pin gets the shapes of `2026-12-14`, what these
+reaches exactly what it reaches on the new path. A call that names no
+API version and has no pin gets the shapes of `2026-12-14`, what these
 paths answered before the rename.
 
 Every answer carries `Deprecation`, `Sunset` and
