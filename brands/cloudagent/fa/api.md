@@ -348,8 +348,8 @@ requirement نیستند)، هر کدام با `state` همان buildی که
 | `/v1/projects/<ws>/move/targets` | GET | فهرست سازمان‌هایی که کاربر در آن‌ها ادمین یا مالک است. برای جست‌وجو از `q` استفاده کنید |
 | `/v1/projects/<ws>/move` | POST | پیش‌نمایش با `{ to: { organizationId }, preview: true }` و پاسخ ۲۰۰ شامل `impact, blockers, capacity`. برای ارسال به شناسهٔ سازمان یا ایمیل مالک، `{ to: { organizationId } }` یا `{ to: { ownerEmail } }` را بفرستید. پاسخ عمومی ۲۰۲، `{ id, status: "requested", expiresAt }` و هدر `Location` است |
 | `/v1/organization/project-moves` | GET | از `direction=incoming` یا `direction=outgoing` استفاده کنید. فهرست پیشنهادهای دریافتی یا ارسالی با `{ moves, nextCursor }`. برای صفحهٔ بعد `cursor` بفرستید |
-| `/v1/organization/project-moves/<id>` | GET | رسید و خلاصهٔ بررسی برای سازمان فعلی. پس از حذف پروژهٔ مبدأ هم قابل خواندن است |
-| `/v1/organization/project-moves/<id>/decision` | POST | مقصد: `accept`، `decline` یا `propose_name` (با `projectName`). مبدأ: `cancel` یا `confirm_name`. برای پذیرش و تأیید نام، `reviewVersion` فعلی را بفرستید. پذیرش به ورود تازه از مرورگر نیاز دارد و `202 { id, status: "accepted" }` برمی‌گرداند |
+| `/v1/organization/project-moves/<id>` | GET | رسید و خلاصهٔ بررسی برای سازمان فعلی. در زمان اجرا ممکن است شامل `phase`، `failure` و برای مقصد `checklist` باشد. پس از حذف پروژهٔ مبدأ هم قابل خواندن است |
+| `/v1/organization/project-moves/<id>/decision` | POST | مقصد: `accept`، `decline` یا `propose_name` (با `projectName`). مبدأ: `cancel` یا `confirm_name`. برای پذیرش و تأیید نام، `reviewVersion` فعلی را بفرستید. پذیرش به ورود تازه از مرورگر نیاز دارد. درخواست پذیرش به‌تنهایی رضایتِ قابل لغو را ثبت می‌کند و `accepted` برمی‌گرداند. برای آغاز انتقال، وقتی اجرا فعال است، `execute: true` را در همان درخواست اولِ `accept` بفرستید. فقط پس از دریافت `202 { id, status: "moving" }` رسید را تا وضعیت `moved` یا `failed` پیگیری کنید |
 
 عملیات پیشنهاد به نسخهٔ `2026-12-28` یا جدیدتر و دسترسی مالک یا ادمین به
 همهٔ پروژه‌ها نیاز دارد. برای ارسال یا تصمیم از `Idempotency-Key` استفاده
