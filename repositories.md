@@ -1,6 +1,6 @@
 # Repositories
 
-Organization Git requires Postgres for the main ref, jobs and audit. A single server can store versioned bundles on disk. An S3 install uses a separate versioned bucket named after the files bucket with `-git` appended. Keep noncurrent versions in that bucket while Postgres can reference them.
+Organization Git is off until the operator turns on `git.enabled` ([Environment](environment)); while it is off, clone, push, land, built-in push deploys and the clone URL answer 404. Organization Git requires Postgres for the main ref, jobs and audit. A single server can store versioned bundles on disk. An S3 install uses a separate versioned bucket named after the files bucket with `-git` appended. Keep noncurrent versions in that bucket while Postgres can reference them.
 
 
 Each Organization has a Git repository on the platform. Open **Organization settings → Git** for the clone URL, clone command and bundle size. In **Project settings → Repository**, see which repository supplies that Project.
