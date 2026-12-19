@@ -101,6 +101,7 @@ setting and never editable from a web page.
 | `brand.cloudagent_site_url` | `FOLDRUN_CLOUDAGENT_SITE_URL` | none | CloudAgent's own site (`https://cloudagent.ir`): its CLI installer is `curl -fsSL <site>/install.sh \| bash` on CloudAgent's pages. Empty: the npm line. https only. Owners only. Asks for a reason. |
 | `brand.cloudagent_docs_url` | `FOLDRUN_CLOUDAGENT_DOCS_URL` | none | CloudAgent's docs site (Persian at its root, English under `/en/`): every docs link on a CloudAgent page and in a CloudAgent organization's mail. Empty: the dashboard's own docs pages, never foldrun's site. https only. Owners only. Asks for a reason. |
 | `brand.cloudagent_support_url` | `FOLDRUN_CLOUDAGENT_SUPPORT_URL` | none | Where CloudAgent's pages send a person for help (`https://cloudagent.ir/contact`). Empty: the platform's support address. https only. Owners only. Asks for a reason. |
+| `git.enabled` | `FOLDRUN_GIT_ENABLED` | false | Enable the built-in Organization Git repository. |
 | `git.repo_bytes` | `FOLDRUN_GIT_REPO_BYTES` | 52428800 | Maximum size of an Organization repository bundle in bytes. |
 | `git.push_bytes` | `FOLDRUN_GIT_PUSH_BYTES` | 16777216 | Maximum decoded Git request size in bytes. |
 | `git.request_ms` | `FOLDRUN_GIT_REQUEST_MS` | 120000 | Maximum duration of a Git request in milliseconds. |
