@@ -84,6 +84,7 @@ setting and never editable from a web page.
 | `runner.browser_wait_sec` | `FOLDRUN_RUNNER_BROWSER_WAIT_SEC` | `300` | Total paid seconds per step for browser help, including acquisition, driving and retries. A browser question starts the clock when asked. Renewing does not restart it. Shorter remaining ask, hook, funding and run limits apply. |
 | `runner.cpus` | `FOLDRUN_RUNNER_CPUS` | `2` | A default-size agent's cores: its limit and its billing weight. Owners only. |
 | `runner.memory` | `FOLDRUN_RUNNER_MEMORY` | `2g` | A default-size agent's memory, e.g. 6Gi: a hard ceiling and a billing weight. Owners only. |
+| `runner.memory_browse` | `FOLDRUN_RUNNER_MEMORY_BROWSE` | `2Gi` | Minimum default memory for steps that can browse with the gallery `web` tool. Explicit `compute` memory takes precedence. Memory caps still apply. Owners only. |
 | `runner.cpus_small` | `FOLDRUN_RUNNER_CPUS_SMALL` | `1` | size: small — cores. Owners only. |
 | `runner.memory_small` | `FOLDRUN_RUNNER_MEMORY_SMALL` | `1Gi` | size: small — memory, e.g. 1Gi. Owners only. |
 | `runner.cpus_heavy` | `FOLDRUN_RUNNER_CPUS_HEAVY` | `4` | size: heavy — cores. Owners only. |
