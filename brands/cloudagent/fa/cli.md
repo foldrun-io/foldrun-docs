@@ -282,12 +282,12 @@ claude.ai یا Claude Code وارد شده است بارگذاری نمی‌کن
 ورودی `koder report <run-id> live --control` را از لوله به stdin بدهید. پیش از `take` هشدار و هزینه را در stderr بخوانید. در stdout هر خط یک رکورد `status`، `frame` یا `ack` است. پس از گرفتن کنترل، مقادیر `pageEpoch` و `frameId` تصویر تازه را جایگزین کنید. پیش از ادامه منتظر `applied` بمانید.
 
 ```text
-{"type":"take"}
-{"type":"input","pageEpoch":3,"frameId":"f","events":[{"type":"key","action":"down","key":"Tab"},{"type":"key","action":"up","key":"Tab"}]}
-{"type":"handback"}
+{"action":"take"}
+{"action":"input","pageEpoch":3,"frameId":"f","events":[{"type":"key","action":"down","key":"Tab"},{"type":"key","action":"up","key":"Tab"}]}
+{"action":"release","mode":"handback"}
 ```
 
-برای بستن از `{"type":"discard"}` استفاده کنید. پایان ورودی، قطع جریان یا Ctrl-C ورودی را متوقف می‌کند و برای بستن نشست درخواست می‌فرستد. ورودی بازچاپ نمی‌شود و تصویر در فایل ذخیره نمی‌شود. [حدود ورودی و بازیابی](api#browser-control).
+برای پایان کنترل از `{"action":"release","mode":"discard"}` استفاده کنید. پایان ورودی، قطع جریان یا Ctrl-C ورودی را متوقف می‌کند و برای پایان کنترل درخواست می‌فرستد. ورودی بازچاپ نمی‌شود و تصویر در فایل ذخیره نمی‌شود. [حدود ورودی و بازیابی](api#browser-control).
 
 ## گزینه‌ها {#options}
 
