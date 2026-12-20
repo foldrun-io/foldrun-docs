@@ -229,3 +229,11 @@ test("project guides identify the project controls in English and Persian", () =
   assert.ok(guardrail.includes("**تنظیمات پروژه ← سیاست‌ها ← حفاظ**"));
   assert.ok(guardrail.includes("**تنظیمات سازمان ← پیش‌فرض‌ها و سیاست‌ها ← حفاظ**"));
 });
+
+test("both API guides verify oversized JPEG bytes using the frame's jpegDigest", () => {
+  for (const page of ["api.md", "brands/cloudagent/fa/api.md"]) {
+    const row = readPage(page).split("\n").find(line => line.includes("/live/stream` | GET"));
+    assert.match(row ?? "", /ended, digest, jpegDigest\?, size, jpeg/);
+    assert.match(row ?? "", /SHA-256[^`]*`jpegDigest`/);
+  }
+});
