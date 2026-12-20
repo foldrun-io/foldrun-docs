@@ -82,6 +82,7 @@ setting and never editable from a web page.
 | `runner.in_process_ack` | `FOLDRUN_IN_PROCESS_ACK` | off | Only without sandbox isolation (`FOLDRUN_RUN_ISOLATION` unset): on, people besides the owner may write agents, which run with the worker's filesystem and vault; off, making an editor or admin is refused and the platform will not start with one ([without sandbox isolation](self-hosting.md#without-sandbox-isolation)). Owners only; turning it on asks for a reason. |
 | `runner.cpus` | `FOLDRUN_RUNNER_CPUS` | `2` | A default-size agent's cores: its limit and its billing weight. Owners only. |
 | `runner.memory` | `FOLDRUN_RUNNER_MEMORY` | `2g` | A default-size agent's memory, e.g. 6Gi: a hard ceiling and a billing weight. Owners only. |
+| `runner.memory_browse` | `FOLDRUN_RUNNER_MEMORY_BROWSE` | `2Gi` | Minimum default memory for steps that can browse with the gallery `web` tool. Explicit `compute` memory takes precedence. Memory caps still apply. Owners only. |
 | `runner.cpus_small` | `FOLDRUN_RUNNER_CPUS_SMALL` | `1` | size: small — cores. Owners only. |
 | `runner.memory_small` | `FOLDRUN_RUNNER_MEMORY_SMALL` | `1Gi` | size: small — memory, e.g. 1Gi. Owners only. |
 | `runner.cpus_heavy` | `FOLDRUN_RUNNER_CPUS_HEAVY` | `4` | size: heavy — cores. Owners only. |
