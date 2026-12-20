@@ -418,13 +418,27 @@ requirement نیستند)، هر کدام با `state` همان buildی که
 
 ### کنترل مرورگر {#browser-control}
 
-با ورود شخصی، دسترسی نوشتن در پروژه و مجوز `run:start`، نشست را از `sessions` در `GET …/live/control` انتخاب کنید. رویدادهای SSE شامل تغییر `control` و فریم با `session, generation, pageEpoch, frameId, viewport, contentRect` هستند.
+ایجنت باید Chrome یا Chromium را با `live: true` در همان گام باز کند. با ورود شخصی در داشبورد یا CLI، دسترسی نوشتن در پروژه و مجوز `run:start` می‌توانید کنترل را بگیرید. برای درخواست نوشتن با کوکی، مبدأ باید همان داشبورد باشد.
 
-۱. یک UUID تازه برای `clientId` بسازید و در هدر `x-live-client` بفرستید. از `GET …/live/control?session=<id>` مقادیر `warning, creditsPerSec, remainingSec, maxAdditionalCredits` را نمایش دهید. پس از پذیرش، `{action:"take", acknowledged:true, session, generation, epoch, clientId}` را به `…/live/control` با POST بفرستید. وقتی `state:"held"` و `mine:true` است، با `epoch` تازه و `controlId` هر ۵ ثانیه `action:"renew"` بفرستید. مهلت بدون تمدید ۱۵ ثانیه است. برای پس دادن کنترل دستی `action:"release"` و برای بستن همراه آن `discard:true` بفرستید. برای پرسش مرورگر، به‌جای آن `{question, handback:true, clientId, controlId, epoch}` را با شناسهٔ پرسش به `…/runs/<id>/answer` با POST بفرستید تا پس از تأیید، پاسخ ثابت ثبت شود.
+۱. برای هر کلاینت یک `clientId` تصادفی تازه بسازید. `GET …/live/control?clientId=<id>` فهرست `{sessions:[…]}` را برمی‌گرداند. با افزودن `&sessionId=<id>` پاسخ `{control}` است. برای بررسی نسل می‌توانید `&generation=<n>` را هم بفرستید. پیش از تأیید، `warning, creditsPerSec, remainingSec, maxAdditionalCredits` را نشان دهید. وضعیت شامل `sessionId, generation, epoch, state, mine, renewMs` است. زمان‌های اختیاری `expiresAt` و `deadlineAt` به قالب ISO-8601 هستند. فقط دارندهٔ کنترل با همان شناسهٔ کلاینت، `controlId, nextSeq, lastAck, outcome` را می‌بیند.
 
-۲. `{session,generation,epoch,clientId,controlId,pageEpoch,frameId,firstSeq,events}` را به `…/live/input` با POST بفرستید. نوع رویداد `pointer`، `wheel`، `key`، `text` یا `navigate` به HTTP(S) است. مختصات پیکسلی داخل مستطیل محتوای JPEG است. از `nextSeq` (ابتدا ۱) به ازای هر رویداد یکی اضافه کنید. هر بار یک دسته، حداکثر ۳۲ رویداد، ۱۶ کیبی‌بایت و ۲۰ دسته در ثانیه. صف پس از ۲ ثانیه منقضی می‌شود. برای `pending` یا پاسخ گمشده، `lastAck` را در وضعیت بخوانید. پس از `applied` ادامه دهید. در حالت `outcome_unknown` تصویر تازه را بررسی کنید و ورودی را تکرار نکنید.
+۲. پخش `GET …/live/stream?sessionId=<id>&clientId=<id>` را دنبال کنید. فیلتر `agent` هم‌زمان اعمال می‌شود. رویداد `frame` تصویر JPEG با کدگذاری base64 و در نشست متصل، `sessionId, generation, pageEpoch, frameId` را دارد. `viewport: {width,height}` بر حسب پیکسل CSS و `contentRect: {x,y,width,height}` بر حسب پیکسل JPEG است. در `refresh` فقط تصویر با همان `digest` را نگه دارید و مشخصات فریم را به‌روز کنید. در `suspend` یا `end` تصویر و تاریخچهٔ پخش را پاک کنید. رویداد `control` تغییر وضعیت و برای دارنده تأیید ورودی را می‌فرستد و شامل `controlId` نیست.
 
-خطاها شامل ورودی نامعتبر (۴۰۰)، نداشتن مجوز (۴۰۳)، نشست ناموجود (۴۰۴)، مشغول بودن یا ترتیب نادرست (۴۰۹)، حجم بیش از حد (۴۱۳)، محدودیت نرخ (۴۲۹) و نبود سرویس (۵۰۳) است. جزئیات اجرا و SSE در `events[].browser` زمان مرحله (`browse.phase`)، خرابی، پایان مهلت و فشار حافظه را گزارش می‌کنند. فقط `browser.oom` اتمام حافظه را تأیید می‌کند.
+۳. بین فراخوانی‌ها پس از پذیرش، `{action:"take", acknowledged:true, sessionId, generation, epoch, clientId}` را به `…/live/control` با POST بفرستید. هر تغییر کنترل `{control}` برمی‌گرداند. وقتی `state:"held"` و `mine:true` است، هر ۵ ثانیه `{action:"renew", sessionId, generation, epoch, clientId, controlId}` را با `epoch` تازه بفرستید. مهلت بدون تمدید ۱۵ ثانیه است.
+
+۴. `{sessionId,generation,epoch,clientId,controlId,pageEpoch,frameId,firstSeq,events}` را به `…/live/input` با POST بفرستید. مختصات پیکسلی داخل مستطیل محتوای JPEG اصلی است. از `nextSeq` (ابتدا ۱) به ازای هر رویداد یکی اضافه کنید. هر بار یک دسته، حداکثر ۳۲ رویداد، ۱۶ کیبی‌بایت و ۲۰ دسته در ثانیه. پاسخ `{input:{batchId,accepted,status:"queued"}}` فقط ورود به صف را تأیید می‌کند. صف پس از ۲ ثانیه منقضی می‌شود. برای `pending` یا پاسخ گمشده، `lastAck` را در وضعیت بخوانید. پس از `applied` ادامه دهید. در حالت `outcome_unknown` تصویر تازه را بررسی کنید و ورودی را تکرار نکنید.
+
+| نوع رویداد | فیلدها |
+|---|---|
+| `pointer` | `action` با مقدار `move`، `down` یا `up`، مختصات `x, y` و `button` اختیاری با مقدار `left`، `middle` یا `right` |
+| `wheel` | `x, y, deltaX, deltaY` با تغییر هر محور بین ۱۰٬۰۰۰− و ۱۰٬۰۰۰ |
+| `key` | `action` با مقدار `down` یا `up` و `key`، همراه با `code` و `modifiers` اختیاری (۰ تا ۱۵) |
+| `text` | متن یونیکد در `text` |
+| `navigate` | نشانی HTTP(S) در `url` بدون نام کاربری و رمز و مطابق سیاست مرورگر |
+
+۵. برای پس دادن، بدنهٔ تمدید را با `action:"release"` و `mode:"handback"` بفرستید و منتظر `idle` بمانید. برای بستن، `mode:"discard"` را بفرستید و `closed` را بررسی کنید. فقط گرفتن و پس دادن کنترل `Idempotency-Key` می‌پذیرند. در پرسش مرورگر، `browser: {sessionId, generation, deadlineAt}` مهلت اصلی را نگه می‌دارد. پس از تأیید پس دادن، دارنده `{question, handback:true}` را به `…/runs/<id>/answer` با POST می‌فرستد. رمز یا کد ورود را در پاسخ ننویسید.
+
+قالب خطا `{type:"error",error:{type,message,reason?}}` است. کدها شامل ورودی نامعتبر (۴۰۰)، نیاز به ورود (۴۰۱)، نداشتن مجوز (۴۰۳)، نشست ناموجود (۴۰۴)، تداخل (۴۰۹)، حجم بیش از حد (۴۱۳)، استفادهٔ دوباره از کلید با بدنهٔ متفاوت (۴۲۲)، محدودیت نرخ (۴۲۹) و نبود سرویس (۵۰۳) است. جزئیات اجرا و SSE در `events[].browser` زمان مرحله (`browse.phase`)، خرابی، پایان مهلت و فشار حافظه را گزارش می‌کنند. فقط `browser.oom` اتمام حافظه را تأیید می‌کند.
 
 ### سوکت اجرا {#the-run-socket}
 

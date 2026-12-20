@@ -80,6 +80,8 @@ setting and never editable from a web page.
 | `assistant.account_cap` | `FOLDRUN_ASSISTANT_ACCOUNT_CAP` | `3` | Assistant replies of one organization running at once across every assistant pod. |
 | `grade.account_limit` | `FOLDRUN_GRADE_ACCOUNT_LIMIT` | `4` | Runs a grader eval grades for one organization in one pass. |
 | `runner.in_process_ack` | `FOLDRUN_IN_PROCESS_ACK` | off | Only without sandbox isolation (`FOLDRUN_RUN_ISOLATION` unset): on, people besides the owner may write agents, which run with the worker's filesystem and vault; off, making an editor or admin is refused and the platform will not start with one ([without sandbox isolation](self-hosting.md#without-sandbox-isolation)). Owners only; turning it on asks for a reason. |
+| `runner.browser_takeover` | `FOLDRUN_RUNNER_BROWSER_TAKEOVER` | on | Let signed-in Project editors take an eligible in-step Chrome or Chromium session opened with `live: true`. Set to `0` to disable control and browser questions while keeping live viewing. Control requires the full runner and a volatile Redis queue with persistence disabled. |
+| `runner.browser_wait_sec` | `FOLDRUN_RUNNER_BROWSER_WAIT_SEC` | `300` | Total paid seconds per step for browser help, including acquisition, driving and retries. A browser question starts the clock when asked. Renewing does not restart it. Shorter remaining ask, hook, funding and run limits apply. |
 | `runner.cpus` | `FOLDRUN_RUNNER_CPUS` | `2` | A default-size agent's cores: its limit and its billing weight. Owners only. |
 | `runner.memory` | `FOLDRUN_RUNNER_MEMORY` | `2g` | A default-size agent's memory, e.g. 6Gi: a hard ceiling and a billing weight. Owners only. |
 | `runner.cpus_small` | `FOLDRUN_RUNNER_CPUS_SMALL` | `1` | size: small — cores. Owners only. |
