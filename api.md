@@ -495,6 +495,27 @@ paying for the agents around it.
 | `/v1/projects/<ws>/history?path=&id=&limit=` | GET | every change to the project, newest first — `path` narrows to one file, `id` returns one revision with its before/after and a line diff, `limit` 1–500, default 100. A deploy's revision id is its commit |
 | `/v1/projects/<ws>/restore` | POST | put the project's source back as it was at a point in its history. `to`: a revision id (`r-…`), the commit a deploy named (or its prefix), an ISO date/time (the last revision at or before it) or an age (`90m`, `12h`, `3d`, `2w`) — every revision since 17 Oct 2026 holds a snapshot of the whole source. `{ to, dryRun: true }` answers `{ to: { id, sha, at, by, message }, from, added, updated, removed, files: [{ path, change, diff }], blockedBy, noop, issues, warnings }` and writes nothing; `issues` are the deploy checks that would refuse that tree, `warnings` the ones it would deploy with. The restore needs `confirm` set to the project's name (400 without) and takes the dry run's `expectRemoved`; it deploys that revision's snapshot as a new revision (undo: restore to `from`; `to.sha` is the same id as `to.id`, kept from when revisions were git commits), keeps runs, `state/`, storage, secrets and agent-written memory, and is refused 409 while runs are in flight or when it would remove something not in `expectRemoved`. `project:write`, and `project:manage` when the restored `AGENTS.md` has different policy keys (`403` naming them; a dry run is not refused); audited as `project.restored` |
 
+### Browser control
+
+Use a personal dashboard or CLI sign-in with `run:start`, current Project write access and permission for this run and session. Watching alone grants no control. Live SSE adds `control` changes and frame fields `session`, `generation`, `pageEpoch`, `frameId`, `viewport: {width,height}` in CSS pixels and `contentRect: {x,y,width,height}` in the original JPEG. Agent names can repeat. Use `?session=<id>` on the stream to follow a session. A `refresh` reuses the JPEG with the same digest and updates frame metadata. Clear the picture on `suspend` or `end`.
+
+1. Generate a fresh `clientId` (UUID) per client and send it as `x-live-client`. `GET …/live/control` lists `{sessions: [status, …]}`. Read one with `GET …/live/control?session=<id>`. Add `&generation=<n>` to reject a changed session. Show `warning`, `creditsPerSec`, `remainingSec` and `maxAdditionalCredits` before asking for acknowledgement. Status includes `session`, `generation`, `epoch`, `state` (idle, busy, claiming, held, releasing or closed), `mine`, `renewMs` and, when held, `deadline` and `expiresAt` in Unix milliseconds. Only the holder gets `controlId`, `nextSeq`, `lastAck` and `outcome`.
+2. POST `{action:"take", acknowledged:true, session, generation, epoch, clientId}` to `…/live/control` between calls. Wait for `state:"held"` and `mine:true`. Use the returned epoch and control id. Renew every 5 s with `{action:"renew", session, generation, epoch, clientId, controlId}`. The hold expires after 15 s without renewal or at the paid deadline, whichever comes first.
+3. POST `{session, generation, epoch, clientId, controlId, pageEpoch, frameId, firstSeq, events}` to `…/live/input`. Start at `nextSeq` (initially 1), advancing one per event. Send one outstanding batch, at most 32 events, 16 KiB and 20 batches/s. Use the current frame. Pointer and wheel coordinates are original JPEG pixels inside the content rectangle. Events have `type` and the fields below.
+4. On `pending` or a missing reply, read status for the highest applied sequence (`lastAck`). The queue expires in 2 s. Only continue after `applied`. On `outcome_unknown` inspect a fresh frame and never replay uncertain input. To hand back a manual take, send the renewal body with `action:"release"`. Add `discard:true` to close. Wait for release confirmation.
+
+| Event | Fields |
+|---|---|
+| `pointer` | `action` (move, down, up), `x`, `y`, optional `button` (left, middle, right) |
+| `wheel` | `x`, `y`, `deltaX`, `deltaY` |
+| `key` | `action` (down, up), `key`, optional `code` and `modifiers` |
+| `text` | committed Unicode `text` |
+| `navigate` | HTTP(S) `url` subject to browsing policy |
+
+Expect 400 for invalid input, 403 for denied access, 404 for a missing session, 409 for busy, stale or out-of-order requests, 413 for oversized batches, 429 for rate limits and 503 when control is unavailable. Keep input and holder identifiers out of logs. The page is shared. A browser question adds `browser: {session, generation, deadlineAt}` to the question and keeps the original deadline through take. For that handback, POST `{question, handback:true, clientId, controlId, epoch}` to `…/runs/<id>/answer` with the question id. The route confirms release before recording a fixed answer. Do not release separately or put credentials in an answer.
+
+Run detail and run SSE can carry `events[].browser`. A `browse.phase` has `callId`, `phase`, `edge` (start or end) and elapsed `ms`. `browser.crash` and `browse.timeout` identify the affected call and phase. `browser.memory` reports `percent`, `usedBytes` and `limitBytes`. Only `browser.oom` confirms memory exhaustion, with optional `limitBytes`. A copy-out error means unsaved changes were lost. Check the run status separately for recovery.
+
 ### The run socket
 
 `GET /v1/projects/<ws>/socket` upgraded to a WebSocket (FOL-687), for a
