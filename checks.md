@@ -399,9 +399,10 @@ again. An error in `foldrun check`, a warning at deploy.
 ### flow/run-without-bash
 
 *warn.* A flow step's `run:` command runs with the named agent's permissions.
-Give the agent `code` in `tools:`, or run the command as an agent that has it.
-An agent with `permissionMode: plan` or a `disallowedTools:` entry that takes
-away Bash cannot run the command even when its `tools:` includes `code`.
+An agent whose `agent.md` contains only prose has no Bash grant. Give it
+`code` in `tools:`. If `permissionMode: plan` or a `disallowedTools:` entry
+blocks Bash, the warning names the setting. You can run the command as
+another agent that can use Bash.
 
 ### supply-chain/pipe-to-shell
 
