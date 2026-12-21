@@ -6,7 +6,7 @@
 export const KODER_VERBS: ReadonlySet<string> = new Set([
   "a2a", "agent", "ai", "answer", "api", "approvals", "approve", "assistant", "audit",
   "backups", "billing", "browser", "changelog", "check", "code", "connect", "customers", "deploy", "docs",
-  "doctor", "eval", "export", "extract", "find", "flags", "flow", "gallery", "gateway", "guide", "help",
+  "doctor", "eval", "export", "extract", "find", "flags", "flow", "gallery", "gateway", "generate", "guide", "help",
   "history", "home", "hook", "hooks", "identity", "import", "inbox", "init", "insights", "invoke", "issues",
   "jobs", "keys", "library", "login", "logout", "logs", "mcp", "me", "message", "new", "notifications",
   "notify", "observe", "onboarding", "open", "preferences", "probe", "profiles", "promote", "proposal",

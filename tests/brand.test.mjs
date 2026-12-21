@@ -237,3 +237,12 @@ test("both API guides verify oversized JPEG bytes using the frame's jpegDigest",
     assert.match(row ?? "", /SHA-256[^`]*`jpegDigest`/);
   }
 });
+
+test("Generate is documented in both languages with the same grant and Files API result", () => {
+  for (const dir of ["","brands/cloudagent/fa/"]) {
+    const page = readPage(dir+"generate.md");
+    for (const format of "txt md csv json zip docx pptx xlsx pdf svg png".split(" ")) assert.ok(page.includes(format));
+    assert.match(page,/generate.pptx: 10/);
+    assert.match(readPage(dir+"api-usage.md"),/file_generate_tool_result[\s\S]*content.content\[0\].file_id/);
+  }
+});
