@@ -104,7 +104,7 @@ headers:
 | Search | `Grep` | بدون برچسب |
 | Write | `Write` | بدون برچسب |
 | Edit | `Edit`، `MultiEdit`، `NotebookEdit` | بدون برچسب |
-| Run | `Bash`، `bash`، `bash_outside` | سندباکس؛ بیرون از سندباکس (`bash_outside`، یا وقتی سندباکس خاموش است) |
+| Run | `Bash`، `BashJob`، `bash`، `bash_outside` | سندباکس؛ بیرون از سندباکس (`bash_outside`، یا وقتی سندباکس خاموش است) |
 | Run | `code_run` | cloud (یک سندباکس تازه و مخصوص خودش، بدون شبکه) |
 | Run | `cloud_jobs` | cloud (برای انتظار کشیدن برای jobها هم) |
 | Install | `install`، `mcp__foldrun_install__install` | سندباکس / بیرون از سندباکس |
@@ -113,8 +113,8 @@ headers:
 | Extract (برای صدا و ویدیو Transcribe؛ با `text` در اختیار قرار می‌گیرد) | `extract_text`، `mcp__foldrun_text__extract_text`، `file_extract` | cloud / بیرون از سندباکس |
 | Read docs | `docs`، `docs_read` (مستندات خود CloudAgent هم، کتابخانه `foldrun`<!-- brand: keep -->) | cloud |
 | Generate | `video` (`generate` و `file_generate` برای ابزار `generate` رزرو شده‌اند که هنوز منتشر نشده است) | cloud / بیرون از سندباکس |
-| Debate | `debate`، `foldrun_debate`، `mcp__foldrun_second__debate` | cloud / بیرون از سندباکس |
-| Review | `review`، `foldrun_review`، `mcp__foldrun_second__review` | cloud / بیرون از سندباکس |
+| Debate | `debate`، `model_debate`، `mcp__foldrun_second__debate` | cloud / بیرون از سندباکس |
+| Review | `review`، `code_review`، `mcp__foldrun_second__review` | cloud / بیرون از سندباکس |
 | Ask you | `ask`، `ask_person`، `mcp__foldrun_ask__ask_person` | بدون برچسب |
 | List peers | `peers_list`، `mcp__foldrun_peers__peers_list` | بدون برچسب |
 | Message a peer | `peers_message`، `mcp__foldrun_peers__peers_message` | بدون برچسب |
@@ -132,6 +132,23 @@ headers:
 | Reply | `a2a_reply` | cloud |
 | Cancel task | `a2a_cancel` | cloud |
 | Message a session | `session_send`، `mcp__foldrun_peers__session_send` | بدون برچسب |
+
+### ورودی ابزارهای موتور {#engine-tool-inputs}
+
+موتور در حالت پیش‌فرض `MultiEdit`، `BashJob` و `Symbols` را با `tool_search` و در صورت نیاز بارگذاری می‌کند. برای نمونه، با `{"query":"MultiEdit"}` ابزار را پیدا کنید و در فراخوانی بعدی از آن استفاده کنید. جستجو دسترسی تازه‌ای نمی‌دهد.
+
+| ابزار | ورودی |
+|---|---|
+| `Read` | `file_path` و در صورت نیاز `offset` (شماره خط از ۱) و `limit` (تعداد خط). برای PDF از `pages: "2-5"` یا `pages: "3"`، حداکثر ۲۰ صفحه، استفاده کنید. `allow_large: true` متن بیشتری را تا حد ظرفیت زمینه می‌خواند. |
+| `Write` | `file_path` و کل `content` فایل |
+| `Edit` | `file_path`، `old_string` و `new_string`. متن قبلی باید فقط یک بار پیدا شود مگر اینکه `replace_all: true` باشد. |
+| `MultiEdit` | یک `file_path` در سطح بالا و آرایهٔ `edits` با ۱ تا ۵۰ مورد `{old_string, new_string, replace_all?}`. تغییرها به ترتیب روی همان فایل اعمال می‌شوند. اگر یکی شکست بخورد، فایل نوشته نمی‌شود. |
+| `Glob` | `pattern` و در صورت نیاز `path`. الگوی `*.ts` فقط پوشهٔ جستجو و `**/*.ts` زیرپوشه‌ها را هم می‌گردد. فایل‌هایی که دیرتر تغییر کرده‌اند اول می‌آیند. |
+| `Grep` | عبارت منظم `pattern`، مسیر `path` و فیلتر `glob` یا `type` مثل `py`. گزینهٔ `-i` بزرگی حروف را نادیده می‌گیرد و `multiline` تطبیق چندخطی را ممکن می‌کند. `output_mode` به‌طور پیش‌فرض `files_with_matches` است و `count` یا `content` هم می‌پذیرد. در `content`، گزینهٔ `-n` شماره خط را نشان می‌دهد (پیش‌فرض روشن)، `-o` فقط بخش منطبق را برمی‌گرداند و `-B` و `-A` تعداد خطوط قبل و بعد را تعیین می‌کنند. `-C` یا `context` برای هر دو طرف است. `offset` پیش از `head_limit` اعمال می‌شود. |
+| `Bash` | `command` و در صورت نیاز `description`، `timeout` به میلی‌ثانیه یا `run_in_background: true` برای گرفتن شناسهٔ کار |
+| `BashJob` | `job` و `action`. با `wait` خروجی تازه را بخوانید، با `input` متن `stdin` را بفرستید و با `stop` کار را پایان دهید. برای `wait` و `input` می‌توانید `timeout` را به میلی‌ثانیه بدهید. صفر یعنی بدون انتظار. |
+
+پس از ذخیره با `Write`، `Edit` یا `MultiEdit`، خطای نحوی به صورت هشدار گزارش می‌شود و تغییر در فایل می‌ماند.
 
 ## `outward: true`: ابزار چیزی را تغییر می‌دهد که مال ما نیست {#outward-true--the-tool-changes-something-that-is-not-ours}
 
@@ -2323,7 +2340,7 @@ limits:
 | نام یک ابزار gRPC | همه فراخوانی‌های آن؛ هر متد، و `_methods` و `_call` یک ابزار reflection، زیر همان یک نام |
 | نام یک ابزار اسکریپتی | هر اجرای آن (`desk-email` و `desk_email` یک کلید هستند) |
 | نام یک سرور MCP | همه ابزارهایی که سرور ارائه می‌کند |
-| `read` · `write` · `code` | Read/Glob/Grep · Write/Edit · Bash. نام دقیق SDK (`Bash`) هم کار می‌کند |
+| `read` · `write` · `code` | Read/Glob/Grep · Write/Edit/MultiEdit · Bash/BashJob. نام دقیق SDK (`Bash`) هم کار می‌کند |
 | `search` · `history` · `desks` · `ask` | گروه‌های خود پلتفرم؛ همکاری که با او مشورت می‌شود با نامش |
 | `calls` | همه چیز، از جمله واگذاری به یک زیرایجنت |
 | `repeat` | یک فراخوانی یکسان: همان ابزار با همان ورودی (صرف‌نظر از ترتیب کلیدها). مدلی که یک چیز را بارها و بارها می‌پرسد گیر کرده است و هر تکرار هزینه دارد؛ پس از سقف این به او گفته می‌شود (*this exact call 5 of 5 times in this step - repeating it will not change the answer*) و می‌تواند چیز دیگری امتحان کند. ورودی متفاوت یعنی فراخوانی متفاوت |
