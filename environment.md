@@ -62,6 +62,7 @@ setting and never editable from a web page.
 | `admission.retry_after_seconds` | `FOLDRUN_ADMISSION_RETRY_AFTER` | `3` | What a turned-away request is told to wait. |
 | `gateway.batch_concurrency` | `FOLDRUN_GATEWAY_BATCH_CONCURRENCY` | `8` | Messages batch requests running at once across all workers. Console only. |
 | `gateway.batch_concurrency_per_team` | `FOLDRUN_GATEWAY_BATCH_CONCURRENCY_PER_TEAM` | `2` | Messages batch requests one organization may have running at once. Console only. |
+| `gateway.org_rpm` | `FOLDRUN_GATEWAY_ORG_RPM` | `120` | Model requests (`POST /v1/messages`) one organization may start a minute, across all its keys: a token bucket shared by every gateway pod, so a full minute's burst is allowed and it refills continuously. Past it: 429 `rate_limit_error`, code `org_rpm`, with `retry-after`. Empty or 0: no limit. A hosted install sets it per plan. Console only. |
 | `gateway.batch_max_requests` | `FOLDRUN_GATEWAY_BATCH_MAX_REQUESTS` | `10000` | Requests accepted in one Messages batch; a batch with more is refused with `400`. Console only. |
 | `gateway.batch_max_bytes` | `FOLDRUN_GATEWAY_BATCH_MAX_BYTES` | `33554432` | Size of a whole batch body in bytes (32 MiB); a larger body is refused with `413`. Console only. |
 | `gateway.batch_in_progress_per_team` | `FOLDRUN_GATEWAY_BATCH_IN_PROGRESS_PER_TEAM` | `5` | Unfinished batches one organization may have; the next is refused with `429`. Console only. |
