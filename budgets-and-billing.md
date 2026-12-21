@@ -267,7 +267,9 @@ take effect at renewal.
   storage. A plan's included credits expire at the end of the period.
   Credits you top up never expire.
 - **Subscription credit** pays for standard-speed Claude tokens on direct
-  `/v1/messages` requests served by the shared login pool, including eligible batch requests.
+  `/v1/messages` requests served by the shared login pool. With wallet Bedrock
+  enabled, batches require wallet top-ups. Without it, eligible standard-speed
+  Claude batch requests on the shared login pool can use subscription credit.
   The pool uses subscription credit first. When it runs out, Claude can
   continue on credits. A request served by a paid platform key uses credits
   even if you have subscription credit left. The response header
