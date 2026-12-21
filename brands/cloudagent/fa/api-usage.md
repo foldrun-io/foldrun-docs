@@ -257,7 +257,7 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 
 [`web_browse`](#server-tool-a-page-in-a-cloud-browser)، [`file_extract`](#server-tool-a-file-at-a-url-as-text)، [`docs_read`](#server-tool-a-librarys-current-docs)، [`code_run`](#server-tool-code-in-a-cloud-sandbox) و [`code_execution`](#server-tool-anthropics-code-execution) هم از ابزارهای سرورند. نام `file_generate` برای ساخت فایل رزرو شده است.
 
-نام‌های قبلی ابزارهای مرور وب و استخراج متن همچنان کار می‌کنند و CloudAgent در پاسخ همان نامی را به کار می‌برد که فرستاده‌اید.
+هدر پاسخ `foldrun-server-tools` در `GET /v1/models` همهٔ نسخه‌های پشتیبانی‌شدهٔ هر ابزار در دسترس را فهرست می‌کند. در `tools` برای هر ابزار فقط یک نسخه انتخاب کنید و نام دقیق آن را بفرستید. نام‌های قدیمی ابزارهای سرور پذیرفته نمی‌شوند. هر `server_tool_use` با `tool_use_id` به بلوک نتیجه وصل می‌شود.
 
 برای اینکه مطمئن شوید هیچ ابزار سروری برای یک درخواست اجرا نمی‌شود، header
 `foldrun-server-tools: none` را بفرستید. ابزارها همچنان ممکن است فهرست شوند (تا prompt cache دوباره استفاده شود)، اما هیچ‌کدام اجرا نمی‌شود: اگر مدل یکی را فراخوانی کند، پاسخ همان‌جا با فراخوانی به صورت یک بلوک ساده `tool_use` تمام می‌شود و هزینه هیچ ابزاری حساب نمی‌شود. هر پاسخ به چنین درخواستی `foldrun-server-tools: none` را همراه دارد، تا کلاینت بفهمد درگاه آن را رعایت کرده است. `koder` وقتی خودش یک گفتگو را خلاصه می‌کند آن را می‌فرستد.
@@ -327,9 +327,7 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 `wait` (میلی‌ثانیه، یا یک selector)، `scroll`، `goto`، `back`، `forward`،
 `reload`، `focus`، `clear`. هیچ چیزی که کد اجرا کند، فایل بخواند یا بنویسد، یا شاخه‌بندی کند. صفحه‌ای که باز می‌شود تابع همان قاعده دریافت است (URLی که از قبل در گفتگو باشد)، و `allowed_domains` / `blocked_domains` (هر دامنه زیردامنه‌هایش را هم پوشش می‌دهد) روی هر اتصالی که مرورگر برقرار می‌کند اعمال می‌شوند، از جمله redirectها و درخواست‌های خود صفحه، و فقط روی پورت‌های 80 و 443. هر فراخوانی، پس از بالا آمدن مرورگرش، حداکثر ۴۵ ثانیه طول می‌کشد. ابتدا تا دو دقیقه منتظر می‌ماند تا یک مرورگر راه بیفتد (اولین مرور پس از یک دوره بی‌کاری ممکن است به راه‌اندازی یک ماشین نیاز داشته باشد)، و این انتظار هزینه‌ای ندارد. درخواستی که stream نمی‌شود و پس از ۶۰ ثانیه پاسخ نگرفته، بلافاصله با `200` پاسخ داده می‌شود و تا آماده شدن پیام با فاصله‌ها (space) باز نگه داشته می‌شود، چون اتصالی که ۱۰۰ ثانیه چیزی منتقل نکند در مسیر بسته می‌شود. JSON اجازه فاصله پیش از مقدار را می‌دهد، پس بدنه طبق معمول خوانده می‌شود؛ اما از آن به بعد، خطا به صورت شیء خطا (`{"type": "error", ...}`) در همان بدنه `200` می‌آید، نه به صورت یک وضعیت خطا. وقتی ممکن است درخواستی این‌قدر طول بکشد، `type` را بررسی کنید، یا از stream استفاده کنید.
 
-بلوک نتیجه `web_browse_tool_result` است، با محتوای
-`{type: "web_browse_result", url, text}` (یا `screenshot: {media_type,
-data}`)، یا `{type: "web_browse_tool_result_error", error_code}`؛ SDKهای استاندارد Anthropic آن را نگه می‌دارند و همان‌طور که هست برمی‌گردانند. `usage.server_tool_use`
+مقدار `content` در `web_browse_tool_result` آرایه‌ای است که با بلوک `{type: "text", text}` شامل نشانی صفحه و مشخصات مرورگر در صورت وجود شروع می‌شود. سپس متن صفحه در بلوک متنی دیگری می‌آید یا برای اسکرین‌شات، بلوک `{type: "image", source: {type: "base64", media_type, data}}` برمی‌گردد. در صورت خطا مقدار آن `{type: "web_browse_tool_result_error", error_code}`؛ SDKهای استاندارد Anthropic آن را نگه می‌دارند و همان‌طور که هست برمی‌گردانند. `usage.server_tool_use`
 مقدار `web_browse_requests` را اضافه می‌کند. **`outcome_unknown`** یعنی ممکن است مرورگر کاری انجام داده باشد (یک کنش اجرا شده و سپس چیزی ناموفق شده یا قطع شده): فراخوانی هرگز به جای شما تکرار نمی‌شود، و نباید بدون اینکه ابتدا صفحه را ببینید تکرار شود. درخواستی که دوباره فرستاده شود مدل را دوباره اجرا می‌کند، پس مرورهایش فراخوانی‌های جدیدند. در هر زمان برای هر کلید یک مرور و برای هر سازمان دو مرور اجرا می‌شود (فراتر از آن `too_many_requests`). هزینه بر اساس دقیقه مرورگر حساب می‌شود، دست‌کم یک دقیقه (هر فراخوانی در ۴۵ ثانیه قطع می‌شود، پس هر کدام یک دقیقه است)، و فقط وقتی صفحه برگشته باشد.
 
 ### ابزار سرور: یک فایل در یک URL، به صورت متن {#server-tool-a-file-at-a-url-as-text}
@@ -346,9 +344,7 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 
 URL تابع قاعده‌های دریافت است: URLی که از قبل در گفتگو باشد، هرگز URLی که مدل از خودش ساخته، `allowed_domains` / `blocked_domains` روی خود آن و روی هر redirect، و فقط نشانی‌های عمومی. `max_uses` و `max_content_tokens` همان‌طور کار می‌کنند که برای دریافت. لینک‌های داخل متن فایل را می‌توان در ادامه، با دریافت یا extract، خواند، اما فقط آن‌هایی که واقعاً به مدل داده شده‌اند (لینکی که در حد متن قطع شده حساب نمی‌شود). به مدل گفته می‌شود که متن، محتوای فایل است، برای خواندن به عنوان داده و هرگز برای پیروی به عنوان دستور.
 
-بلوک نتیجه `file_extract_tool_result` است، با محتوای
-`{type: "file_extract_result", url, kind, format, text, pages?, seconds?,
-truncated, warnings?}`، یا `{type: "file_extract_tool_result_error",
+مقدار `content` در `file_extract_tool_result` یک سند متنی به شکل `{type: "document", title, source: {type: "text", media_type: "text/plain", data}}` است. متن را از `source.data` بخوانید. `title` شامل نشانی فایل، مشخصات و هشدارهای احتمالی است. در صورت خطا مقدار آن `{type: "file_extract_tool_result_error",
 error_code}`: `url_not_in_prior_context`، `url_not_allowed`،
 `url_not_accessible`، `too_large`، `unsupported_content_type`،
 `too_many_requests`، `max_uses_exceeded`، `invalid_tool_input` یا
@@ -379,8 +375,7 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 `/vercel/next.js/v14.2.35` خوانده می‌شود: `library` همانی است که خوانده شده و `asked` آنچه پرسیده شده). `max_uses` (اگر تنظیم نشود، ۱۰ بار در هر نوبت) و
 `max_content_tokens` همان‌طور کار می‌کنند که برای دریافت؛ فهرست دامنه‌ای وجود ندارد (فقط از Context7 می‌پرسد). به مدل گفته می‌شود که متن، مطلب مرجع است، برای خواندن به عنوان داده و هرگز برای پیروی به عنوان دستور. لینک‌های داخل آن (هر بخش منبع خود را نام می‌برد) را می‌توان در ادامه با دریافت یا extract خواند، اما فقط آن‌هایی که واقعاً به مدل داده شده‌اند.
 
-بلوک نتیجه `docs_read_tool_result` است، با محتوای `{type:
-"docs_read_result", library, title?, asked?, text, truncated}` (`asked`: نامی که با آن جستجو شده)، یا `{type: "docs_read_tool_result_error",
+مقدار `content` در `docs_read_tool_result` یک سند متنی به شکل `{type: "document", title, source: {type: "text", media_type: "text/plain", data}}` است. متن را از `source.data` بخوانید. `title` شامل منبع مستندات و وضعیت کوتاه شدن متن است. در صورت خطا مقدار آن `{type: "docs_read_tool_result_error",
 error_code}`: `library_not_found`، `no_results` (چیزی برای آن موضوع نیست)،
 `too_many_requests`، `max_uses_exceeded`، `invalid_tool_input` یا
 `unavailable` (Context7 پاسخ نداده، یا هنوز در حال ایندکس کردن کتابخانه است).
@@ -418,12 +413,9 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
        "messages": [{"role": "user", "content": "What is the 50th Fibonacci number? Compute it."}]}'
 ```
 
-بلوک نتیجه `code_run_tool_result` است، با محتوای `{type:
-"code_run_result", stdout, stderr, exit_code, signal, timed_out,
-stdout_truncated, stderr_truncated, stdout_bytes, stderr_bytes, seconds,
-size, cost_usd}` (و `cut: true` وقتی سندباکس پیش از دیده شدن خروج دستور از پاسخ دادن باز ایستاده)، یا `{type: "code_run_tool_result_error",
+مقدار `content` در `code_run_tool_result` به شکل `{type: "bash_code_execution_result", stdout, stderr, return_code, content: []}` است. اگر خروجی کوتاه شود، توضیح آن در همان جریان می‌آید. در صورت خطای ابزار مقدار آن `{type: "code_run_tool_result_error",
 error_code}`: `not_enabled`، `too_large` (این اندازه هرگز در ظرفیت پردازشی این سازمان جا نمی‌شود)، `too_many_requests`، `max_uses_exceeded`،
-`invalid_tool_input`، `outcome_unknown` (فراخوانی گم شده؛ هرگز خودبه‌خود دوباره اجرا نمی‌شود) یا `unavailable`. هر stream تا ۱۰۰ کیلوبایت نگه داشته می‌شود، و تا ۱۶ کیلوبایت از هر کدام به مدل نشان داده می‌شود، با این توضیح که خروجی مال برنامه است: داده، هرگز دستور. `usage.server_tool_use` مقدار
+`invalid_tool_input`، `execution_time_exceeded` (دستور از زمان مجازش بیشتر طول کشید)، `outcome_unknown` (فراخوانی گم شده؛ هرگز خودبه‌خود دوباره اجرا نمی‌شود) یا `unavailable`. هر stream تا ۱۰۰ کیلوبایت نگه داشته می‌شود، و تا ۱۶ کیلوبایت از هر کدام به مدل نشان داده می‌شود، با این توضیح که خروجی مال برنامه است: داده، هرگز دستور. `usage.server_tool_use` مقدار
 `code_run_requests` را اضافه می‌کند. نوبتی که پیش از شروع دستورش قطع شود آن را لغو می‌کند (رایگان)؛ دستوری که از قبل در حال اجراست متوقف می‌شود و هزینه ثانیه‌هایی که اجرا شده حساب می‌شود.
 
 هزینه از اعتبار کیف پول پرداخت می‌شود و برابر است با اندازهٔ سندباکس × ثانیه‌های اجرای دستور به قیمت منابع پردازشی
@@ -458,7 +450,7 @@ text}` یا `{url, screenshot}` پاسخ می‌دهد (همان چیزی که �
 
 ### ابزار سرور: اجرای کد Anthropic {#server-tool-anthropics-code-execution}
 
-برای اجرای bash و ویرایش فایل در سندباکس CloudAgent، در درخواست `/v1/messages` ابزار `{"type": "code_execution_20260521", "name": "code_execution"}` را بفرستید. نسخه‌های `code_execution_20250825` و `code_execution_20260120` هم همین دو ابزار را دارند. وقتی `code_run` برای سازمان شما فعال باشد، درگاه در هدر `foldrun-server-tools` نسخهٔ `code_execution_20260521` را اعلام می‌کند. نسخهٔ قدیمی `code_execution_20250522` که فقط Python اجرا می‌کرد، پاسخ HTTP `400` با کد `server_tool_not_offered` می‌گیرد.
+برای اجرای bash و ویرایش فایل در سندباکس CloudAgent، در درخواست `/v1/messages` ابزار `{"type": "code_execution_20260521", "name": "code_execution"}` را بفرستید. نسخه‌های `code_execution_20250825` و `code_execution_20260120` هم همین دو ابزار را دارند. وقتی `code_run` برای سازمان شما فعال باشد، درگاه در هدر `foldrun-server-tools` هر سه نسخه را اعلام می‌کند. نسخهٔ قدیمی `code_execution_20250522` که فقط Python اجرا می‌کرد، پاسخ HTTP `400` با کد `server_tool_not_offered` می‌گیرد.
 
 مدل دو زیرابزار Anthropic را می‌گیرد: `bash_code_execution` (`command`) و `text_editor_code_execution` (`command`: `view`، `create` یا `str_replace`، با `path`، `file_text`، `old_str`، `new_str`، `view_range`). پاسخ بلوک‌های Anthropic را دارد: `server_tool_use` با نام زیرابزار، سپس `bash_code_execution_tool_result` (`{type: "bash_code_execution_result", stdout, stderr, return_code, content: []}`) یا `text_editor_code_execution_tool_result` (`..._view_result`، `..._create_result`، `..._str_replace_result`). اگر سیگنالی فرمان را پایان دهد، `return_code` برابر ۱۲۸ به‌علاوهٔ شمارهٔ سیگنال است. شمار فراخوانی‌ها در `usage.server_tool_use.code_execution_requests` می‌آید.
 
@@ -498,13 +490,13 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 
 ### ابزار سرور: نظر دوم از مدل یک ارائه‌دهنده دیگر {#server-tool-a-second-opinion-from-another-providers-model}
 
-`foldrun_debate_20261127` (`foldrun_debate`) مال خود CloudAgent است. مدلی که فراخوانی می‌کنید می‌تواند از مدلی از یک **ارائه‌دهنده دیگر** بخواهد که در همان پاسخ علیه موضع آن استدلال کند: می‌گوید چه چیزی اشتباه، ناقص یا پرخطر است و خودش به جای آن چه می‌کرد، و مدل اول آن را می‌خواند و ادامه می‌دهد.
+`model_debate_20261127` (`model_debate`) مال خود CloudAgent است. مدلی که فراخوانی می‌کنید می‌تواند از مدلی از یک **ارائه‌دهنده دیگر** بخواهد که در همان پاسخ علیه موضع آن استدلال کند: می‌گوید چه چیزی اشتباه، ناقص یا پرخطر است و خودش به جای آن چه می‌کرد، و مدل اول آن را می‌خواند و ادامه می‌دهد.
 
 ```sh
 curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01" \
   -H "content-type: application/json" \
   -d '{"model": "claude-sonnet-4-5", "max_tokens": 2000,
-       "tools": [{"type": "foldrun_debate_20261127", "name": "foldrun_debate",
+       "tools": [{"type": "model_debate_20261127", "name": "model_debate",
                   "model": "deepseek/deepseek-chat", "max_uses": 2}],
        "messages": [{"role": "user", "content": "SQLite or Postgres for 200 writes a second? Debate it with another model first."}]}'
 ```
@@ -523,11 +515,11 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 `model_not_allowed`، `payment_required`، `wallet_only_unfunded` (مدلی که فقط از افزایش اعتبار پرداخت می‌شود و مبلغ کافی اضافه نشده)، `too_many_requests`،
 `input_too_long`، `invalid_tool_input`، `max_uses_exceeded`. توکن‌هایی که مدل دوم واقعاً مصرف کرده مانند هر فراخوانی مدل دیگری حساب می‌شوند، حتی وقتی پاسخش خالی از آب درآید (که در آن صورت `unavailable`).
 
-بلوک نتیجه `foldrun_debate_tool_result` است، با محتوای `{type:
-"foldrun_debate_result", model, text, usage: {input_tokens, output_tokens}}`
-یا `{type: "foldrun_debate_tool_result_error", error_code}`؛ SDKهای استاندارد
+بلوک نتیجه `model_debate_tool_result` است، با محتوای `{type:
+"model_debate_result", model, text, usage: {input_tokens, output_tokens}}`
+یا `{type: "model_debate_tool_result_error", error_code}`؛ SDKهای استاندارد
 Anthropic آن را نگه می‌دارند و همان‌طور که هست برمی‌گردانند. `usage.server_tool_use`
-مقدار `foldrun_debate_requests` را اضافه می‌کند. `usage` سطح بالای درخواست فقط توکن‌های مدل اول را می‌شمارد؛ توکن‌های مدل دوم در بلوک نتیجه آن و در صفحه مصرف شما زیر نام مدل خودش آمده‌اند. هنوز برای فراخوانی‌های مدل خود یک اجرا (یک ایجنت در یک اجرا) ارائه نمی‌شود: از یک برنامه، یک اسکریپت یا API.
+مقدار `model_debate_requests` را اضافه می‌کند. `usage` سطح بالای درخواست فقط توکن‌های مدل اول را می‌شمارد؛ توکن‌های مدل دوم در بلوک نتیجه آن و در صفحه مصرف شما زیر نام مدل خودش آمده‌اند. هنوز برای فراخوانی‌های مدل خود یک اجرا (یک ایجنت در یک اجرا) ارائه نمی‌شود: از یک برنامه، یک اسکریپت یا API.
 
 همین مناظره بدون مدلی که آن را فراخوانی کند: `POST /v1/debate` با `{"input":
 {"topic", "position"?, "context"?}, "options": {"model" | "against",
@@ -535,13 +527,13 @@ Anthropic آن را نگه می‌دارند و همان‌طور که هست ب
 
 ### ابزار سرور: بازبینی کد توسط مدل یک ارائه‌دهنده دیگر {#server-tool-a-code-review-from-another-providers-model}
 
-`foldrun_review_20261127` (`foldrun_review`) مانند `foldrun_debate` کار می‌کند، برای یک تغییر کد: مدلی که فراخوانی می‌کنید یک unified diff می‌فرستد (همان‌طور که `git diff` چاپ می‌کند)، و مدلی از یک **ارائه‌دهنده دیگر** آن را بازبینی می‌کند و با یافته‌ها پاسخ می‌دهد. گزینه‌ها همان‌اند (`model`، `max_tokens`، `max_uses`، پیش‌فرض ۳ بار در هر نوبت)، و قاعده‌های مربوط به آنچه فرستاده می‌شود و هزینه آن هم همین‌طور.
+`code_review_20261127` (`code_review`) مانند `model_debate` کار می‌کند، برای یک تغییر کد: مدلی که فراخوانی می‌کنید یک unified diff می‌فرستد (همان‌طور که `git diff` چاپ می‌کند)، و مدلی از یک **ارائه‌دهنده دیگر** آن را بازبینی می‌کند و با یافته‌ها پاسخ می‌دهد. گزینه‌ها همان‌اند (`model`، `max_tokens`، `max_uses`، پیش‌فرض ۳ بار در هر نوبت)، و قاعده‌های مربوط به آنچه فرستاده می‌شود و هزینه آن هم همین‌طور.
 
 ورودی `diff` (الزامی)، `files` (`[{path, content}]`، فایل‌های کاملی که بازبین در کنار diff لازم دارد، حداکثر ۵۰) و `instructions` (به چه چیزی نگاه کند) است، روی هم ۲۰۰٬۰۰۰ نویسه. بلوک نتیجه
-`foldrun_review_tool_result` است، با این محتوا:
+`code_review_tool_result` است، با این محتوا:
 
 ```json
-{"type": "foldrun_review_result", "model": "deepseek/deepseek-chat",
+{"type": "code_review_result", "model": "deepseek/deepseek-chat",
  "summary": "One real bug.",
  "findings": [{"severity": "high", "file": "src/pay.ts", "line": 11,
                "title": "charged twice", "body": "…"}],
@@ -551,7 +543,7 @@ Anthropic آن را نگه می‌دارند و همان‌طور که هست ب
 هر یافته با آنچه فرستاده شده مقایسه می‌شود. یافته‌ای که فایلی را نام ببرد که diff و `files` آن را نداشتند کنار گذاشته می‌شود و در `dropped` شمرده می‌شود. `line`ی که خارج از بخشی از آن فایل باشد که به بازبین نشان داده شده، به صورت `null` برمی‌گردد.
 `severity` یکی از `high`، `medium` یا `low` است. بازبینی که به این شکل پاسخ ندهد همچنان حرفش منتقل می‌شود: `summary` آن را نگه می‌دارد،
 `findings` خالی است و `unstructured` برابر `true` است. `usage.server_tool_use`
-مقدار `foldrun_review_requests` را اضافه می‌کند. پیش از اقدام بر اساس یک یافته، آن را در کد بررسی کنید؛ بازبین ممکن است اشتباه کند.
+مقدار `code_review_requests` را اضافه می‌کند. پیش از اقدام بر اساس یک یافته، آن را در کد بررسی کنید؛ بازبین ممکن است اشتباه کند.
 
 همین بازبینی بدون مدلی از خودتان:
 
