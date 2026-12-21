@@ -597,8 +597,8 @@ koder agent run analyst --to sales --task "and April?" --context order-42
 ```
 
 API همین فیلد را می‌پذیرد: `context` روی `POST …/agents/<agent>/run` و
-`POST …/flows/<flow>/run` (نه همراه با `from`)، و روی `run_agent` و
-`run_flow` در MCP. از طریق [A2A](a2a)، `contextId` یک وظیفه همان context آن
+`POST …/flows/<flow>/run` (نه همراه با `from`)، و روی `agent_run` و
+`flow_run` در MCP. از طریق [A2A](a2a)، `contextId` یک وظیفه همان context آن
 است.
 
 **چه چیزی نوبت قبلی سازمان می‌شود:** اجرایی از همان پروژه و context، کامل‌شده یا
@@ -877,7 +877,7 @@ koder agent run analyst --to sales --task "what changed?" --file ./local/v2.pdf
 `storage/inputs/<upload id>/` بارگذاری می‌شود؛ هر چیز دیگری مسیر فضای
 ذخیره‌سازی است. API `inputs: ["briefs/brief.pdf"]` را روی
 `POST …/agents/<agent>/run` و `POST …/flows/<flow>/run` (نه همراه با `from`)
-می‌پذیرد، و `run_agent` و `run_flow` در MCP هم همین‌طور. در داشبورد،
+می‌پذیرد، و `agent_run` و `flow_run` در MCP هم همین‌طور. در داشبورد،
 **اجرا با…** روی یک فلو فهرست **فایل‌ها** دارد.
 
 - **هنگام ساخته شدن اجرا ثابت می‌شود.** اجرا بایت‌هایی را نگه می‌دارد که هر
@@ -962,7 +962,7 @@ koder agent run support --to helpdesk --task "summarise the ticket" --customer c
 ```
 
 API `customer` را روی `POST …/agents/<agent>/run` و
-`POST …/flows/<flow>/run` می‌پذیرد، و `run_agent` و `run_flow` در MCP هم
+`POST …/flows/<flow>/run` می‌پذیرد، و `agent_run` و `flow_run` در MCP هم
 همین‌طور. اجرای دوباره برای همان مشتری است.
 
 نتیجه‌های آن:
