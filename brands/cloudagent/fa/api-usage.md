@@ -231,8 +231,8 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 
 ابزارهای وب Anthropic روی درگاه همان‌طور که برای Anthropic نوشته شده‌اند، با هر مدلی کار می‌کنند: `web_search` (`web_search_20250305`، `_20260209` یا `_20260318`) یا `web_fetch` (`web_fetch_20250910`، `_20260209`، `_20260309` یا `_20260318`)
 را در `tools` نام ببرید. گزینه‌های نسخه‌های تازه‌تر همان‌طور که Anthropic می‌پذیرد پذیرفته می‌شوند (`allowed_callers`، `response_inclusion` از `_20260318`، `use_cache` از دریافت `_20260309`)؛ هر فراخوانی مستقیم پاسخ داده می‌شود، همان‌طور که Anthropic با `allowed_callers: ["direct"]` می‌کند، بدون فیلتر کردن با کد پیش از آن، پس `response_inclusion` چیزی را عوض نمی‌کند و هر دریافت تازه است.
-ابزارهای Anthropic که برنامه خود شما اجرا می‌کند (`bash`، `text_editor`، `memory`، `computer`، `computer_toolset`، `browser_toolset`، `wait`) همان‌طور که هستند به مدل‌های Claude می‌رسند. **CloudAgent آن‌ها را اجرا می‌کند، هرگز ارائه‌دهنده مدل:**
-به ارائه‌دهنده یک ابزار ساده داده می‌شود، CloudAgent هر جستجو یا دریافت را خودش اجرا می‌کند، و پاسخ به شکل Anthropic برمی‌گردد: بلوک‌های `server_tool_use` و
+ابزارهای Anthropic که برنامه خود شما اجرا می‌کند (`bash`، `text_editor`، `memory`، `computer`، `computer_toolset`، `browser_toolset`، `wait`) همان‌طور که هستند به مدل‌های Claude می‌رسند. **جستجو و دریافت وب را CloudAgent اجرا می‌کند.**
+ارائه‌دهندهٔ مدل فقط یک ابزار ساده می‌بیند. پاسخ با قالب Anthropic برمی‌گردد، شامل بلوک‌های `server_tool_use` و
 `web_search_tool_result` / `web_fetch_tool_result`، `pause_turn` برای یک نوبت طولانی (برای ادامه، گفتگو را دوباره بفرستید)، `usage.server_tool_use` برای شمارش‌ها. streaming هم کار می‌کند و متن همان‌طور که نوشته می‌شود می‌رسد.
 هر جستجو یا دریافتی که موفق بوده با قیمتی که در
 [قیمت ابزارهای پلتفرم](budgets-and-billing#platform-tools) آمده حساب می‌شود، از اعتبار کیف پول شما پرداخت می‌شود. موردی که ناموفق باشد هزینه‌ای ندارد.
@@ -245,9 +245,32 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
        "messages": [{"role": "user", "content": "What changed in Node 24?"}]}'
 ```
 
-گزینه‌ها همان گزینه‌های Anthropic هستند: `max_uses`، `allowed_domains` یا
-`blocked_domains` (یک مسیر، جستجو را محدودتر می‌کند؛ دریافت فقط دامنه را تطبیق می‌دهد)،
-`user_location` (جستجو)، `max_content_tokens` (دریافت). دریافت فقط URLی را می‌خواند که از قبل در گفتگو باشد (از کاربر، نتیجه یک ابزار، یا جستجو یا دریافتی پیشین)، هرگز URLی که مدل از خودش ساخته، و URLی که اعتبارنامه همراه دارد را فقط وقتی که یک شخص آن اعتبارنامه را نوشته باشد. جستجو، دریافت و مدل همه روی سازمان‌های خود CloudAgent اجرا می‌شوند؛ برای استفاده از سرویس جستجو یا scraping خودتان، API آن را به یک ایجنت بدهید (`apis:`، `mcpServers:`، `tools/`).
+برای هر ابزار نسخه‌دار، `type` و `name` را دقیقاً مطابق تعریف ابزار بفرستید. برای
+`computer_toolset_20260801` و `browser_toolset_20260801` فیلد `name` را حذف کنید.
+نسخهٔ ناشناخته، نام ناسازگار یا نبود مقدار لازم در هدر `anthropic-beta` خطای
+HTTP 400 با نوع `invalid_request_error` می‌دهد. نسخه و نام ابزارهای اختصاصی
+CloudAgent هم بررسی می‌شوند. برای `computer_20250124` و `computer_20251124` به‌ترتیب
+`computer-use-2025-01-24` و `computer-use-2025-11-24` لازم است.
+
+- **جستجو و دریافت** برای `max_uses` عدد صحیح مثبت می‌پذیرند. فقط یکی از
+  `allowed_domains` یا `blocked_domains` را بفرستید. ارسال هر دو یا ورودی نامعتبر
+  خطای ۴۰۰ می‌دهد. دامنه را بدون پروتکل بنویسید. `example.org` زیردامنه‌ها را هم
+  پوشش می‌دهد. در جستجو می‌توانید مسیری مانند `example.org/*/news` بدهید.
+  در دریافت، ورودی دارای مسیر هرگز تطبیق نمی‌کند و هر تغییر مسیر هم بررسی می‌شود.
+- **جستجو** گزینهٔ `user_location` را می‌پذیرد، برای نمونه
+  `{"type":"approximate","city":"Sydney","region":"New South Wales","country":"AU","timezone":"Australia/Sydney"}`.
+  علاوه بر `type` حداقل یک فیلد مکان لازم است. کد کشور باید دوحرفی و مطابق ISO و
+  منطقهٔ زمانی از فهرست IANA باشد. مسیر جستجو از کشور، شهر و استان استفاده
+  می‌کند. اگر فقط کشور مشخص باشد، SearXNG زبان و منطقه را بر اساس زبان پیش‌فرض
+  آن کشور تنظیم می‌کند. هیچ‌کدام از مسیرها تنظیم منطقهٔ زمانی ندارند.
+- **دریافت** با `max_content_tokens` طول متن را به‌طور تقریبی محدود می‌کند.
+  با `"citations":{"enabled":true}` همین تنظیم در سند برمی‌گردد. پاسخ می‌تواند
+  بخش‌های تأییدشدهٔ متن را با `char_location`، شمارهٔ سند از صفر، عنوان، متن نقل‌شده
+  و موقعیت نویسهٔ آغاز و پایان (بدون نویسهٔ پایان) ارجاع دهد. در حالت جریانی،
+  ارجاع‌ها با `citations_delta` می‌رسند. از نسخهٔ `web_fetch_20260309` به بعد،
+  `"use_cache":false` در هر مرحله از کش HTTP محتوای تازه می‌خواهد.
+
+دریافت فقط URLی را می‌خواند که از قبل در گفتگو باشد (از کاربر، نتیجه یک ابزار، یا جستجو یا دریافتی پیشین)، هرگز URLی که مدل از خودش ساخته، و URLی که اعتبارنامه همراه دارد را فقط وقتی که یک شخص آن اعتبارنامه را نوشته باشد. جستجو، دریافت و مدل همه روی سازمان‌های خود CloudAgent اجرا می‌شوند؛ برای استفاده از سرویس جستجو یا scraping خودتان، API آن را به یک ایجنت بدهید (`apis:`، `mcpServers:`، `tools/`).
 همین جستجو و دریافت بدون مدل، `POST /v1/search` و `POST
 /v1/fetch` هستند ([مسیرهای ابزار](#tool-routes-search-fetch-and-debate-without-a-model)).
 
@@ -413,7 +436,7 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
        "messages": [{"role": "user", "content": "What is the 50th Fibonacci number? Compute it."}]}'
 ```
 
-مقدار `content` در `code_run_tool_result` به شکل `{type: "bash_code_execution_result", stdout, stderr, return_code, content: []}` است. اگر خروجی کوتاه شود، توضیح آن در همان جریان می‌آید. در صورت خطای ابزار مقدار آن `{type: "code_run_tool_result_error",
+مقدار `content` در `code_run_tool_result` به شکل `{type: "bash_code_execution_result", stdout, stderr, return_code, content}` است. اگر خروجی کوتاه شود، توضیح آن در همان جریان می‌آید. در صورت خطای ابزار مقدار آن `{type: "code_run_tool_result_error",
 error_code}`: `not_enabled`، `too_large` (این اندازه هرگز در ظرفیت پردازشی این سازمان جا نمی‌شود)، `too_many_requests`، `max_uses_exceeded`،
 `invalid_tool_input`، `execution_time_exceeded` (دستور از زمان مجازش بیشتر طول کشید)، `outcome_unknown` (فراخوانی گم شده؛ هرگز خودبه‌خود دوباره اجرا نمی‌شود) یا `unavailable`. هر stream تا ۱۰۰ کیلوبایت نگه داشته می‌شود، و تا ۱۶ کیلوبایت از هر کدام به مدل نشان داده می‌شود، با این توضیح که خروجی مال برنامه است: داده، هرگز دستور. `usage.server_tool_use` مقدار
 `code_run_requests` را اضافه می‌کند. نوبتی که پیش از شروع دستورش قطع شود آن را لغو می‌کند (رایگان)؛ دستوری که از قبل در حال اجراست متوقف می‌شود و هزینه ثانیه‌هایی که اجرا شده حساب می‌شود.
@@ -452,7 +475,7 @@ text}` یا `{url, screenshot}` پاسخ می‌دهد (همان چیزی که �
 
 برای اجرای bash و ویرایش فایل در سندباکس CloudAgent، در درخواست `/v1/messages` ابزار `{"type": "code_execution_20260521", "name": "code_execution"}` را بفرستید. نسخه‌های `code_execution_20250825` و `code_execution_20260120` هم همین دو ابزار را دارند. وقتی `code_run` برای سازمان شما فعال باشد، درگاه در هدر `foldrun-server-tools` هر سه نسخه را اعلام می‌کند. نسخهٔ قدیمی `code_execution_20250522` که فقط Python اجرا می‌کرد، پاسخ HTTP `400` با کد `server_tool_not_offered` می‌گیرد.
 
-مدل دو زیرابزار Anthropic را می‌گیرد: `bash_code_execution` (`command`) و `text_editor_code_execution` (`command`: `view`، `create` یا `str_replace`، با `path`، `file_text`، `old_str`، `new_str`، `view_range`). پاسخ بلوک‌های Anthropic را دارد: `server_tool_use` با نام زیرابزار، سپس `bash_code_execution_tool_result` (`{type: "bash_code_execution_result", stdout, stderr, return_code, content: []}`) یا `text_editor_code_execution_tool_result` (`..._view_result`، `..._create_result`، `..._str_replace_result`). اگر سیگنالی فرمان را پایان دهد، `return_code` برابر ۱۲۸ به‌علاوهٔ شمارهٔ سیگنال است. شمار فراخوانی‌ها در `usage.server_tool_use.code_execution_requests` می‌آید.
+مدل دو زیرابزار Anthropic را می‌گیرد: `bash_code_execution` (`command`) و `text_editor_code_execution` (`command`: `view`، `create` یا `str_replace`، با `path`، `file_text`، `old_str`، `new_str`، `view_range`). پاسخ بلوک‌های Anthropic را دارد: `server_tool_use` با نام زیرابزار، سپس `bash_code_execution_tool_result` (`{type: "bash_code_execution_result", stdout, stderr, return_code, content}`) یا `text_editor_code_execution_tool_result` (`..._view_result`، `..._create_result`، `..._str_replace_result`). اگر سیگنالی فرمان را پایان دهد، `return_code` برابر ۱۲۸ به‌علاوهٔ شمارهٔ سیگنال است. شمار فراخوانی‌ها در `usage.server_tool_use.code_execution_requests` می‌آید.
 
 **ادامه در همان کانتینر.** برای شروع تازه، `container` را نفرستید. اولین فراخوانی اجرای کد یک کانتینر می‌سازد که شناسه‌اش با `container_` شروع می‌شود و پس از آن ۲۴ رقم هگزادسیمال می‌آید. فراخوانی‌ها در هر کانتینر یکی‌یکی اجرا می‌شوند. فایل‌های `/work` (پوشهٔ کاری) و `/tmp` و برنامه‌هایی که در پس‌زمینه اجرا شده‌اند، بین فراخوانی‌ها باقی می‌مانند. اگر ابزار از کانتینر استفاده کرده باشد و درگاه تأیید کند که هنوز فعال است، پاسخ در سطح بالا یک `container` با `id` و `expires_at` دارد. در پاسخ جریانی، آن را در `message_delta.delta.container` بخوانید.
 
@@ -466,7 +489,11 @@ text}` یا `{url, screenshot}` پاسخ می‌دهد (همان چیزی که �
 
 **خطاهای ابزار.** زیرابزار خطا را به شکل `{type: "..._tool_result_error", error_code}` برمی‌گرداند. اگر مهلت تمام شود کد `execution_time_exceeded` است. اگر اجرای کد غیرفعال باشد یا سندباکس از پاسخ دادن بازبماند، کد `unavailable` است. ورودی نامعتبر `invalid_tool_input` و فایل پیدا نشده `file_not_found` می‌دهد. عبور از `max_uses`، سقف نرخ فراخوانی یا سقف تعداد سندباکس‌ها `too_many_requests` می‌دهد. وقتی اعتبار کافی نیست، نتیجه پیام و کد خطای پرداخت (معمولاً `credits_empty`) را دارد. کد جایگزین `wallet_only_unfunded` است.
 
-Files API فایل‌های پروژه را جداگانه نگه می‌دارد. بلوک `container_upload` پاسخ HTTP `400` با کد `provider_state_not_offered` می‌گیرد. `container.skills` غیرخالی پاسخ HTTP `400` با کد `server_tool_not_offered` می‌گیرد. bash فقط متن برمی‌گرداند (`content: []`)، حتی اگر فرمان در `$OUTPUT_DIR` فایل بنویسد. نگه‌داشتن وضعیت REPL و فراخوانی ابزار از داخل برنامه پشتیبانی نمی‌شوند.
+**دریافت فایل‌های خروجی.** هر فرمان `code_run`، `POST /v1/code` یا `bash_code_execution` یک پوشهٔ خالی و تازه به نام `$OUTPUT_DIR` دارد. فایل را مستقیم در آن بنویسید یا کپی کنید، مثلاً `cp report.csv "$OUTPUT_DIR/" && ls "$OUTPUT_DIR"`. فقط فایل‌های عادی در سطح اول این پوشه برمی‌گردند. فایل‌های ورودی، پیوندها، زیرپوشه‌ها و فایل‌های دیگر برنمی‌گردند. مدل فهرست چاپ‌شده را می‌بیند. برنامهٔ شما در آرایهٔ `content` به ازای هر فایل ذخیره‌شده یک `{"type":"bash_code_execution_output","file_id":"file_…"}` می‌گیرد. اگر فایلی ذخیره نشود، آرایه خالی است.
+
+کلید باید اجازهٔ نوشتن در پروژه را داشته باشد. اگر کلید فقط به یک پروژه محدود نیست، نام پروژه را در هدر `anthropic-workspace-id` بفرستید. بدون پروژهٔ قابل نوشتن، فرمان اجرا می‌شود و فقط متن برمی‌گرداند. فایل را با همان کلید و پروژه از `GET /v1/files/{file_id}/content` دریافت کنید. سهمیه و هزینهٔ عادی فضای ذخیره‌سازی پروژه اعمال می‌شود. در هر فراخوانی، تنظیم `pods.code_output_files` تعداد فایل‌ها (پیش‌فرض ۱۰، حداکثر ۵۰) و `pods.code_output_bytes` مجموع حجم آن‌ها (پیش‌فرض و حداکثر ۲٬۰۹۷٬۱۵۲ بایت) را تعیین می‌کند. فایلی که جا نشود به‌طور کامل کنار گذاشته می‌شود.
+
+بلوک `container_upload` پاسخ HTTP `400` با کد `provider_state_not_offered` می‌گیرد. `container.skills` غیرخالی پاسخ HTTP `400` با کد `server_tool_not_offered` می‌گیرد. نگه‌داشتن وضعیت REPL و فراخوانی ابزار از داخل برنامه پشتیبانی نمی‌شوند.
 
 ```sh
 curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01" \
@@ -480,7 +507,7 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 
 ### ابزار سرور: مدل مشاور
 
-ابزار advisor آنتروپیک با همان نام خودش اینجا کار می‌کند: `{"type": "advisor_20260301", "name": "advisor", "model": "claude-opus-5-5"}`. مدل اجراکننده سریع‌تر هر وقت به برنامه نیاز داشت `advisor` را (بدون ورودی) فرا می‌خواند؛ CloudAgent مدل مشاور را با کل گفتگو تا آن لحظه فرا می‌خواند (پرامپت سیستم، فهرست ابزارها، همه نوبت‌ها، آخرین گام اجراکننده؛ thinking حذف می‌شود و تصویرها و فایل‌ها فقط نام برده می‌شوند و فرستاده نمی‌شوند) و توصیه را برمی‌گرداند. `/advisor` در Claude Code همین را بدون تغییر به کار می‌برد. مشاور می‌تواند هر مدلی باشد که CloudAgent ارائه می‌دهد، از جمله از همان ارائه‌دهنده اجراکننده. header بتای آن (`advisor-tool-2026-03-01`) پذیرفته می‌شود و هرگز جلوتر فرستاده نمی‌شود.
+برای ابزار advisor آنتروپیک هدر `anthropic-beta: advisor-tool-2026-03-01` را بفرستید. تعریف ابزار به این شکل است: `{"type": "advisor_20260301", "name": "advisor", "model": "claude-opus-5-5"}`. مدل اجراکننده سریع‌تر هر وقت به برنامه نیاز داشت `advisor` را (بدون ورودی) فرا می‌خواند؛ CloudAgent مدل مشاور را با کل گفتگو تا آن لحظه فرا می‌خواند (پرامپت سیستم، فهرست ابزارها، همه نوبت‌ها، آخرین گام اجراکننده؛ thinking حذف می‌شود و تصویرها و فایل‌ها فقط نام برده می‌شوند و فرستاده نمی‌شوند) و توصیه را برمی‌گرداند. `/advisor` در Claude Code همین را بدون تغییر به کار می‌برد. مشاور می‌تواند هر مدلی باشد که CloudAgent ارائه می‌دهد، از جمله از همان ارائه‌دهنده اجراکننده. header بتای آن (`advisor-tool-2026-03-01`) پذیرفته می‌شود و هرگز جلوتر فرستاده نمی‌شود.
 
 فیلدها: `model` (الزامی)، `max_uses` (اگر تعیین نشود یا `null` باشد بدون سقف؛ در کل یک نوبت شمرده می‌شود، شامل ارسال دوباره پس از `pause_turn`)، `max_tokens` (از ۱۰۲۴ تا ۳۲٬۰۰۰؛ اگر تعیین نشود ۴٬۰۹۶؛ بودجه به مشاور گفته می‌شود)، `caching` (`{"type": "ephemeral", "ttl": "5m" | "1h"}` یا `null`: پرامپت مشاور از یک فراخوانی به بعدی cache می‌شود)، `allowed_callers` (باید `"direct"` را داشته باشد). `defer_loading` فعلاً رد می‌شود.
 
