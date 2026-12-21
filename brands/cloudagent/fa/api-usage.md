@@ -503,7 +503,33 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
        "messages": [{"role": "user", "content": "Write primes.py printing the primes under 100, then run it."}]}'
 ```
 
-ابزار سروری که پشتیبانی نمی‌شود (مانند یک MCP toolset)، یا ابزار سروری که در میانهٔ گفتگو اضافه شود، پاسخ HTTP `400` با کد `server_tool_not_offered` می‌گیرد. درخواستی که `mcp_servers` داشته باشد پاسخ HTTP `400` با کد `provider_state_not_offered` می‌گیرد.
+ابزار سروری که پشتیبانی نمی‌شود یا در میانهٔ گفتگو اضافه شود، پاسخ HTTP `400` با کد `server_tool_not_offered` می‌گیرد.
+
+### ابزارهای MCP راه دور
+
+در درخواست `POST /v1/messages` هدر `anthropic-beta: mcp-client-2026-11-21` را بفرستید و فیلدهای زیر را در کنار `model`، `max_tokens` و `messages` قرار دهید. نشانی و نام ابزار نمونه را با مقادیر سرور خود جایگزین کنید.
+
+```json
+{
+  "mcp_servers": [
+    {"type": "url", "name": "calendar", "url": "https://calendar.example.com/mcp"}
+  ],
+  "tools": [
+    {
+      "type": "mcp_toolset",
+      "mcp_server_name": "calendar",
+      "default_config": {"enabled": false},
+      "configs": {"search_events": {"enabled": true}}
+    }
+  ]
+}
+```
+
+در هر درخواست برای هر سرور یک نام یکتا و دقیقاً یک مجموعه‌ابزار با همان نام تعریف کنید. اگر هدر بتا را نفرستید، نام‌ها یکسان نباشند یا تنظیمات نامعتبر باشند، پاسخ HTTP `400` با نوع `invalid_request_error` می‌گیرید. نام‌های ناشناخته در `configs` پذیرفته می‌شوند. به‌طور پیش‌فرض همهٔ ابزارها فعال‌اند و از ابتدا بارگذاری می‌شوند. نمونهٔ بالا فقط `search_events` را فعال می‌کند. برای غیرفعال کردن چند ابزار، `default_config` را حذف کنید و برای همان ابزارها `enabled` را روی `false` بگذارید. با جستجوی ابزار و `defer_loading` برابر با `true`، توضیحات ابزار هنگام نیاز بارگذاری می‌شود. تنظیم هر ابزار فقط همان گزینه را در `default_config` بازنویسی می‌کند.
+
+CloudAgent با Streamable HTTP یا SSE به سرورهای عمومی HTTPS وصل می‌شود. نشانی‌های خصوصی و تغییر مسیر پذیرفته نمی‌شوند. برای احراز هویت، `authorization_token` را بدون پیشوند Bearer در مشخصات سرور بنویسید. فقط همان سرور توکن را دریافت می‌کند. آرگومان‌های ابزار به سرور و نتیجه به مدل فرستاده می‌شود. فقط ابزارهای مورد اعتماد را فعال کنید. فراخوانی MCP رایگان است. هزینهٔ توکن‌های مدل و دیگر ابزارهای پولی طبق معمول محاسبه می‌شود.
+
+در پاسخ JSON و پاسخ جریانی، بلوک `mcp_tool_use` شامل `server_name` است و از طریق `tool_use_id` به `mcp_tool_result` مربوط می‌شود. نتیجه شامل `is_error` و فهرست بلوک‌های محتواست. محتوای پاسخ دستیار را در نوبت بعد بدون تغییر بفرستید. در بتای فعلی، اگر فهرست ابزارها را ثابت نکرده باشید، ابتدا `mcp_tool_listing` می‌آید. برای ثابت نگه داشتن فهرست، همین بلوک را در تاریخچه بفرستید یا `tools` آن را در مجموعه‌ابزار کپی کنید. بتای `mcp-client-2026-09-15` هم فهرست ثابت را می‌پذیرد ولی تصویر برنمی‌گرداند. بتای `mcp-client-2025-11-20` هیچ‌یک از این دو قابلیت را ندارد. در هر درخواست فقط یک بتای MCP انتخاب کنید. [راهنمای اتصال MCP در Anthropic](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) و [مرجع ابزارها](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference) را ببینید.
 
 ### ابزار سرور: مدل مشاور
 
