@@ -175,7 +175,7 @@ tools:
 
 شکل اعلام‌شده در فایل یک خط باقی می‌ماند؛ پهنا از داده‌ها می‌آید.
 `each: items` روی آرایه‌ای که یک ایجنت قبلی با `output: json` برگردانده پخش می‌شود،
-و `each: rows of workspace/storage/leads.csv` روی یک CSV.
+و `each: rows of project/storage/leads.csv` روی یک CSV.
 
 ### ترکیب {#composition}
 
