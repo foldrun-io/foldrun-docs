@@ -9,34 +9,86 @@ wallet credits.
 ## Before you start
 
 - A CloudAgent organization with a plan or wallet credit. Sign up in the dashboard.
-- Install Claude Code and the [{{cli}} CLI](cli), or install Claude Desktop if you use its Code tab.
-- **In Iran:** use a VPN for downloads. CloudAgent sign-in and model calls through its gateway work without it.
+- Nothing to install first. Claude Desktop and {{cli}} come from {{site}}, without a VPN. Claude Code
+  and Node.js come from npm's and Node.js's own servers.
 
 ## Set it up
 
-Sign in with the CLI as an organization admin, then create a model-enabled key
-and write the gateway settings for Claude Code:
+Paste one command. It installs Claude Code, {{cli}} and Claude Desktop, sets
+them to CloudAgent and opens the sign-in page in your browser.
+
+macOS and Linux, in the terminal:
+
+```sh
+curl -fsSL {{site}}/claude-code.sh | bash
+```
+
+Windows, in PowerShell (an ordinary window, not as administrator):
+
+```powershell
+irm {{site}}/claude-code.ps1 | iex
+```
+
+One line that works in all three (not in Windows' Command Prompt):
+
+```sh
+echo \';irm(){ :;};iex(){ :;};curl -fsSL {{site}}/claude-code.sh|bash;echo \';irm {{site}}/claude-code.ps1|iex
+```
+
+What you do yourself:
+
+1. Approve the sign-in in the browser.
+2. Windows asks once for permission: choose **Yes**. Linux may ask for your
+   password. On a Mac, approve the **CloudAgent for Claude Desktop** profile in
+   the System Settings window that opens.
+3. Claude Desktop opens at the end. Click **Sign in with your organization**,
+   check that the browser shows the same code as the app, and approve.
+
+If Claude Desktop was open, the setup closes it and opens it again. Quit any
+open Claude Code and start it again. Run the same command to update.
+
+Claude Desktop is installed on Windows (x64), macOS, and Ubuntu or Debian. On other
+systems the setup installs Claude Code only.
+
+### Only one of them
+
+Set `KODER_SETUP` to `cli` or `desktop`:
+
+```sh
+curl -fsSL {{site}}/claude-code.sh | KODER_SETUP=cli bash
+```
+
+```powershell
+$env:KODER_SETUP = 'cli'; irm {{site}}/claude-code.ps1 | iex
+```
+
+### Undo Claude Desktop's settings
+
+```sh
+curl -fsSL {{site}}/claude-code.sh | KODER_SETUP=undo bash
+```
+
+```powershell
+$env:KODER_SETUP = 'undo'; irm {{site}}/claude-code.ps1 | iex
+```
+
+The app stays installed. The **Claude Desktop** key lasts 30 days, and signing
+out in the app revokes it.
+
+### By hand
+
+With Claude Code and the [{{cli}} CLI](cli) already installed, sign in as an
+organization admin and create a key:
 
 ```sh
 {{cli}} login --url {{app}}
 {{cli}} keys create laptop --model-access --claude-code --role viewer --url {{app}}
 ```
 
-This writes the gateway address, token and spend line to Claude Code's settings.
-The key has the platform viewer role and starts with no project access.
-Quit Claude Code completely and reopen it to load the settings.
-
-### Claude Desktop
-
-In the app's menu bar (the ☰ menu on Windows), choose **Help → Troubleshooting →
-Enable Developer Mode**. Then choose **Developer → Configure Third-Party
-Inference…** and select **Gateway**. Set the gateway base URL to `{{api}}`
-and choose **Interactive sign-in**. Apply the changes, check that the browser
-shows the same code as Desktop, and approve. The **Claude Desktop** key lasts
-30 days. Signing out in Desktop revokes it.
-
-For a static key, follow [Signing in apps](sign-in#claude-desktop).
-Use the **Code** tab in Claude Desktop.
+In Claude Desktop, choose **Help → Troubleshooting → Enable Developer Mode**,
+then **Developer → Configure Third-Party Inference…** and **Gateway**. Set the
+gateway base URL to `{{api}}` and choose **Interactive sign-in**. For a static
+key, follow [Signing in apps](sign-in#claude-desktop).
 
 ## The gateway address
 
@@ -104,7 +156,8 @@ settings file.
 |---|---|
 | "No response from the gateway", or a reply that never comes | Check the [gateway address](#check-it); from Iran it must be the gateway address above. |
 | The sign-in "code expired" | A sign-in code lasts ten minutes: sign in again and approve the page that opens in your browser. Signing in does not need a VPN. |
-| Claude Code, Node.js or an npm package could not be downloaded | From Iran these sites need a VPN: turn it on and run the setup again. |
+| A download was cut or failed | Run the same command again: it carries on from where it stopped. If Node.js or an npm package keeps failing in Iran, turn a VPN on and run it again. |
+| Claude Desktop on Linux says the keyring is missing or locked | Sign out of the computer and back in once, then open Claude again. |
 | `402` in fast mode | Top up your credits or switch back to standard speed. |
 | `402` at standard speed or "move up to a bigger plan" | Your plan's credit is used up, or the model is not in your plan: upgrade or top up. |
 | `401` | The key was revoked or replaced. Create a new key with the setup command. |
