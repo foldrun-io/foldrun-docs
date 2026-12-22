@@ -103,7 +103,7 @@ or model call that needs more credits than are available returns this shape.
   "error": {
     "type": "credits_empty",
     "message": "You're out of credits (0 left). Tools, cloud runs, compute, storage and other models are paid from credits. Top up at https://dash.foldrun.io/dashboard/billing",
-    "needs": { "balance": "credits", "name": "web_search" },
+    "needs": { "balance": "credits", "name": "daily-report" },
     "balances": { "credits": 0, "subscription_credit": null },
     "plan_adds": null,
     "top_up_url": "https://dash.foldrun.io/dashboard/billing"
@@ -113,7 +113,8 @@ or model call that needs more credits than are available returns this shape.
 
 One credit is $0.01. Balances are rounded down to whole credits. Work in
 progress can reserve credits, so a positive balance may still be too small.
-`needs.name` is the tool, model or run name when known. Use `top_up_url` for
+`needs.name` is the tool, model or run name when known. A tool's message is
+shorter and names the tool: the credits "have run out, so web search can't run". Use `top_up_url` for
 the organization's billing page. A refused optional server tool reports the type in
 `error_code` and the same message in its result. MCP returns the error body
 in `result.structuredContent` and its message in the text result. The MCP
@@ -131,6 +132,11 @@ Fast mode always uses credits. If there are too few, the error is
 `plan_adds` lists the monthly grants, for example
 `{"subscription_credit": 50000, "credits": 300}`. Without a plan,
 `plan_adds` and `balances.subscription_credit` are both `null`.
+
+In Claude Code, Claude is asked to pass this message on to you with the
+top-up link. It also tells you once a day, after a tool runs, when your
+credits are running low. Your own apps, the Agent SDK, `claude -p`, GitHub actions, batches
+and calls made for an end customer never get either line.
 -->
 
 Earlier pins on versioned run routes keep their previous error codes, such
