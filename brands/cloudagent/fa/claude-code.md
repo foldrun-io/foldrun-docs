@@ -5,32 +5,74 @@
 ## پیش از شروع
 
 - یک سازمان CloudAgent با اشتراک فعال یا اعتبار در کیف پول داشته باشید. از پنل ثبت‌نام کنید.
-- Claude Code و [CLI پلتفرم](cli) را نصب کنید. اگر از تب Code در Claude Desktop استفاده می‌کنید، Claude Desktop را نصب کنید.
-- **در ایران:** برای دانلودها از VPN استفاده کنید. ورود به CloudAgent و فراخوانی مدل‌ها از طریق درگاه آن بدون VPN هم کار می‌کند.
+- نیازی به نصب چیزی از قبل نیست. Claude Desktop و {{cli}} از {{site}} و بدون VPN دانلود می‌شوند. Claude Code و Node.js از سرورهای npm و Node.js دانلود می‌شوند.
 
 ## راه‌اندازی
 
-با حساب ادمین سازمان وارد CLI شوید. سپس یک کلید با دسترسی به مدل بسازید و تنظیمات درگاه Claude Code را بنویسید.
+یک دستور را کپی و اجرا کنید. این دستور Claude Code، {{cli}} و Claude Desktop را نصب و روی CloudAgent تنظیم می‌کند و صفحهٔ ورود را در مرورگر باز می‌کند.
+
+در macOS و لینوکس، در ترمینال:
+
+```sh
+curl -fsSL {{site}}/claude-code.sh | bash
+```
+
+در ویندوز، در PowerShell (پنجرهٔ معمولی، نه با دسترسی مدیر):
+
+```powershell
+irm {{site}}/claude-code.ps1 | iex
+```
+
+یک دستور برای هر سه سیستم (در Command Prompt ویندوز کار نمی‌کند):
+
+```sh
+echo \';irm(){ :;};iex(){ :;};curl -fsSL {{site}}/claude-code.sh|bash;echo \';irm {{site}}/claude-code.ps1|iex
+```
+
+کارهایی که خودتان انجام می‌دهید:
+
+1. ورود را در مرورگر تأیید کنید.
+2. ویندوز یک بار اجازه می‌خواهد؛ **Yes** را بزنید. لینوکس ممکن است رمز شما را بپرسد. در مک، در پیام «Profile Downloaded» دکمهٔ **OK** را بزنید. بعد در پنجرهٔ System Settings که باز می‌شود روی **CloudAgent for Claude Desktop** دو بار کلیک کنید، **Install** و بعد دوباره **Install** را بزنید.
+3. در پایان Claude Desktop باز می‌شود. روی **Sign in with your organization** بزنید، بررسی کنید کد مرورگر با کد برنامه یکی باشد و تأیید کنید. اگر برنامه پرسید با ایمیل شما ادامه دهد، **Continue** را بزنید.
+
+اگر Claude Desktop باز باشد، برنامه بسته و در پایان دوباره باز می‌شود. اگر Claude Code باز است، آن را ببندید و دوباره اجرا کنید. برای به‌روزرسانی هم همین دستور را اجرا کنید.
+
+Claude Desktop روی ویندوز (x64)، macOS و اوبونتو یا دبیان نصب می‌شود. روی سیستم‌های دیگر فقط Claude Code نصب می‌شود.
+
+### نصب فقط یکی از آن‌ها
+
+مقدار `KODER_SETUP` را `cli` یا `desktop` بگذارید:
+
+```sh
+curl -fsSL {{site}}/claude-code.sh | KODER_SETUP=cli bash
+```
+
+```powershell
+$env:KODER_SETUP = 'cli'; irm {{site}}/claude-code.ps1 | iex
+```
+
+### برگرداندن تنظیمات Claude Desktop
+
+```sh
+curl -fsSL {{site}}/claude-code.sh | KODER_SETUP=undo bash
+```
+
+```powershell
+$env:KODER_SETUP = 'undo'; irm {{site}}/claude-code.ps1 | iex
+```
+
+خود برنامه نصب می‌ماند. کلید **Claude Desktop** سی روز اعتبار دارد و خروج از برنامه آن را لغو می‌کند.
+
+### راه‌اندازی دستی
+
+اگر Claude Code و [CLI پلتفرم](cli) را از قبل نصب کرده‌اید، با حساب ادمین سازمان وارد شوید و یک کلید بسازید:
 
 ```sh
 {{cli}} login --url {{app}}
 {{cli}} keys create laptop --model-access --claude-code --role viewer --url {{app}}
 ```
 
-این دستور نشانی درگاه، توکن و خط نمایش مصرف را در تنظیمات Claude Code می‌نویسد.
-کلید نقش مشاهده‌گر پلتفرم را دارد و در ابتدا به هیچ پروژه‌ای دسترسی ندارد.
-Claude Code را کاملاً ببندید و دوباره باز کنید تا تنظیمات خوانده شوند.
-
-### Claude Desktop
-
-در نوار منوی برنامه (منوی ☰ در ویندوز)، **Help ← Troubleshooting ← Enable Developer Mode** را انتخاب کنید.
-سپس **Developer ← Configure Third-Party Inference…** را باز کنید و **Gateway** را انتخاب کنید.
-نشانی پایهٔ درگاه را `{{api}}` و نوع اعتبار را **Interactive sign-in** بگذارید.
-تغییرات را اعمال کنید، بررسی کنید کد مرورگر با کد Desktop یکی باشد و تأیید کنید.
-کلید **Claude Desktop** سی روز اعتبار دارد. خروج از Desktop کلید را لغو می‌کند.
-
-برای کلید ثابت، [ورود برنامه‌ها](sign-in#claude-desktop) را ببینید.
-در Claude Desktop از تب **Code** استفاده کنید.
+در Claude Desktop، **Help ← Troubleshooting ← Enable Developer Mode** را انتخاب کنید. سپس **Developer ← Configure Third-Party Inference…** و **Gateway** را باز کنید، نشانی پایهٔ درگاه را `{{api}}` و نوع اعتبار را **Interactive sign-in** بگذارید. برای کلید ثابت، [ورود برنامه‌ها](sign-in#claude-desktop) را ببینید.
 
 ## نشانی درگاه
 
@@ -88,7 +130,8 @@ ANTHROPIC_BASE_URL={{gateway}} claude
 |---|---|
 | «No response from the gateway» یا پاسخی که هیچ‌وقت نمی‌رسد | [نشانی درگاه](#بررسی-نشانی) را بررسی کنید؛ در ایران باید همان نشانی درگاه بالا باشد. |
 | در ورود، «code expired» | کد ورود ده دقیقه اعتبار دارد؛ دوباره وارد شوید و صفحه‌ای را که در مرورگر باز می‌شود تأیید کنید. ورود به سازمان به VPN نیاز ندارد. |
-| Claude Code، Node.js یا یک بسته npm دانلود نمی‌شود | این سایت‌ها در ایران به VPN نیاز دارند؛ VPN را روشن کنید و اسکریپت را دوباره اجرا کنید. |
+| دانلود قطع شد یا کامل نشد | همان دستور را دوباره اجرا کنید؛ دانلود از همان‌جا ادامه پیدا می‌کند. اگر در ایران دانلود Node.js یا یک بستهٔ npm باز هم کامل نشد، VPN را روشن کنید و دوباره اجرا کنید. |
+| Claude Desktop در لینوکس می‌گوید keyring نصب نیست یا قفل است | یک بار از حساب کامپیوتر خارج و دوباره وارد شوید، سپس Claude را باز کنید. |
 | خطای `402` در حالت سریع | کیف پول را شارژ کنید یا به سرعت عادی برگردید. |
 | خطای `402` در سرعت عادی یا «move up to a bigger plan» | اعتبار اشتراک شما تمام شده یا مدل در اشتراک شما نیست؛ اشتراک را ارتقا دهید یا کیف پول را شارژ کنید. |
 | خطای `401` | کلید باطل یا جایگزین شده است. با دستور راه‌اندازی کلید تازه‌ای بسازید. |
