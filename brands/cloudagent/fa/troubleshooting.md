@@ -68,7 +68,7 @@
 checkoutای که یک ابزار ساخته) و رد شده است. پیام، مسیری را که احتمالاً
 منظورش بوده نام می‌برد. این فقط یک نوبت هزینه دارد، نه بیشتر؛ اگر یک ایجنت
 تعداد زیادی از این‌ها جمع می‌کند، مسیر دقیق را در prompt آن بنویسید
-(`workspace/storage/x.md`).
+(`project/storage/x.md`).
 
 ## پیام «this push is not live yet: runs in flight» {#this-push-is-not-live-yet--runs-in-flight}
 
@@ -116,7 +116,7 @@ frontmatter فلو برای تنظیم‌هایی که ایجنت مشخص نک�
 
 ایجنت در `outputs/` نوشته (فضای موقت اجرا که همراه اجرا آرشیو می‌شود) یا در
 مسیری نسبی به جایی که در آن نبوده است. خروجی‌های نهایی به
-`workspace/storage/` می‌روند؛ ستون Out در صفحه اجرا نشان می‌دهد چه چیزی واقعاً
+`project/storage/` می‌روند؛ ستون Out در صفحه اجرا نشان می‌دهد چه چیزی واقعاً
 کجا ذخیره شده است.
 
 ## مرورگر با `[page rendered empty]` برگشت {#the-browser-came-back-with-page-rendered-empty}

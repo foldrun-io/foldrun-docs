@@ -459,7 +459,7 @@ frontmatter با یک خط `---` تنها باز می‌شود (فاصله در 
 | `knowledge/okf` | سند دانش یا حافظه‌ای که مورد مطابق یک bundle نیست، تاریخی که خوانده نمی‌شود، سندی کهنه |
 | `workspace/config` | تنظیمی در `AGENTS.md` که خوانده نمی‌شود؛ مسیری که استقرار رد می‌کند |
 | `library/config` | همان موارد، در کتابخانه مشترک سازمان |
-| `paths/project-spelling` | از `project/storage/x` استفاده کنید. هر دو مسیر قدیمی `../../storage/x` و `workspace/storage/x` همچنان کار می‌کنند. |
+| `paths/project-spelling` | از `project/storage/x` استفاده کنید. هر دو مسیر قدیمی `../../storage/x` و `project/storage/x` همچنان کار می‌کنند. |
 
 ## کاری که انجام نمی‌دهد {#what-it-does-not-do}
 

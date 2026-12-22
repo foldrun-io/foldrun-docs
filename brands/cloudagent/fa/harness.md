@@ -47,7 +47,7 @@
 در پیام بنویسید:
 
 ```markdown
-   verify: node -e "const fs=require('fs');if(!fs.existsSync('workspace/storage/unanswered.csv')){console.error('the scan wrote no storage/unanswered.csv, and the next agent fans out over it. Fix: run the tool once per office and let it write the file.');process.exit(1)}"
+   verify: node -e "const fs=require('fs');if(!fs.existsSync('project/storage/unanswered.csv')){console.error('the scan wrote no storage/unanswered.csv, and the next agent fans out over it. Fix: run the tool once per office and let it write the file.');process.exit(1)}"
 ```
 
 **۴. آیا تلاش دوباره بی‌خطر است؟**

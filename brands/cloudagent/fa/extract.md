@@ -133,7 +133,7 @@ koder storage text inbox/letter.pdf --to sales     # a stored file: writes inbox
 ## برای یک ایجنت {#for-an-agent}
 
 `tools: [text]` به یک ایجنت `extract_text(path, lang?, ocr?, save?)` را می‌دهد: متن
-هر فایلی که می‌تواند بخواند (در سندباکسش، در `workspace/storage/`، یا فایلی که به
+هر فایلی که می‌تواند بخواند (در سندباکسش، در `project/storage/`، یا فایلی که به
 عنوان ورودی به آن داده شده)، که به همان شکل خوانده و به همان شکل نگه داشته می‌شود.
 `save: true` علاوه بر آن کل متن را کنار فایل به صورت `<path>.txt` می‌نویسد، یا اگر
 آن نام گرفته شده باشد در `outputs/`؛ هرگز روی فایلی که وجود دارد. متن بلندتر از
@@ -146,7 +146,7 @@ name: intake
 tools: [read, text]
 ---
 
-Read each scanned letter in workspace/storage/inbox/ with extract_text
+Read each scanned letter in project/storage/inbox/ with extract_text
 (lang: fa) and file a one-line summary of each.
 ```
 

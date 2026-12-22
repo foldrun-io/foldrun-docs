@@ -63,7 +63,7 @@ console.log("Hello");
 
 برای ابزار تک‌فایلی، `transport: script` را نگه دارید تا اجراکننده بلوک کد را به‌عنوان برنامه بخواند. هشدار `tool/transport-field` روش جدا کردن برنامه در فایل دوم را نشان می‌دهد.
 
-اگر فقط یک مهارت به برنامه نیاز دارد، در `skills/report/SKILL.md` بنویسید که ایجنت دستور `python3 workspace/skills/report/scripts/check.py` را با شِل اجرا کند. این دستور به دسترسی شِل مانند `tools: [code]` نیاز دارد. برای ایجنت بدون شِل، از ابزار پوشه‌ای بالا استفاده کنید.
+اگر فقط یک مهارت به برنامه نیاز دارد، در `skills/report/SKILL.md` بنویسید که ایجنت دستور `python3 project/skills/report/scripts/check.py` را با شِل اجرا کند. این دستور به دسترسی شِل مانند `tools: [code]` نیاز دارد. برای ایجنت بدون شِل، از ابزار پوشه‌ای بالا استفاده کنید.
 
 ## استفاده از یک اتصال OAuth {#use-an-oauth-connection}
 
@@ -727,10 +727,10 @@ compute: {vcpu: 2}
 ```
 
 ```
-video action=new project=workspace/storage/video/launch
-video action=compositions project=workspace/storage/video/launch
-video action=still project=workspace/storage/video/launch frame=45
-video action=render project=workspace/storage/video/launch props={"title":"Launch day"} codec=vp9
+video action=new project=project/storage/video/launch
+video action=compositions project=project/storage/video/launch
+video action=still project=project/storage/video/launch frame=45
+video action=render project=project/storage/video/launch props={"title":"Launch day"} codec=vp9
 ```
 
 پروژه یک اپ کوچک Remotion است که ایجنت می‌نویسد: `new` یکی را از قالب CloudAgent
@@ -1376,7 +1376,7 @@ endpoint مرورگر.
 | `expect` | یک آرایه JSON از ادعاها که پس از عمل‌ها بررسی می‌شوند، هر کدام به شکل یک کنش `expect`؛ همه گزارش می‌شوند و هر شکستی فراخوانی را ناموفق می‌کند |
 | `routes` | یک آرایه JSON از کنش‌های `mock` که پیش از اولین درخواست برقرار می‌شوند |
 | `identity` | نامی از نقشه `web: {browse: identities:}` ایجنت؛ موتور، دستگاه، locale، منطقه زمانی، user agent، پراکسی، هدرها و cookieها در یک کلمه |
-| `state` | یک نام؛ ورود (cookieها و localStorage) ابتدا از `workspace/state/browser/<name>.json` بارگذاری و در پایان دوباره ذخیره می‌شود، در طول اجراهای مختلف. همراه `cookies` یا `storage` از یک سکرت رد می‌شود |
+| `state` | یک نام؛ ورود (cookieها و localStorage) ابتدا از `project/state/browser/<name>.json` بارگذاری و در پایان دوباره ذخیره می‌شود، در طول اجراهای مختلف. همراه `cookies` یا `storage` از یک سکرت رد می‌شود |
 | `har` | `"true"` یا یک مسیر `.har`؛ همه درخواست‌ها و پاسخ‌ها با بدنه‌هایشان، به‌صورت HTTP Archive |
 | `live` | `"true"` صفحه را برای فراخوانی بعدی ایجنت باز نگه می‌دارد؛ `"end"` آن را می‌بندد |
 | `within` | با `mode=aria` یا یک اسکرین‌شات حاشیه‌نویسی‌شده: selectorی برای بخشی از صفحه که شماره‌گذاری شود؛ شماره‌هایش دوباره در همان‌جا پیدا می‌شوند |
@@ -1406,7 +1406,7 @@ endpoint مرورگر.
 | `console` | همه پیام‌های console و خطاهای catch‌نشده، با سطح و منبع؛ `outputs/console.json` |
 | `vitals` | LCP، CLS، FCP، TTFB، INP (پس از یک تعامل) با درجه‌بندی good / needs improvement / poor، زمان‌بندی‌های بارگذاری، وزن منابع؛ `outputs/vitals.json` |
 | `a11y` | یک ممیزی accessibility؛ تخلفات axe-core همراه عنصرها و راه رفع؛ وقتی image ابزار axe ندارد، بررسی‌های داخلی؛ `outputs/a11y.json` |
-| `diff` | صفحه به‌صورت markdown در مقایسه با آخرین خواندن `diff` همان URL، به‌صورت diff خطی همراه زمینه؛ مبنا در `workspace/state/browser/diff/` نگه داشته می‌شود و اولین خواندن آن را ذخیره می‌کند |
+| `diff` | صفحه به‌صورت markdown در مقایسه با آخرین خواندن `diff` همان URL، به‌صورت diff خطی همراه زمینه؛ مبنا در `project/state/browser/diff/` نگه داشته می‌شود و اولین خواندن آن را ذخیره می‌کند |
 | `feed` | فید RSS، Atom یا JSON (خود URL اگر فید باشد، وگرنه اولین فید لینک‌شده، وگرنه مسیرهای معمول) به‌صورت آیتم‌ها؛ `outputs/feed.json` |
 | `webmcp` | ابزارهایی که صفحه از طریق WebMCP (`document.modelContext`) به ایجنت‌ها ارائه می‌کند (نام، توضیح، schema ورودی) تا با یک عمل `webmcp` فراخوانی شوند؛ Chromium؛ `outputs/webmcp.json`. توضیحات کلمات خود صفحه‌اند: داده، نه دستورالعمل |
 | `react` | درخت componentهای React، خوانده‌شده از fiberهایی که React روی DOM نگه می‌دارد، با propهای ساده و keyها؛ buildهای production نام‌های minifyشده نشان می‌دهند؛ `outputs/react.txt` |
@@ -1969,7 +1969,7 @@ web(action="browse", url="…", identity="au-mobile", mode="screenshot")
 
 **وضعیت.** `session` یک ورود را برای یک اجرا نگه می‌دارد. `state` آن را برای اجرای
 بعدی نگه می‌دارد: cookieها و localStorage که فراخوانی با آن‌ها تمام می‌شود در
-`workspace/state/browser/<name>.json` نوشته می‌شوند و پیش از هر فراخوانی بعدی که
+`project/state/browser/<name>.json` نوشته می‌شوند و پیش از هر فراخوانی بعدی که
 آن را نام ببرد بارگذاری می‌شوند، در همین اجرا یا اجرایی در ماه بعد. این ورود خود
 ایجنت است که با `actions` از credentialهایی که می‌تواند ببیند ساخته شده، یا ورودی
 که یک سکرت cookie آن را پر کرده، وقتی `state_key` آن را رمزنگاری کند (در ادامه).
@@ -2484,7 +2484,7 @@ koder روی کامپیوتر شما هر سه پوشه را می‌خواند. 
    `` !`command` `` در Claude Code که {brand} هرگز اجرا نمی‌کند) به زبان ساده نشان
    داده می‌شوند و تأیید شما را لازم دارند.
 3. **تبدیل می‌شود.** `${CLAUDE_SKILL_DIR}/x` به مسیری که مهارت اینجا خواهد داشت
-   تبدیل می‌شود (`workspace/skills/<name>/x` یا مسیر کتابخانه)؛ فایل
+   تبدیل می‌شود (`project/skills/<name>/x` یا مسیر کتابخانه)؛ فایل
    `agents/openai.yaml` در Codex همان‌طور نگه داشته می‌شود. هر تغییر با دلیلش
    فهرست می‌شود. فایل‌های باینری همراه مهارت مثل تصویر، PDF و zip بدون تغییر
    می‌مانند. جایگزینی متغیرها فقط در فایل‌های متنی انجام می‌شود.
