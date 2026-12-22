@@ -102,7 +102,7 @@ or model call that needs more credits than are available returns this shape.
   "type": "error",
   "error": {
     "type": "credits_empty",
-    "message": "You're out of credits (0 left). Tools, cloud runs, compute, storage and other models are paid from credits. Top up at https://dash.foldrun.io/dashboard/billing",
+    "message": "Your foldrun credits have run out, so web search can't run. Top up: https://dash.foldrun.io/dashboard/billing",
     "needs": { "balance": "credits", "name": "web_search" },
     "balances": { "credits": 0, "subscription_credit": null },
     "plan_adds": null,
@@ -131,6 +131,11 @@ Fast mode always uses credits. If there are too few, the error is
 `plan_adds` lists the monthly grants, for example
 `{"subscription_credit": 50000, "credits": 300}`. Without a plan,
 `plan_adds` and `balances.subscription_credit` are both `null`.
+
+In Claude Code, Claude is asked to pass this message on to you with the
+top-up link. It also tells you once a day, after a tool runs, when your
+credits are running low. Your own apps, the Agent SDK, `claude -p`, batches
+and calls made for an end customer never get either line.
 -->
 
 Earlier pins on versioned run routes keep their previous error codes, such
