@@ -125,7 +125,7 @@ function isWithheld(file: string): boolean {
 export function allDocs(): string[] {
   let files: string[];
   try {
-    files = fs.readdirSync(docsDir());
+    files = fs.readdirSync(/*turbopackIgnore: true*/ docsDir());
   } catch {
     // No docs/ where we looked — usually a build run from the wrong cwd (both
     // consumers resolve docs/ as cwd/../docs). Warn rather than silently ship
@@ -141,7 +141,7 @@ export function allDocs(): string[] {
     // Nor is the licence summary: it is the repository's (each package ships
     // its own LICENSE and LICENSING.md).
     .filter((f) => f !== "LICENSING.md")
-    .filter((f) => !isWithheld(path.join(docsDir(), f)))
+    .filter((f) => !isWithheld(path.join(/*turbopackIgnore: true*/ docsDir(), f)))
     .map((f) => f.replace(/\.md$/, ""))
     .sort();
 }
