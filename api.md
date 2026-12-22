@@ -134,7 +134,7 @@ Fast mode always uses credits. If there are too few, the error is
 
 In Claude Code, Claude is asked to pass this message on to you with the
 top-up link. It also tells you once a day, after a tool runs, when your
-credits are running low. Your own apps, the Agent SDK, `claude -p`, batches
+credits are running low. Your own apps, the Agent SDK, `claude -p`, GitHub actions, batches
 and calls made for an end customer never get either line.
 -->
 
