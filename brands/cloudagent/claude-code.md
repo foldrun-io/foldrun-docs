@@ -39,10 +39,12 @@ What you do yourself:
 
 1. Approve the sign-in in the browser.
 2. Windows asks once for permission: choose **Yes**. Linux may ask for your
-   password. On a Mac, approve the **CloudAgent for Claude Desktop** profile in
-   the System Settings window that opens.
+   password. On a Mac, press **OK** on "Profile Downloaded". In the System
+   Settings window that opens, double-click **CloudAgent for Claude Desktop**,
+   then choose **Install**, and **Install** again.
 3. Claude Desktop opens at the end. Click **Sign in with your organization**,
-   check that the browser shows the same code as the app, and approve.
+   check that the browser shows the same code as the app, and approve. If the
+   app then asks whether to continue as your email, choose **Continue**.
 
 If Claude Desktop was open, the setup closes it and opens it again. Quit any
 open Claude Code and start it again. Run the same command to update.
