@@ -50,8 +50,12 @@
 | The Google Sheet is private | دسترسی شیت را روی «Anyone with the link» بگذارید |
 | There is no Google Sheet at that link | نشانی را دوباره از شیت باز کپی کنید |
 | The Telegram bot token holds a file path | توکن با نوع دیگری ذخیره شده است؛ آن را دوباره در کارت وارد کنید |
+| The Telegram bot token is limited to certain sites | توکن را دوباره در کارت وارد کنید تا محدودیت سایت‌ها برداشته شود |
 | Telegram does not know this bot token | توکن را دوباره از BotFather کپی کنید |
 | Nobody has pressed Start in the bot | ربات را باز کنید، **Start** را بزنید و دوباره اجرا کنید |
+| bot was blocked by the user | ربات را در تلگرام از مسدودی درآورید، **Start** را بزنید و دوباره اجرا کنید. خلاصه هیچ‌وقت به‌جای شما برای شخص دیگری فرستاده نمی‌شود |
+| chat not found | ربات را باز کنید، **Start** را بزنید و دوباره اجرا کنید |
+| The saved Telegram chat cannot be read | فایل `state/telegram-chat.json` را حذف کنید، در ربات **Start** را بزنید و دوباره اجرا کنید |
 
 ## در هر اجرا چه می‌کند {#what-it-does-each-time}
 
