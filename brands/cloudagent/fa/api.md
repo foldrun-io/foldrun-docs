@@ -96,6 +96,11 @@ flag باید به رد شدن برسد، نه به پذیرفتن.
                "docs": "https://docs.cloudagent.ir/api#errors" } } }
 ```
 
+هر رد شدنی زیر `/v1` کنار `error` یک `request_id` هم دارد، همان شناسهٔ سرآیند
+`request-id`: وقتی دربارهٔ یک درخواست می‌پرسید آن را بفرستید. مدلی که ارائه نمی‌شود
+`404` با `not_found_error` است؛ `overloaded_error` فقط وقتی می‌آید که Claude واقعاً شلوغ
+است و تلاش دوباره کمک می‌کند.
+
 `foldrun.code` دلیل است (`key_unknown`، `key_revoked`، `key_expired`،
 `no_key`، `no_model_grant`، `subscription_required`، `allowance_used`،
 `plan_window_full` (پاسخ 402: سقف هفتگی یا ماهانهٔ اشتراک برای این درخواست جا ندارد؛ پیام
