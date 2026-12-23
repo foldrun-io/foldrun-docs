@@ -9,21 +9,28 @@ wallet credits.
 ## Before you start
 
 - A CloudAgent organization with a plan or wallet credit. Sign up in the dashboard.
-- Nothing to install first. Claude Desktop and {{cli}} come from {{site}}, without a VPN. Claude Code
-  and Node.js come from npm's and Node.js's own servers.
+- Nothing to install first: one command installs everything.
+- **In Iran:** turn a VPN on before you run the command. Claude Code and Node.js
+  come from sites that block Iran. Claude Desktop (about 2 GB) and {{cli}} come
+  from {{site}}, without a VPN.
 
 ## Set it up
 
-Paste one command. It installs Claude Code, {{cli}} and Claude Desktop, sets
+Copy the command for your system and run it. The [home page]({{site}}/en/#claude-code)
+has it too, with a copy button. It installs Claude Code, {{cli}} and Claude Desktop, sets
 them to CloudAgent and opens the sign-in page in your browser.
 
-macOS and Linux, in the terminal:
+### Mac and Linux
+
+Open a terminal, paste the command and press Enter:
 
 ```sh
 curl -fsSL {{site}}/claude-code.sh | bash
 ```
 
-Windows: click **Start** (the Windows logo at the bottom of the screen), type
+### Windows
+
+Click **Start** (the Windows logo at the bottom of the screen), type
 `PowerShell` and open **Windows PowerShell** (an ordinary window, not as
 administrator). Right-click in the window to paste, then press Enter:
 
@@ -31,15 +38,10 @@ administrator). Right-click in the window to paste, then press Enter:
 irm {{site}}/claude-code.ps1 | iex
 ```
 
-One line that works in all three (not in Windows' Command Prompt):
+### What you do yourself
 
-```sh
-echo \';irm(){ :;};iex(){ :;};curl -fsSL {{site}}/claude-code.sh|bash;echo \';irm {{site}}/claude-code.ps1|iex
-```
-
-What you do yourself:
-
-1. Approve the sign-in in the browser.
+1. Your browser opens. Enter your email and the six-digit code we send you, then
+   approve the sign-in.
 2. Windows asks once for permission: choose **Yes**. Linux may ask for your
    password. On a Mac, press **OK** on "Profile Downloaded". In the System
    Settings window that opens, double-click **CloudAgent for Claude Desktop**,
@@ -47,13 +49,16 @@ What you do yourself:
 3. Claude Desktop opens at the end. Click **Sign in with your organization**,
    check that the browser shows the same code as the app, and approve. If the
    app then asks whether to continue as your email, choose **Continue**.
-
-On Windows, restart the computer once when the setup says so. It turns on
-Windows' **Virtual Machine Platform**, which Claude Desktop needs to run code and
-unzip files, and Windows applies it at the next start.
+4. On Windows, restart the computer once when the setup says so. It turns on
+   Windows' **Virtual Machine Platform**, which Claude Desktop needs to run code
+   and unzip files, and Windows applies it at the next start.
 
 If Claude Desktop was open, the setup closes it and opens it again. Quit any
-open Claude Code and start it again. Run the same command to update.
+open Claude Code and start it again.
+
+### Update
+
+Run the same command again. It updates Claude Code, {{cli}} and Claude Desktop.
 
 Claude Desktop is installed on Windows (x64), macOS, and Ubuntu or Debian. On other
 systems the setup installs Claude Code only.
@@ -95,7 +100,7 @@ organization admin and create a key:
 
 In Claude Desktop, choose **Help → Troubleshooting → Enable Developer Mode**,
 then **Developer → Configure Third-Party Inference…** and **Gateway**. Set the
-gateway base URL to `{{api}}` and choose **Interactive sign-in**. For a static
+gateway base URL to `{{gateway}}` and choose **Interactive sign-in**. For a static
 key, follow [Signing in apps](sign-in#claude-desktop).
 
 ## The gateway address
@@ -165,6 +170,7 @@ settings file.
 | "No response from the gateway", or a reply that never comes | Check the [gateway address](#check-it); from Iran it must be the gateway address above. |
 | The sign-in "code expired" | A sign-in code lasts ten minutes: sign in again and approve the page that opens in your browser. Signing in does not need a VPN. |
 | A download was cut or failed | Run the same command again: it carries on from where it stopped. If Node.js or an npm package keeps failing in Iran, turn a VPN on and run it again. |
+| Claude Desktop on Windows says "Additional setup needed" or asks for Virtual Machine Platform | Run the setup command again, choose **Yes**, and restart Windows once. |
 | Claude Desktop on Linux says the keyring is missing or locked | Sign out of the computer and back in once, then open Claude again. |
 | `402` in fast mode | Top up your credits or switch back to standard speed. |
 | `402` at standard speed or "move up to a bigger plan" | Your plan's credit is used up, or the model is not in your plan: upgrade or top up. |
