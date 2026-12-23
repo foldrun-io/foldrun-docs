@@ -153,7 +153,7 @@ at an approval gate or waiting for an event does not count, nor does a run
 that is running.
 
 - **The limit.** On the hosted platform each plan sets its own number:
-  **10 with no subscription or on Starter, 100 on Pro, 400 on Max** ([sizes](#credits-and-the-limits-of-each-size)). Without a plan figure it is 20 for each run
+  **10 with no subscription or on Starter, 100 on Pro, 400 on Max and Ultra** ([sizes](#credits-and-the-limits-of-each-size)). Without a plan figure it is 20 for each run
   the organization may drive at once (its own `concurrency:`, or the install's),
   and never fewer than 50. The refusal below names the number and where it
   comes from. An install sets one number for every organization with
@@ -258,8 +258,8 @@ Welcome credits cannot buy or renew a plan and never increase subscription
 credit for Claude on `/v1/messages`.
 
 You can use CloudAgent with credits alone. A Starter, Pro or Max plan
-adds two amounts each month. Billing → Plans shows your plan's figures.
-Use `{{cli}} billing plans` to see prices and `{{cli}} billing plan starter|pro|max`
+(or Ultra, where `{{cli}} billing plans` lists it) adds two amounts each month. Billing → Plans shows your plan's figures.
+Use `{{cli}} billing plans` to see prices and `{{cli}} billing plan starter|pro|max|ultra`
 to buy a plan. Upgrades start immediately at the prorated price. Downgrades
 take effect at renewal.
 
@@ -274,7 +274,11 @@ take effect at renewal.
   continue on credits. A request served by a paid platform key uses credits
   even if you have subscription credit left. The response header
   `foldrun-paid-from: credits` identifies that charge.
-  Unused subscription credit expires at the end of the period.
+  Unused subscription credit expires at the end of the period. A plan may
+  also have a **weekly cap**: the most of it one week allows. Past it, Claude
+  continues on credits until the week resets. When a plan's price or amounts
+  change, your current period keeps what you bought; the renewal takes the
+  new ones.
   If both balances run out on an eligible request, it returns
   `402 subscription_credit_used`.
 
@@ -434,7 +438,7 @@ their own limits are built:
 |---|---|---|---|---|---|
 | **none / Starter** | 2 vCPU · 4 GiB · 20 GiB disk | 2 vCPU · 4 GiB · 10 GiB disk | 2 | 10 | normal |
 | **Pro** | 4 vCPU · 8 GiB · 40 GiB disk | 4 vCPU · 8 GiB · 20 GiB disk | 5 | 100 | normal |
-| **Max** | 16 vCPU · 32 GiB · 160 GiB disk | 8 vCPU · 16 GiB · 40 GiB disk | unlimited | 400 | fast |
+| **Max / Ultra** | 16 vCPU · 32 GiB · 160 GiB disk | 8 vCPU · 16 GiB · 40 GiB disk | unlimited | 400 | fast |
 -->
 
 The platform's operator can raise any of these for one organization.
