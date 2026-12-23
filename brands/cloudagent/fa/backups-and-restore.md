@@ -130,7 +130,7 @@ koder backups request --what runs --at "2026-09-28 14:00" --to sales --note "a r
 
 ```http
 POST /v1/organization/backups/requests
-{ "what": "runs", "workspace": "sales", "target": "2026-09-28 14:00", "note": "…" }
+{ "what": "runs", "project": "sales", "target": "2026-09-28 14:00", "note": "…" }
 ```
 
 هیچ چیزی خودکار بازیابی نمی‌شود. سازمان ابتدا آرشیو را در جای دیگری بازیابی
