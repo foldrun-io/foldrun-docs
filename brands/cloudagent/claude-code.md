@@ -56,6 +56,20 @@ irm {{site}}/claude-code.ps1 | iex
 If Claude Desktop was open, the setup closes it and opens it again. Quit any
 open Claude Code and start it again.
 
+### Claude on the web
+
+The setup gives Claude web tools: `web_search`, `web_fetch` (reads a page) and
+`web_browse` (uses a page in its own Chrome window). Reading and browsing run on
+your computer, free. Searches, and pages your computer cannot open, run on our
+servers and use your credits; Claude asks you before it moves a page there. They
+replace Claude Code's own search and fetch.
+
+For Claude to work in the Chrome you use every day, with your sign-ins, it needs
+our extension. The setup opens its page in Chrome: click **Add to Chrome**. You
+can add it later from [{{site}}/browser]({{site}}/browser).
+
+To leave all of this out, set `KODER_BROWSER` to `0` and run the setup again.
+
 ### Update
 
 Run the same command again. It updates Claude Code, {{cli}} and Claude Desktop.
