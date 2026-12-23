@@ -155,7 +155,7 @@ koder onboarding                         # the same checklist, in the terminal
 koder onboarding --to main               # and that project's checklist
 ```
 
-API آن `GET /v1/me/onboarding` است (`?workspace=` برای چک‌لیست)؛
+API آن `GET /v1/me/onboarding` است (`?project=` برای چک‌لیست)؛
 پنهان کردن یک تنظیم شخصی است، پس از داشبورد انجام می‌شود، نه با
 کلید.
 

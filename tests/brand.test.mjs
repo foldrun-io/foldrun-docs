@@ -215,7 +215,7 @@ test("project guides identify the project controls in English and Persian", () =
       assert.ok(section?.includes(`**${project}**`), file);
       assert.ok(section?.includes(`**${organization}**`), file);
     }
-    assert.match(text, /PATCH \/v1\/secrets\?workspace=/);
+    assert.match(text, /PATCH \/v1\/secrets\?project=/);
   }
   for (const [file, project, organization] of [
     ["notifications.md", "Project Settings → Policies → Pause runs", "Organization Settings → Defaults & policies → Pause runs"],

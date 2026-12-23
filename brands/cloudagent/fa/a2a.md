@@ -104,7 +104,7 @@ koder keys create "Partner CRM" --a2a --to sales --flows lead-finder,quote --max
 - مانند هر کلید دیگری منقضی، باطل و چرخانده می‌شود (`expires`، `koder keys rotate`). هر تسک متعلق به کلیدی است که آن را ساخته؛ کلید چرخانده‌شده تسک‌های کلید پیشین را نگه می‌دارد، پس فراخواننده همچنان می‌تواند آن‌ها را بخواند و لغو کند.
 - مانند هر کلید دیگری، با سهم جداگانه خودش در محدودیت نرخ سازمان شمرده می‌شود.
 
-API: `POST /v1/keys { purpose: "a2a", workspace, flows, maxTasks?, label?, expires? }` ([api](api#organization)).
+API: `POST /v1/keys { purpose: "a2a", project, flows, maxTasks?, label?, expires? }` ([api](api#organization)).
 
 ### حساب‌های سرویس {#service-accounts}
 
@@ -123,7 +123,7 @@ koder keys service ls --to sales
 koder keys service disable acme --to sales
 ```
 
-در داشبورد: **ورودی ← حساب‌های سرویس** در پروژه. کلیدهای A2A بدون حساب سرویس هم آنجا جدا فهرست می‌شوند؛ هرکدام تا لغو یا انقضا کار می‌کند و کلیدی که فردی ساخته، با رفتن او هم پایان می‌یابد. API: `/v1/projects/<ws>/service-accounts` و `POST /v1/keys { serviceAccount, workspace, flows }` ([api](api#flows)).
+در داشبورد: **ورودی ← حساب‌های سرویس** در پروژه. کلیدهای A2A بدون حساب سرویس هم آنجا جدا فهرست می‌شوند؛ هرکدام تا لغو یا انقضا کار می‌کند و کلیدی که فردی ساخته، با رفتن او هم پایان می‌یابد. API: `/v1/projects/<ws>/service-accounts` و `POST /v1/keys { serviceAccount, project, flows }` ([api](api#flows)).
 
 ## فراخوانی یک فلوی منتشرشده {#calling-a-published-flow}
 
