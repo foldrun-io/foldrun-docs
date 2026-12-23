@@ -98,6 +98,8 @@ flag باید به رد شدن برسد، نه به پذیرفتن.
 
 `foldrun.code` دلیل است (`key_unknown`، `key_revoked`، `key_expired`،
 `no_key`، `no_model_grant`، `subscription_required`، `allowance_used`،
+`plan_window_full` (پاسخ 402: سقف هفتگی یا ماهانهٔ اشتراک برای این درخواست جا ندارد؛ پیام
+نام سقف و زمان بازنشانی آن را می‌گوید)،
 `model_not_in_plan`، `extra_usage_unfunded`، `payment_required`،
 `rate_limited`، `too_many_open`، `too_large`، `model_unavailable`،
 `no_supply_key`، `unavailable`…)؛ `fix` یک خط است؛ `command`، اگر وجود داشته باشد،
