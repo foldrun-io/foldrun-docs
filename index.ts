@@ -50,7 +50,7 @@ export const GROUPS: DocGroup[] = [
   {
     title: "Start here",
     blurb: "What foldrun is, and from nothing to an agent running on your own machine.",
-    slugs: ["introduction", "getting-started", "how-it-works", "coding-agents", "koder", "mcp", "browser", "assistant"],
+    slugs: ["introduction", "getting-started", "how-it-works", "coding-agents", "koder", "mcp", "browser", "assistant", "news-to-telegram"],
   },
   {
     title: "The format",
