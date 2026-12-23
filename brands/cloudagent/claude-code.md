@@ -23,7 +23,9 @@ macOS and Linux, in the terminal:
 curl -fsSL {{site}}/claude-code.sh | bash
 ```
 
-Windows, in PowerShell (an ordinary window, not as administrator):
+Windows: click **Start** (the Windows logo at the bottom of the screen), type
+`PowerShell` and open **Windows PowerShell** (an ordinary window, not as
+administrator). Right-click in the window to paste, then press Enter:
 
 ```powershell
 irm {{site}}/claude-code.ps1 | iex
@@ -45,6 +47,10 @@ What you do yourself:
 3. Claude Desktop opens at the end. Click **Sign in with your organization**,
    check that the browser shows the same code as the app, and approve. If the
    app then asks whether to continue as your email, choose **Continue**.
+
+On Windows, restart the computer once when the setup says so. It turns on
+Windows' **Virtual Machine Platform**, which Claude Desktop needs to run code and
+unzip files, and Windows applies it at the next start.
 
 If Claude Desktop was open, the setup closes it and opens it again. Quit any
 open Claude Code and start it again. Run the same command to update.
