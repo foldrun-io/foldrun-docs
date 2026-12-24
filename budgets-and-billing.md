@@ -356,7 +356,7 @@ models, compute and tools.
 A plan is optional. Use welcome credits or top up with
 `{{cli}} billing top-up <usd>` to run agents, flows and koder. You pay as
 you go at the standard prices for models, compute and tools. A top-up has no
-weekly or monthly limit unless you set one.
+weekly limit; the monthly one is yours to set or remove.
 -->
 
 - **Monthly spending limit.** Without a plan the limit resets at the start
