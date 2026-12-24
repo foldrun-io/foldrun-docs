@@ -41,10 +41,11 @@ no clock of its own by design, so the cap is the only backstop there is, and
 it counts everything.
 
 **A model's cost in an agent's and a run's `budget:` is its list price, before
-the margin**, whoever pays. It is the same figure the run page shows as the
-agent's cost. Credits are charged with the margin added, so the credits a run
-takes for its model use can be more than its budget counted. The
-two caps over time count what was charged, margin included.
+the margin**, whoever pays. It is each agent's `costUsd` in the run's
+record; a model with no price in the list is estimated, and says so
+(`costEstimated`). Credits are charged with the margin added, so the credits a
+run takes for its model use can be more than its budget counted. The two caps
+over time count what was charged, margin included.
 
 The organization's cap and a project's are checked separately and both apply:
 the project one stops that desk, the organization one stops everything.
