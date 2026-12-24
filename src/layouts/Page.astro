@@ -85,4 +85,6 @@ const here = Astro.url.pathname;
   html[lang="fa"] { --font-site: "Vazirmatn Variable", "Geist", ui-sans-serif, system-ui, sans-serif; }
   html[dir="rtl"] pre, html[dir="rtl"] code, html[dir="rtl"] kbd { direction: ltr; unicode-bidi: isolate; }
   html[dir="rtl"] pre { text-align: left; }
+  /* A text block is words, not code: it wraps, and each line reads in its own direction. */
+  .prose pre[data-language="text"], .prose pre[data-language="text"] code { white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; text-align: start; }
 </style>
