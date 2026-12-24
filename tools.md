@@ -828,10 +828,10 @@ documentation, JSON, RSS, most articles.
 check, did not answer, or needs JavaScript, an agent's `fetch` tries the other
 ways by itself, one at a time, and stops at the first real page:
 
-1. the agent's browser, which waits up to about 15 seconds for an automatic
+1. foldrun's own browser, which waits up to about 15 seconds for an automatic
    check to finish;
-2. the same browser with a window (`headless: false`), because some sites only
-   render with one;
+2. the same browser with a window (`headless: false`), after a check that did
+   not finish, an error page or an empty page. Some sites only render with one;
 3. the site's own public RSS, Atom or JSON feed. The result says that it is
    the feed and not the page.
 
@@ -1550,7 +1550,7 @@ need from it.
 | mode | when |
 |---|---|
 | `text` | you want what a person sees, as plain text — the default |
-| `markdown` | the structure matters: headings, lists, tables, emphasis, code, and where each link goes — navigation and chrome dropped; also `outputs/page.md` (calls running together: `page-2.md`, `page-3.md` …; the result names it) |
+| `markdown` | the structure matters: headings, lists, tables, emphasis, code, and where each link goes — navigation and chrome dropped; also `outputs/page.md` (markdown calls running together: `page-2.md`, `page-3.md` …; the result names it) |
 | `html` | you need selectors for a later `actions` call |
 | `aria` | you need the controls: the accessibility tree, often the cleanest read of a complex app, every element numbered for `"@e4"` |
 
