@@ -605,7 +605,7 @@ with what to try next.
 
 | Field | What it holds |
 |---|---|
-| `reason` | `bot_check` (the site sent a check, not the page), `access_denied`, `http_status`, `timeout`, `unreachable`, `site_rate_limit` (the site's own limit), or one of our limits: `key_limit`, `organization_limit`, `platform_busy` |
+| `reason` | `bot_check` (the site sent a check, not the page), `access_denied` (a block page), `http_status` (another error status), `timeout`, `unreachable`, `site_rate_limit` (the site's own limit), or one of our limits: `key_limit`, `organization_limit`, `platform_busy` |
 | `http_status` | the site's status, when known |
 | `retry_after` | seconds to wait, for our own limits |
 | `message` | the reason in one or two sentences |
@@ -766,8 +766,10 @@ Page text follows in a second text block when available. For a screenshot,
 the second block is `{type: "image", source: {type: "base64", media_type, data}}`.
 On failure, `content` is `{type: "web_browse_tool_result_error", error_code}`,
 with the [optional fields](#server-tools-web-search-and-fetch) that say why.
-A bot check or an "Access Denied" page is a failure (`url_not_accessible`, or
-`outcome_unknown` when steps ran), not a page.
+A bot check or a block page we recognise is a failure (`url_not_accessible`,
+or `outcome_unknown` when steps ran). Not every one is recognised: some, such
+as one in another language, come back as the page. Any other page with an error
+status comes back as it is, with `HTTP status: <n>` after the URL.
 The stock Anthropic SDKs keep the block and send it back as it is. `usage.server_tool_use`
 adds `web_browse_requests`. **`outcome_unknown`** means the browser
 may already have acted (an action ran, then something failed or was cut off):
@@ -978,7 +980,7 @@ To browse without a model, use the same endpoint as the cloud browser in
 `{url, steps?, mode?, allowed_domains?, blocked_domains?, engine?, browser?, version?}`.
 Set `engine` (or its alias `browser`) to `chrome` or `chromium`. An optional
 `version` requires that build or channel. The response is `{url, text, browser?}`
-or `{url, screenshot, browser?}`. The optional [`browser` record](api#browser-launch-details)
+or `{url, screenshot, browser?}`, with `status` when the page's own HTTP status was an error. The optional [`browser` record](api#browser-launch-details)
 reports the actual engine, version and any fallback reason.
 Errors are the same codes, as `400` (`invalid_tool_input`), `429` (with
 `Retry-After` when a browser call is already running), `502`

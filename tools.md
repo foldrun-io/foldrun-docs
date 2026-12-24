@@ -828,7 +828,9 @@ shell that reads as "no content". That message is the signal to escalate;
 the `url` and `mode` carry over unchanged.
 
 When a site refuses the read, `fetch` and `browse` fail and say why: a bot
-check, access denied, an HTTP status or a timeout. The message also says what
+check or block page we recognise, a timeout, or no answer. Not every such page
+is recognised, for example one in another language. Any other page with an
+error status, such as your own 500 page, is returned with its status named. The message also says what
 to try next, such as the site's public RSS or Atom feed. The same call again
 gets the same answer. `fetch` in modes `raw` and `meta` still shows what the
 server sent.
@@ -1234,8 +1236,8 @@ the draft a save just created. That promise is why `js` — an expression
 evaluated in the page, for the case a selector map cannot express — refuses
 to run in the same call as `cookies`, or in a session those cookies seeded:
 `document.cookie` is one expression away. A site that answers with a bot
-check or a block page fails the call, in any engine, and the last line says
-why. foldrun does not try to get round it. Modes that report on the page or
+check or a block page we recognise fails the call, in any engine, and the last
+line says why. One we do not recognise comes back as the page. foldrun does not try to get round it. Modes that report on the page or
 the server, such as `network` and `meta`, still answer.
 
 **Captcha, on your own organization.** `captcha: "CAPSOLVER_KEY"` names a secret
@@ -1251,7 +1253,7 @@ after an action does not bill twice. The platform ships no solver and
 pays for none; a solve is a call from the sandbox to your vendor on your
 key. Not covered, and said so rather than implied: reCAPTCHA v3 (no
 widget, the site scores the session), Cloudflare's full-page managed
-challenge, Arkose, GeeTest — a page that is only one of those fails the call. Tested
+challenge, Arkose, GeeTest — these are not solved. Tested
 against a stand-in solver and stand-in widgets in real Chromium, not yet
 against a real solver organization.
 
