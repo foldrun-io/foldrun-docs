@@ -827,6 +827,12 @@ JavaScript, `fetch` says so and names `browse` rather than returning an empty
 shell that reads as "no content". That message is the signal to escalate;
 the `url` and `mode` carry over unchanged.
 
+When a site refuses the read, `fetch` and `browse` fail and say why: a bot
+check, access denied, an HTTP status or a timeout. The message also says what
+to try next, such as the site's public RSS or Atom feed. The same call again
+gets the same answer. `fetch` in modes `raw` and `meta` still shows what the
+server sent.
+
 `fetch` returns the page at the fidelity you ask for — `markdown` (the
 default), `text`, `html`, `meta`, `links`, or `raw` for the bytes untouched.
 It is deliberately not Anthropic's built-in `WebFetch`, which fetches a page
@@ -1228,8 +1234,9 @@ the draft a save just created. That promise is why `js` — an expression
 evaluated in the page, for the case a selector map cannot express — refuses
 to run in the same call as `cookies`, or in a session those cookies seeded:
 `document.cookie` is one expression away. A site that answers with a bot
-challenge gets that page back as the output — in any engine, unless the
-call names a `captcha` secret.
+check or a block page fails the call, in any engine, and the last line says
+why. foldrun does not try to get round it. Modes that report on the page or
+the server, such as `network` and `meta`, still answer.
 
 **Captcha, on your own organization.** `captcha: "CAPSOLVER_KEY"` names a secret
 holding your solver's API key (`captcha_solver` picks `capsolver`, the
@@ -1244,7 +1251,7 @@ after an action does not bill twice. The platform ships no solver and
 pays for none; a solve is a call from the sandbox to your vendor on your
 key. Not covered, and said so rather than implied: reCAPTCHA v3 (no
 widget, the site scores the session), Cloudflare's full-page managed
-challenge, Arkose, GeeTest — those come back as the page they are. Tested
+challenge, Arkose, GeeTest — a page that is only one of those fails the call. Tested
 against a stand-in solver and stand-in widgets in real Chromium, not yet
 against a real solver organization.
 
