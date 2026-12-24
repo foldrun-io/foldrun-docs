@@ -204,6 +204,7 @@ curl -H "x-api-key: $KODER_TOKEN" https://api.cloudagent.ir/v1/projects/my-desk/
 | `POST /v1/transcribe` | تبدیل یک صدای ضبط‌شده به متن (WAV، 16 kHz مونو؛ `?lang=auto\|fa\|en`): `{text, language, model, seconds}`؛ همان چیزی که `koder talk` می‌فرستد. هزینه بر اساس ثانیه و تعرفهٔ هر دقیقه استخراج رسانه محاسبه می‌شود. اگر صورتحساب فعال باشد و تعرفهٔ هر دقیقه تعیین نشده باشد، پاسخ `503` (`not_priced`) است. درگاه پیش از شروع تبدیل صدا، هزینه را تأیید می‌کند و اگر تأیید ممکن نباشد، درخواست را با خطای صورتحساب رد می‌کند. |
 | `POST /v1/browse` | یک صفحه در مرورگر ابری، بدون مدل: [پایین‌تر](#server-tool-a-page-in-a-cloud-browser) |
 | `POST /v1/review` | بازبینی کد توسط مدل یک ارائه‌دهنده دیگر، بدون گفتگو: [پایین‌تر](#server-tool-a-code-review-from-another-providers-model) |
+| `POST /v1/generate` | ساخت یک فایل از مشخصات، صفحهٔ HTML یا متن و برگرداندن آن، بدون مدل و بدون پروژه: [ساخت فایل](generate#files-on-your-computer) |
 | `POST /v1/docs` | مستندات فعلی یک کتابخانه، بدون مدل: [پایین‌تر](#server-tool-a-librarys-current-docs) |
 | `POST /v1/code`، `GET /v1/code/{id}` | یک دستور در یک سندباکس ابری تازه، بدون مدل: [پایین‌تر](#server-tool-code-in-a-cloud-sandbox) |
 | `POST /v1/search`، `GET /v1/search/{id}` | یک جستجوی وب، بدون مدل: [پایین‌تر](#tool-routes-search-fetch-and-debate-without-a-model) |
