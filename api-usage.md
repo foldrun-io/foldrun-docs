@@ -770,7 +770,7 @@ On failure, `content` is `{type: "web_browse_tool_result_error", error_code}`,
 with the [optional fields](#server-tools-web-search-and-fetch) that say why.
 Many bot checks finish by themselves, so the browser first waits for one, up
 to about 15 seconds within the call's 45, and takes no step on it. Nothing is
-solved or clicked. For a site that needs a browser with a window, set
+solved or clicked. Some sites only render in a browser with a window: for one, set
 `"headless": false` on the tool; the model cannot set it.
 A bot check or a block page we recognise is a failure (`url_not_accessible`,
 or `outcome_unknown` when steps ran). Not every one is recognised: some, such

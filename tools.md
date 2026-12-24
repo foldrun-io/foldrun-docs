@@ -830,8 +830,8 @@ ways by itself, one at a time, and stops at the first real page:
 
 1. the agent's browser, which waits up to about 15 seconds for an automatic
    check to finish;
-2. after a check that did not finish, the same browser with a window
-   (`headless: false`);
+2. the same browser with a window (`headless: false`), because some sites only
+   render with one;
 3. the site's own public RSS, Atom or JSON feed. The result says that it is
    the feed and not the page.
 
@@ -840,7 +840,9 @@ same site in the same step start with the way that worked. A page that refuses a
 outright goes straight to the feed. `fetch` does not do this for a page that
 is not there (404, 410), an address that is not public, a site your
 [`network:`](network) does not allow, a call with `headers`, or modes `raw`
-and `meta`. It opens a browser only when `actions:` allows `browse`. Each one
+and `meta`. It opens a browser only when `actions:` allows `browse`.
+It is a plain read in foldrun's own browser: your `web.browse` cookies, saved
+state, identity and browser provider are not used. Each one
 counts toward `limits: {web.browse: …}` and uses the run's compute, like any
 browse. A `selector` is not applied to a page read this way. When nothing
 works, the message lists what was tried and what is left. To keep to the one
@@ -1258,7 +1260,8 @@ to run in the same call as `cookies`, or in a session those cookies seeded:
 `document.cookie` is one expression away. A site that answers with a bot
 check or a block page we recognise fails the call, in any engine, and the last
 line says why. Many checks finish by themselves, so `browse` first waits, up
-to about 15 seconds and within the call's time. No step runs on a check page.
+to about 15 seconds and within the call's time. No step and no `js` runs on a check page. In a live session `wait` steps still
+run, so a person can finish it.
 One we do not recognise comes back as the page. foldrun does not try to get round it. Modes that report on the page or
 the server, such as `network` and `meta`, still answer.
 
@@ -1547,7 +1550,7 @@ need from it.
 | mode | when |
 |---|---|
 | `text` | you want what a person sees, as plain text — the default |
-| `markdown` | the structure matters: headings, lists, tables, emphasis, code, and where each link goes — navigation and chrome dropped; also `outputs/page.md` |
+| `markdown` | the structure matters: headings, lists, tables, emphasis, code, and where each link goes — navigation and chrome dropped; also `outputs/page.md` (calls running together: `page-2.md`, `page-3.md` …; the result names it) |
 | `html` | you need selectors for a later `actions` call |
 | `aria` | you need the controls: the accessibility tree, often the cleanest read of a complex app, every element numbered for `"@e4"` |
 
@@ -1693,8 +1696,7 @@ web:
 usual setting. The browser opens without a window, with pages at 1366×900. `headless:
 false` is the same browser **with a window**, 1920×1080, and pages take the
 window's size instead of an emulated one. It is for a site that renders
-differently or breaks without a window (some sites' checks finish only in
-one), and for watching or recording a run; it is slower and heavier, so leave it unset otherwise. There is no
+differently or breaks without a window (some sites only render with one), and for watching or recording a run; it is slower and heavier, so leave it unset otherwise. There is no
 per-call argument for it.
 
 Where there is no screen, a virtual one is supplied: the organization's browser
