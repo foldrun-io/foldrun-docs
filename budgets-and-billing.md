@@ -238,11 +238,11 @@ changing your email or verifying the same address again won’t renew it. You ca
 your first flow without topping up.
 
 Welcome credits pay for models, compute, tools, storage and network traffic.
-They’re spent before top-ups and expire **30 days after the grant**. Check
-**Billing → Balance** or run `foldrun billing` to see how much of the gift
-is left and when it expires. The gift is already included in your balance.
-If it runs out or expires and you have no other credits, top up to start
-another run. Top-ups never expire.
+They end **30 days after the grant**, and the credits that end soonest are
+spent first. Check **Billing → Balance** or run `foldrun billing` to see how
+much of the gift is left and when it ends. The gift is already included in
+your balance. If it runs out or ends and you have no other credits, top up to
+start another run.
 
 The gift doesn’t count toward the payment requirement for Established status.
 
@@ -252,7 +252,12 @@ The gift doesn’t count toward the payment requirement for Established status.
 
 Every credit is worth $0.01. Top up under Billing → Balance or with
 `foldrun billing top-up <usd>`. Credits pay for every model call, platform
-tool, cloud run, stored file and network transfer. Top-ups never expire.
+tool, cloud run, stored file and network transfer.
+
+A top-up lasts **12 months**. A top-up sold without an end date never ends.
+`foldrun billing` lists what ends and when. The credits that end soonest are
+spent first.
+
 If a request needs more credits than are available, it stops before the
 work starts. The [HTTP 402 response](api#errors) says how many credits
 remain and links to the organization's billing page.
@@ -261,46 +266,59 @@ remain and links to the organization's billing page.
 <!-- brand: cloudagent
 ## The subscription
 
-Welcome credits cannot buy or renew a plan and never increase subscription
-credit for Claude on `/v1/messages`.
+You have one balance, in **credits**. One credit is $0.01. Credits pay for
+everything: models, tools, cloud runs, compute, network and storage.
 
-You can use CloudAgent with credits alone. A Starter, Pro or Max plan
-(or Ultra, where `{{cli}} billing plans` lists it) adds two amounts each month. Billing → Plans shows your plan's figures.
-Use `{{cli}} billing plans` to see prices and `{{cli}} billing plan starter|pro|max|ultra`
-to buy a plan. Upgrades start immediately at the prorated price. Downgrades
-take effect at renewal.
+Two things add credits:
 
-- **Credits** pay for every tool, cloud run, model, compute, network and
-  storage. A plan's included credits expire at the end of the period.
-  Credits you top up never expire.
-- **Subscription credit** pays for standard-speed Claude tokens on direct
-  `/v1/messages` requests served by the shared login pool. With wallet Bedrock
-  enabled, batches require wallet top-ups. Without it, eligible standard-speed
-  Claude batch requests on the shared login pool can use subscription credit.
-  The pool uses subscription credit first. When it runs out, Claude can
-  continue on credits. A request served by a paid platform key uses credits
-  even if you have subscription credit left. The response header
-  `foldrun-paid-from: credits` identifies that charge.
-  Unused subscription credit expires at the end of the period. A plan may
-  also have a **weekly cap**: the most of it one week allows. Past it, Claude
-  continues on credits until the week resets. When a plan's price or amounts
-  change, your current period keeps what you bought; the renewal takes the
-  new ones.
-  If both balances run out on an eligible request, it returns
-  `402 subscription_credit_used`.
+- **A subscription** adds credits every 30 days.
+- **A top-up** adds credits when you buy them: $1 is 100 credits.
 
-The subscription does not cover fast mode. You pay the fast price from credits.
-For example, with 12,400 subscription credit left and 0 credits, Claude can
-still answer at standard speed through the login pool. Fast mode, a web search
-or a cloud run returns `402 credits_empty`.
-The [error](api#errors) names both balances and the monthly amounts in
-`plan_adds`. Follow `top_up_url` to add credits.
+A subscription is optional. Billing → Plans and `{{cli}} billing plans` show
+each plan's price, its credits, how many of them one week may use, and what it
+divides Claude's price by. Buy one with
+`{{cli}} billing plan starter|pro|max|ultra`. Upgrades start immediately at
+the prorated price. Downgrades take effect at renewal. A plan is paid for with
+topped-up money, never with welcome credits or a plan's own credits.
+
+| | Plan credits | Top-ups |
+|---|---|---|
+| **Used** | first | when the plan's credits cannot pay |
+| **Claude costs** | Anthropic's list price, divided by your plan's number | the standard price |
+| **Everything else costs** | the standard price | the standard price |
+| **Weekly limit** | yes | no |
+| **They end** | with the 30 days | 12 months after you buy them |
+
+For example, on a plan that divides by 15, a Claude call with a list price of
+150 credits costs 10 plan credits.
+
+- **The weekly limit** is the most plan credits one week may use. A week is
+  seven days, counted from the day your 30 days began. A renewal starts a
+  fresh week.
+- **At a limit, work goes on from your top-ups** at the standard price, and
+  you are told once. With no top-ups it stops, and the answer says which limit
+  is full and when it comes back. {{cli}} and the dashboard show both.
+- **Only top-ups pay for** fast mode, Message Batches, a Claude model you name
+  as an Amazon Bedrock model, and calls made for an end customer.
+- **Fable** is in Max and Ultra. It may use up to half of the week's credits
+  and half of the period's. Past that, top-ups pay for it.
+- **When Claude is busy.** Plan credits pay for Claude on shared capacity. If
+  none is free, top-ups pay for the call at the standard price. With no
+  top-ups you get `503 supply_busy` and can try again shortly.
+- **Top-ups bought when they were sold without an end date never end.**
+  `{{cli}} billing` lists what ends and when.
+
+**A subscription bought on the earlier terms** keeps them until it renews: a
+separate subscription credit that pays only for Claude on `/v1/messages`, and
+a smaller number of credits for the rest. The renewal moves it to the terms
+above. `{{cli}} billing` shows the day and what changes.
 
 You can set a **monthly spending limit** for the plan period in Billing →
 Plans or with `{{cli}} billing limit <usd>`. Clear it with
 `{{cli}} billing limit none` to spend up to your balance.
-The limit counts both completed charges and active holds. Each model call
-paid from credits reserves its upper bound, even without a monthly limit.
+It limits what your top-ups may pay; the plan's own credits have the weekly
+limit. The limit counts both completed charges and active holds. Each model
+call paid from top-ups reserves its upper bound, even without a monthly limit.
 You pay for actual usage when the call finishes.
 
 ### Renewal
@@ -314,7 +332,7 @@ wallet waits for you.
 
 - **Before:** three days ahead, an organization whose wallet cannot cover the
   renewal gets an email saying what will happen (card or top-up).
-- **When it cannot renew:** the plan pauses — no allowance, though a
+- **When it cannot renew:** the plan pauses — no plan credits, though a
   wallet-only organization's pay as you go still applies — for **three days**.
   The saved card is tried once a day in them (three tries at most), and any
   top-up renews it within the hour. A card charge already on its way is never followed by another for the same renewal, and the plan waits for its answer. A plan that renews late starts its thirty
@@ -337,7 +355,8 @@ models, compute and tools.
 <!-- brand: cloudagent
 A plan is optional. Use welcome credits or top up with
 `{{cli}} billing top-up <usd>` to run agents, flows and koder. You pay as
-you go at the list prices for models, compute and tools.
+you go at the standard prices for models, compute and tools. A top-up has no
+weekly or monthly limit unless you set one.
 -->
 
 - **Monthly spending limit.** Without a plan the limit resets at the start
@@ -459,16 +478,15 @@ An agent may wait for a machine to start on. It is free while it waits.
 
 **How credits are spent.** The Usage page and `GET /v1/organization/usage` show
 the credits available for cloud runs, tools, models, compute, storage and
-network traffic. The credits that expire soonest are spent first. Top-ups
-never expire on the hosted service. A self-hosted installation can set a
-lifetime with `FOLDRUN_CREDIT_TTL_MONTHS`.
+network traffic. The credits that end soonest are spent first. On the hosted
+service a top-up lasts 12 months (`billing.topup_months` in the operator
+console); a self-hosted installation can set a lifetime with
+`FOLDRUN_CREDIT_TTL_MONTHS`.
 
 <!-- brand: cloudagent
-Your plan adds monthly credits to this balance. These credits can pay for
-cloud runs and tools. Subscription credit is separate and pays only for
-eligible Claude tokens. Both monthly amounts expire at the end of the
-period. Unused amounts do not carry forward. Only purchased credits can
-pay for the next subscription period.
+Your plan's credits are part of this balance and are spent before top-ups.
+What is left of them ends with the period and does not carry forward. Only
+topped-up money can pay for the next period.
 -->
 
 **Seats are unlimited** on every plan: agents work, people supervise, and a
@@ -548,7 +566,7 @@ limited and every figure reads "not set".
 | **end customers** | the [end customers](runs#end-customers) the organization has named on runs and gateway calls, or an admin added, and not forgotten. Every id is recorded first; for a record-only period nothing is refused, so the customers you serve are all recorded (register ones that have not called lately with `foldrun customers add`). After it, only a **new** id past the figure is refused; one already recorded never is, whatever the count. An admin frees a place by forgetting one (`foldrun customers forget`, API keys → Customers) |
 | **run history and backups kept** | the trust level’s run history and backup window. Shown only: nothing is deleted because of the plan, and the platform keeps them as long as its own window (90 days on foldrun's hosted platform) |
 | **audit log kept** | the trust level’s audit window. Shown only, the same way (365 days on foldrun's hosted platform) |
-| **Fable** | A key that can spend credits can use Fable.<!-- brand: foldrun( --><!-- brand: ) cloudagent: Subscription credit covers eligible Fable messages on direct `/v1/messages` calls. A plan-only key sees Fable when its plan covers it. --> |
+| **Fable** | A key that can spend credits can use Fable.<!-- brand: foldrun( --><!-- brand: ) cloudagent: On Max and Ultra, plan credits pay for it, up to half of each week and period. Otherwise top-ups do. --> |
 
 An organization with no plan (wallet only) has the smallest figures. A plan
 whose renewal is being retried (up to three days past its period) keeps its
@@ -677,7 +695,7 @@ snapshot id (`claude-haiku-4-5-20251001`) is priced as its alias.
   gateway reserves its estimate against the cap, so twenty calls at once
   cannot all pass it; one past it is refused until the next day.
 - **The wallet pays for it.** A call starts only while the organization's
-  available credits cover the hold. Included monthly credits are spent before top-ups.
+  available credits cover the hold.<!-- brand: foldrun( --><!-- brand: ) cloudagent: Plan credits are spent before top-ups. -->
 - **A run that has started finishes.** A run already using foldrun's models
   may go a little past a zero balance to end (up to
   `models.supply.finish_grace_usd`, $1 a run by default); a new run, or a new
@@ -687,7 +705,7 @@ snapshot id (`claude-haiku-4-5-20251001`) is priced as its alias.
 
 ### Models paid from credits
 
-OpenAI and Amazon Bedrock calls use credits, including the welcome gift. The available credits must
+OpenAI and Amazon Bedrock calls are paid from credits, including the welcome gift. The available credits must
 cover the call's upper bound, including the requested output. A smaller
 `max_tokens` can reduce the amount held. You pay for actual usage.
 If the balance cannot cover the hold, the call returns `402 credits_empty`.
@@ -807,7 +825,7 @@ avatar, with eight tabs:
 | tab | what it is |
 |---|---|
 | **Balance** | the number, large, with how long it lasts in words, thirty days of spend as a sparkline, what is held against runs in flight, and Add credit with the amount that covers a month already chosen |
-| **Plan** | the subscription you are on, how much of its allowance is used and when it resets, and the sizes you could move to |
+| **Plan** | the subscription you are on, its credits, this week's limit and when each resets, and the sizes you could move to |
 | **Usage** | what was consumed, from the run records, and what each flow and agent cost by week from the ledger |
 | **Statement** | the ledger as a statement: grouped by day, human labels, month-to-date, filters, and a CSV for the month |
 | **Invoices** | a tax invoice for every card payment — each top-up, and the old platform plans' fees — hosted by Stripe, and a statement for every month; `foldrun billing invoices` lists the invoices and receipts in a terminal |
