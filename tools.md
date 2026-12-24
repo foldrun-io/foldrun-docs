@@ -822,13 +822,32 @@ that touch a live page. Search finds; the other two read.
 
 Start with `fetch`. It is one HTTP request, roughly fifty times cheaper than
 `browse`, and it is enough for anything the server sends whole —
-documentation, JSON, RSS, most articles. When a page builds itself with
-JavaScript, `fetch` says so and names `browse` rather than returning an empty
-shell that reads as "no content". That message is the signal to escalate;
-the `url` and `mode` carry over unchanged.
+documentation, JSON, RSS, most articles.
 
-When a site refuses the read, `fetch` and `browse` fail and say why: a bot
-check or block page we recognise, a timeout, or no answer. Not every such page
+**When the plain request does not give the page**, because the site sent a bot
+check, did not answer, or needs JavaScript, an agent's `fetch` tries the other
+ways by itself, one at a time, and stops at the first real page:
+
+1. the agent's browser, which waits up to about 15 seconds for an automatic
+   check to finish;
+2. after a check that did not finish, the same browser with a window
+   (`headless: false`);
+3. the site's own public RSS, Atom or JSON feed. The result says that it is
+   the feed and not the page.
+
+The result says which way worked and what was tried. The next pages of the
+same site in the same step start with the way that worked. A page that refuses access
+outright goes straight to the feed. `fetch` does not do this for a page that
+is not there (404, 410), an address that is not public, a site your
+[`network:`](network) does not allow, a call with `headers`, or modes `raw`
+and `meta`. It opens a browser only when `actions:` allows `browse`. Each one
+counts toward `limits: {web.browse: …}` and uses the run's compute, like any
+browse. A `selector` is not applied to a page read this way. When nothing
+works, the message lists what was tried and what is left. To keep to the one
+plain request, set `web: {fetch: plain}`.
+
+When a site refuses the read, `browse`, and `fetch` with nothing left to try,
+fail and say why: a bot check or block page we recognise, a timeout, or no answer. Not every such page
 is recognised, for example one in another language. Any other page with an
 error status, such as your own 500 page, is returned with its status named. The message also says what
 to try next, such as the site's public RSS or Atom feed. The same call again
@@ -1117,7 +1136,7 @@ desk search nothing for a month.
 
 ### Fetching through someone else
 
-`web action=fetch` is ours by default — free, one HTTP request, on the record —
+`web action=fetch` is ours by default — free, a plain HTTP request first, on the record —
 and that is enough for most of the web. A fetch API is for the pages ours
 cannot read: one that refuses a plain request, or twenty that would be slow
 one at a time. Same switch, same two spellings:
@@ -1129,7 +1148,8 @@ web:
 
 | `web.fetch:` | tier | what it gives back | per call | key |
 |---|---|---|---|---|
-| *unset* | ours | the page, at the fidelity asked | 1, or up to 20 with `urls=` | — |
+| *unset* | ours | the page, at the fidelity asked; when a plain request does not give it, the browser and then the site's feed | 1, or up to 20 with `urls=` | — |
+| `plain` | ours | the page, by one plain request and nothing after it | 1, or up to 20 with `urls=` | — |
 | `jina` | reader | clean markdown, text or html | 1 | **optional** — 20 a minute without one |
 | `firecrawl` | reader | main-content markdown or html, boilerplate stripped | 1 | `FIRECRAWL_API_KEY` |
 | `exa` | extract | text, from Exa's own cache unless told to fetch fresh — the tool tells it | up to 100 | `EXA_API_KEY` |
@@ -1237,7 +1257,9 @@ evaluated in the page, for the case a selector map cannot express — refuses
 to run in the same call as `cookies`, or in a session those cookies seeded:
 `document.cookie` is one expression away. A site that answers with a bot
 check or a block page we recognise fails the call, in any engine, and the last
-line says why. One we do not recognise comes back as the page. foldrun does not try to get round it. Modes that report on the page or
+line says why. Many checks finish by themselves, so `browse` first waits, up
+to about 15 seconds and within the call's time. No step runs on a check page.
+One we do not recognise comes back as the page. foldrun does not try to get round it. Modes that report on the page or
 the server, such as `network` and `meta`, still answer.
 
 **Captcha, on your own organization.** `captcha: "CAPSOLVER_KEY"` names a secret
@@ -1671,8 +1693,8 @@ web:
 usual setting. The browser opens without a window, with pages at 1366×900. `headless:
 false` is the same browser **with a window**, 1920×1080, and pages take the
 window's size instead of an emulated one. It is for a site that renders
-differently or breaks without a window, and for watching or recording a
-run; it is slower and heavier, so leave it unset otherwise. There is no
+differently or breaks without a window (some sites' checks finish only in
+one), and for watching or recording a run; it is slower and heavier, so leave it unset otherwise. There is no
 per-call argument for it.
 
 Where there is no screen, a virtual one is supplied: the organization's browser
@@ -2368,7 +2390,7 @@ limits:
 
 | key | counts |
 |---|---|
-| `web.<action>` | one action of the `web` tool; a model provider's own search or fetch (`web: {search: zai}`) counts as `web.search` / `web.fetch` |
+| `web.<action>` | one action of the `web` tool; a model provider's own search or fetch (`web: {search: zai}`) counts as `web.search` / `web.fetch`; a browser that `fetch` opened by itself counts as `web.browse` |
 | `web` | every web action together |
 | `a2a` | messages to outside agents (`remotes:`) — `a2a_send` and `a2a_reply` together |
 | `a2a.<tool>` | one of `a2a.send`, `a2a.reply`, `a2a.status`, `a2a.cancel` — `a2a.status` caps polling apart from sending |

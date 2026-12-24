@@ -612,6 +612,8 @@ with what to try next.
 
 foldrun does not try to get round a site's check. Use the site's public RSS or
 Atom feed, or another source. A page that could not be read is not charged.
+`web_fetch` makes one plain request and does not open a browser by itself:
+after a bot check its message names `web_browse` and the feed.
 
 Other server tools include [`web_browse`](#server-tool-a-page-in-a-cloud-browser),
 [`file_extract`](#server-tool-a-file-at-a-url-as-text),
@@ -766,6 +768,10 @@ Page text follows in a second text block when available. For a screenshot,
 the second block is `{type: "image", source: {type: "base64", media_type, data}}`.
 On failure, `content` is `{type: "web_browse_tool_result_error", error_code}`,
 with the [optional fields](#server-tools-web-search-and-fetch) that say why.
+Many bot checks finish by themselves, so the browser first waits for one, up
+to about 15 seconds within the call's 45, and takes no step on it. Nothing is
+solved or clicked. For a site that needs a browser with a window, set
+`"headless": false` on the tool; the model cannot set it.
 A bot check or a block page we recognise is a failure (`url_not_accessible`,
 or `outcome_unknown` when steps ran). Not every one is recognised: some, such
 as one in another language, come back as the page. Any other page with an error
@@ -977,7 +983,8 @@ curl "$GATEWAY/v1/code?wait=30" -H "x-api-key: $KEY" -H "content-type: applicati
 
 To browse without a model, use the same endpoint as the cloud browser in
 `foldrun code`. Send `POST $GATEWAY/v1/browse` with
-`{url, steps?, mode?, allowed_domains?, blocked_domains?, engine?, browser?, version?}`.
+`{url, steps?, mode?, allowed_domains?, blocked_domains?, engine?, browser?, version?, headless?}`.
+`headless: false` opens the browser with a window.
 Set `engine` (or its alias `browser`) to `chrome` or `chromium`. An optional
 `version` requires that build or channel. The response is `{url, text, browser?}`
 or `{url, screenshot, browser?}`, with `status` when the page's own HTTP status was an error. The optional [`browser` record](api#browser-launch-details)
