@@ -974,8 +974,7 @@ What follows from it:
   limits alone, as before.
 - **A daily spend of its own.** Set **model spend a day** and each customer's
   calls on foldrun's models may be charged at most that much in a UTC day,
-  held with the organization's daily limit — each call at the most it could cost —
-  so calls at once cannot pass it together. A run past it is refused at its
+  each call held at the most it could cost, so calls at once cannot pass it together. A run past it is refused at its
   next model call. None is set by default. `GET /v1/customers/usage?days=7`
   and `foldrun customers usage` show what each customer was charged, to a
   caller with every project: the list is the whole organization's.
@@ -986,7 +985,7 @@ What follows from it:
   model call. Unblocking lets it through again.
 - **Kept inside foldrun.** The customer id is not sent to the model provider,
   on foldrun's models or your own keys: no end-user id of any kind goes
-  upstream. Attribution, the block list and the daily cap are applied by
+  upstream. Attribution, the block list and the customer's daily limit are applied by
   foldrun itself. (Until 17 Nov 2026 the provider was sent a hashed id.)
 - **Found.** The run page shows **Customer**, linked to the runs list filtered
   to it; `foldrun runs --customer c-8812` and `GET …/runs?customer=c-8812` list
