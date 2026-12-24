@@ -313,8 +313,8 @@ separate subscription credit that pays only for Claude on `/v1/messages`, and
 a smaller number of credits for the rest. The renewal moves it to the terms
 above. `{{cli}} billing` shows the day and what changes.
 
-You can set a **monthly spending limit** for the plan period in Billing →
-Plans or with `{{cli}} billing limit <usd>`. Clear it with
+Top-ups have no monthly limit unless you set one. A **monthly spending limit**
+runs with the plan period: set it in Billing → Plans or with `{{cli}} billing limit <usd>`. Clear it with
 `{{cli}} billing limit none` to spend up to your balance.
 It limits what your top-ups may pay; the plan's own credits have the weekly
 limit. The limit counts both completed charges and active holds. Each model
@@ -356,12 +356,12 @@ models, compute and tools.
 A plan is optional. Use welcome credits or top up with
 `{{cli}} billing top-up <usd>` to run agents, flows and koder. You pay as
 you go at the standard prices for models, compute and tools. A top-up has no
-weekly limit; the monthly one is yours to set or remove.
+weekly or monthly limit, unless you set one.
 -->
 
 - **Monthly spending limit.** Without a plan the limit resets at the start
-  of each UTC calendar month. A new wallet starts with the operator’s default.
-  If a plan ends, its limit carries over. Set a limit in Billing → Plans or
+  of each UTC calendar month. There is none until you set one: top-ups have no
+  weekly or monthly limit of their own. If a plan ends, its limit carries over. Set a limit in Billing → Plans or
   with `foldrun billing limit <usd>`. Use `foldrun billing limit none` to
   remove the limit and spend up to the wallet balance.
 - **Prepaid only.** Work is admitted only while the wallet holds enough for
