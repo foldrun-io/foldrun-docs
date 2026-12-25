@@ -81,7 +81,7 @@ export const GROUPS: DocGroup[] = [
   {
     title: "Operating it",
     blurb: "Running the platform yourself, what it does and does not let an agent do, and when something goes wrong.",
-    slugs: ["self-hosting", "security", "status", "troubleshooting", "faq"],
+    slugs: ["self-hosting", "security", "status", "support", "troubleshooting", "faq"],
   },
   {
     title: "Reference",
