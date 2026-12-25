@@ -964,7 +964,8 @@ explains wallet and subscription credit.
 On the model gateway, `GET /v1/models` pages through the key's callable models, the newest Claude first.
 For managed entries, `supply` describes the eligible route and `walletSupply`
 the wallet route. Check `price` (USD per million tokens), `capabilities` and
-`maxOutputTokens`. The recorded payer is available from
+`maxOutputTokens`. `price_provisional: true` marks a new Claude model whose
+price is not final ([new models](providers.md#foldruns-models)). The recorded payer is available from
 `GET /v1/organization/usage/calls?ids=…` using the returned `foldrun-call-id`.
 A free token count with `x-foldrun-estimate: 1` estimates one token per four
 request bytes. It does not reserve credit.
