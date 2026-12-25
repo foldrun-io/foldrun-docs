@@ -74,14 +74,17 @@ screenshot، یک pdf) و پیش از خوانده شدن نتیجه برداش�
 | - | `session` (یک مرورگر و نمایه جداگانه برای اجرا): اینجا همه فراخوانی‌ها در یک پنجره و ورودهای آن شریک‌اند؛ یک صفحه جداگانه یک تب است، `actions: [{"tab": "new", "label": "prices", "url": "…"}]`، سپس `[{"tab": "prices"}]` |
 | - | گزینه‌هایی که یک سکرت از گاوصندوق را نام می‌برند: `proxy`، `captcha` (و `captcha_solver`)، `cookies`، `auth`، `state_key` |
 | - | `identity` (هویت‌های `web.browse` یک ایجنت)، `extensions`، `state`، مرورگرهای فروشندگان |
+| `environment`، جز کلیدهای روبه‌رو | در `environment`: `clock`، `cores`، `fonts`، `camera`، `microphone`، `client_certificate` |
 | - | `allowed_domains`: پنجره بین فراخوانی‌ها باز می‌ماند، پس محدود کردن آن به چند سایت را نمی‌توان آنجا حفظ کرد |
 
 بلوک `web.browse` ایجنت (وگرنه مال پروژه‌اش، وگرنه مال سازمان) اینجا همان معنایی
 را دارد که در cloud، و با همان کد خوانده می‌شود. `deny`، `boundaries`،
 `webgpu`، `ignore_https_errors`، `cookie_domain` و `storage_origin` اعمال
-می‌شوند. بلوکی که چیزی را نام ببرد که اینجا اجرا نمی‌شود (یک فروشنده، موتوری غیر
+می‌شوند، و محیط صفحه (`screen`، `touch`، `network` و بقیه) هم تا پایان همان
+فراخوانی. بلوکی که چیزی را نام ببرد که اینجا اجرا نمی‌شود (یک فروشنده، موتوری غیر
 از Chrome، `cookies`، `storage`، `state`، `state_key`، `init`، `extensions`،
-`allowed_domains`) هر فراخوانی را با ذکر دلیل رد می‌کند، و ایجنتی که
+`allowed_domains`، و از محیط صفحه `clock`، `cores`، `fonts`، `camera`،
+`microphone` و `client_certificate`) هر فراخوانی را با ذکر دلیل رد می‌کند، و ایجنتی که
 `web.actions` آن `browse` را شامل نشود هم همین‌طور. تنظیماتی که پنجره باز
 نمی‌پذیرد (`device`، `user_agent`، `locale`، `timezone`، `video`، `headless`،
 `version`، `live`، `live_view`، `identities`) در هر پاسخ به عنوان حفظ‌نشده نام
