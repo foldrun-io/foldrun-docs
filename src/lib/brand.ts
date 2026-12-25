@@ -393,8 +393,7 @@ function container(node: Node, ctx: Ctx): Node | undefined {
   return undefined;
 }
 
-/** {{facts}} are filled in CloudAgent's own pages (brands/cloudagent/) only:
- *  a shared doc's "{{topic}}" is a flow's template, never a fact. */
+/** {{facts}} are filled in CloudAgent's own pages (brands/cloudagent/) only. */
 const facts = (ctx: Ctx, text: string): string =>
   ctx.fileURL && decodeURIComponent(ctx.fileURL.pathname).includes("/brands/") ? fillFacts(text, factsFor(ctx)) : text;
 
