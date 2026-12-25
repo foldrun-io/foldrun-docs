@@ -1,14 +1,13 @@
 # Claude Code with CloudAgent
 
 Use Claude Code (the terminal app and the Code tab in Claude Desktop) on your
-CloudAgent subscription: no Anthropic organization and no model key to buy. At
-standard speed, Claude uses your subscription credit first, then your wallet.
-Your subscription does not cover fast mode. You pay the fast price from
-wallet credits.
+CloudAgent credits: no Anthropic organization and no model key to buy. Your
+plan's credits pay first, then your top-ups. Only top-ups pay for fast mode.
+[Budgets and billing](budgets-and-billing#the-subscription) explains both.
 
 ## Before you start
 
-- A CloudAgent organization with a plan or wallet credit. Sign up in the dashboard.
+- A CloudAgent organization with a plan or a top-up. Sign up in the dashboard.
 - Nothing to install first: one command installs everything.
 - **In Iran:** turn a VPN on before you run the command. Claude Code and Node.js
   come from sites that block Iran. Claude Desktop (about 2 GB) and {{cli}} come
@@ -175,7 +174,9 @@ settings file.
   the pricing page; one your plan does not include is refused with what to
   do.
 - **Spend:** the line under the input box shows what this key has used.
-- **Credit used up:** you are offered the next plan, or a wallet top-up.
+- **Weekly limit reached:** work goes on from your top-ups at the standard
+  price, and you are told once. With no top-ups it stops, and the message says
+  when the limit resets. You can wait, top up, or move to a bigger plan.
 
 ## When it does not work
 
@@ -187,7 +188,8 @@ settings file.
 | Claude Desktop on Windows says "Additional setup needed" or asks for Virtual Machine Platform | Run the setup command again, choose **Yes**, and restart Windows once. |
 | Claude Desktop on Linux says the keyring is missing or locked | Sign out of the computer and back in once, then open Claude again. |
 | `402` in fast mode | Top up your credits or switch back to standard speed. |
-| `402` at standard speed or "move up to a bigger plan" | Your plan's credit is used up, or the model is not in your plan: upgrade or top up. |
+| `402` at standard speed or "move up to a bigger plan" | A plan limit is full and there are no top-ups, or the model is not in your plan. The message says which, and when a limit resets. Wait, top up or move to a bigger plan. |
+| `503` `supply_busy` | Claude is busy and there are no top-ups to pay for another route. Try again shortly, or top up. |
 | `401` | The key was revoked or replaced. Create a new key with the setup command. |
 | Anything else | Run `{{cli}} doctor`: it checks the road from this computer and names the cause and the fix. |
 
