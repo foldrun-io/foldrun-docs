@@ -296,7 +296,9 @@ a PUT to `/v1/projects/<ws>/source` can send
 For `/v1/organization/skills`, use the same body with `"path": "brand/sample.bin"`.
 Both routes hash the decoded bytes. A source PUT returns the SHA-256 of the
 saved file, including any trailing whitespace or newline changes the text
-writer made. You can use it directly as the next `ifMatch`. Source PATCH can
+writer made. You can use it directly as the next `ifMatch`. When the stored
+text is not what you sent (a text file ends with exactly one newline), the
+answer also carries it as `content`. Source PATCH can
 rename an attachment to another attachment path. DELETE removes it.
 Use standard base64 with padding and no whitespace. PUT returns `400` for
 a missing encoding on an attachment, invalid base64, any other encoding,
