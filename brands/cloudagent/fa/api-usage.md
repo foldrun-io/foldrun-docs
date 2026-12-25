@@ -488,7 +488,8 @@ curl "$GATEWAY/v1/code?wait=30" -H "x-api-key: $KEY" -H "content-type: applicati
 `{url, steps?, mode?, allowed_domains?, blocked_domains?, headless?}` (`headless: false` مرورگر را با پنجره باز می‌کند) با `{url,
 text}` یا `{url, screenshot}` پاسخ می‌دهد، همراه با `status` اگر وضعیت HTTP خود صفحه خطا باشد (همان چیزی که مرورگر ابری `koder` استفاده می‌کند).
 خطاها همان کدها هستند، به صورت `400` (`invalid_tool_input`)، `429` (با `Retry-After` وقتی مرور دیگری در حال اجراست)، `502`
-(`outcome_unknown`، `url_not_accessible`)، `504` (`timeout`). برای امن کردن تلاش دوباره، یک header
+(`outcome_unknown`، `url_not_accessible`)، `504` (`timeout`). روی نشانی‌های CloudAgent، یک `502` یا `504`
+با همان بدنه به صورت `503` می‌رسد؛ پس `error.code` را بخوانید، نه عدد را. برای امن کردن تلاش دوباره، یک header
 `Idempotency-Key` بفرستید: همان کلید (از همان کلید API و مشتری نهایی) نتیجه فراخوانی اول را با
 `idempotent-replayed: true` برمی‌گرداند، هرگز مرورگر دوم و هرگز هزینه دوم؛ همان کلید با ورودی متفاوت یک `400` است. بدون
 `Foldrun-Keepalive: json` فراخوانی یک محدودیت ۴۵ ثانیه‌ای برای راه‌اندازی مرورگر و صفحه با هم دارد. با این header می‌تواند تا دو دقیقه برای راه‌اندازی مرورگر صبر کند؛ فراخوانی‌ای که پس از ۶۰ ثانیه پاسخ نگرفته بلافاصله با

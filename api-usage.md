@@ -1042,7 +1042,9 @@ or `{url, screenshot, browser?}`, with `status` when the page's own HTTP status 
 reports the actual engine, version and any fallback reason.
 Errors are the same codes, as `400` (`invalid_tool_input`), `429` (with
 `Retry-After` when a browser call is already running), `502`
-(`outcome_unknown`, `url_not_accessible`), `504` (`timeout`). Send an
+(`outcome_unknown`, `url_not_accessible`), `504` (`timeout`). On
+foldrun's own addresses a `502` or `504` arrives as `503` with the same body,
+so read `error.code`, not the number. Send an
 `Idempotency-Key` header to make a retry safe: the same key (from the same
 API key and end customer) answers the first call's result with
 `idempotent-replayed: true`, never a second browser and never a second
