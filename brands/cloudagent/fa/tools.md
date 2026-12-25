@@ -884,7 +884,7 @@ bytesهایشان جابه‌جا می‌شوند: آپلود داخل صفحه 
 می‌شود، نه با فرستادن بیست URL به یک فراخوانی:
 
 ```markdown
-1. [[researcher]] — Find pages about {{topic}}.
+1. [[researcher]] — Find pages about the topic you are given.
 2. [[reader]] — Read this page and pull out what matters.
    each: lines
    max: 20
