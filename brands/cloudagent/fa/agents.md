@@ -912,7 +912,7 @@ web:
     user_agent: "Mozilla/5.0 (Macintosh; …) Chrome/153.0.0.0 Safari/537.36"
 ```
 
-`engine` یکی از شش مورد است: `chromium` (پیش‌فرض)، `chrome`، `firefox`، `safari`، `lightpanda` یا `obscura`؛ اینکه هر کدام چه می‌توانند و `check` جفت شدن چه چیزی با آن را رد می‌کند، در جدول زیر [موتورها](tools#engines) آمده است (هر فراخوانی همین تنظیم را `browser=` می‌نامد)؛ `version` یک build را انتخاب می‌کند (`stable`/`beta`/`dev` برای Chrome، یا یک فایل اجرایی نصب‌شده در image)؛ `live: true` صفحه را میان فراخوانی‌ها باز نگه می‌دارد تا فرمی چندصفحه‌ای را بتوان در هر فراخوانی یک صفحه پیش برد؛ `user_agent`،
+`engine` یکی از هفت مورد است: `chromium` (پیش‌فرض)، `chrome`، `firefox`، `safari`، `lightpanda`، `obscura` یا `edge` (فقط جایی که Microsoft Edge نصب است، نه در cloud)؛ اینکه هر کدام چه می‌توانند و `check` جفت شدن چه چیزی با آن را رد می‌کند، در جدول زیر [موتورها](tools#engines) آمده است (هر فراخوانی همین تنظیم را `browser=` می‌نامد)؛ `version` یک build را انتخاب می‌کند (`stable`/`beta`/`dev` برای Chrome، یا یک فایل اجرایی نصب‌شده در image)؛ `live: true` صفحه را میان فراخوانی‌ها باز نگه می‌دارد تا فرمی چندصفحه‌ای را بتوان در هر فراخوانی یک صفحه پیش برد؛ `user_agent`،
 `cookies` (یک نام در vault، هرگز خود کوکی‌ها)، `cookie_domain`، `storage` و
 `storage_origin` (همین، برای ورودی که در localStorage یا IndexedDB نگه داشته شده
 به جای کوکی)، `device`، `locale` و `timezone` تصویر را کامل می‌کنند. `headless: false`
@@ -922,6 +922,13 @@ web:
 یک بلوک، این `via:` است. مانند ساعت به ارث می‌رسد (ایجنت، پروژه، سازمان)، و
 آرگومان یک فراخوانی آن را برای همان فراخوانی جایگزین می‌کند. جدول کامل و دلیل‌ها:
 [ابزارها](tools#how-this-agents-browser-presents-itself).
+
+محیطی که صفحه در آن آزموده می‌شود هم در همین بلوک و در `identities:` می‌آید:
+`screen`، `scale`، `mobile`، `touch`، `cores`، `reduced_motion`، `contrast`،
+`forced_colors`، `media`، `network`، `cpu_slowdown`، `clock`، `javascript`،
+`text_size`، `vision`، `posture`، `sensors`، `idle`، `client_certificate` (یک نام در
+vault) با `client_certificate_origin`، `camera: test`، `microphone: test` و `fonts`.
+توضیح هر کدام: [محیطی که صفحه در آن آزموده می‌شود](tools#the-environment-a-page-is-tested-in).
 
 همین بلوک می‌گوید ایجنت با مرورگرش چه کارهایی مجاز است انجام دهد، و این کلیدها
 قفل هستند، نه پیش‌فرض: `allowed_domains:` (تنها میزبان‌هایی که می‌تواند به آن‌ها

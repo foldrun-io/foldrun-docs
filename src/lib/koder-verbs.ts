@@ -12,6 +12,6 @@ export const KODER_VERBS: ReadonlySet<string> = new Set([
   "notify", "observe", "onboarding", "open", "preferences", "probe", "profiles", "promote", "proposal",
   "proposals", "pull", "reject", "repo", "report", "rerun", "restore", "run", "runs", "runtimes",
   "schedule", "secrets", "sessions", "signup", "snapshot", "source", "status", "stop", "storage",
-  "switch", "talk", "text", "tool", "triggers", "update", "usage", "use", "version", "webhooks",
+  "support", "switch", "talk", "text", "tool", "triggers", "update", "usage", "use", "version", "webhooks",
   "whoami", "organization", "project", "projects",
 ]);

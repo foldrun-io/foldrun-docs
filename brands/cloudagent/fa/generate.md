@@ -12,7 +12,7 @@ koder generate png --from charts/chart.svg --as chart.png --to studio
 
 ## ورودی‌ها {#inputs}
 
-با مجوز نوشتن پروژه به `POST /v1/projects/{project}/storage/generate` درخواست بفرستید. نام فایل جدید را با پسوند و بدون مسیر در `name` و نوع آن را در `format` بنویسید. فقط یکی از `markdown`، `spec`، `files` یا مسیر فایل ذخیره‌شده در `path` را بدهید. فایل JSON خودِ مشخصات است و فایل HTML در `spec.html` می‌رود.
+با مجوز نوشتن پروژه به `POST /v1/projects/{project}/storage/generate` درخواست بفرستید. نام فایل جدید را بدون مسیر در `name` (پسوندِ جاافتاده خودکار اضافه می‌شود) و نوع آن را در `format` بنویسید. فقط یکی از `markdown`، `spec`، `files` یا مسیر فایل ذخیره‌شده در `path` را بدهید. فایل JSON خودِ مشخصات است و فایل HTML در `spec.html` می‌رود.
 
 | قالب | ورودی |
 |---|---|
