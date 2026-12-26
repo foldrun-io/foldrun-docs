@@ -51,7 +51,7 @@
 برای سازمان‌های عضو بتا روشن است و هیچ چیز آن را نمی‌خواند.
 
 `code-run` نخستین فلگ واقعی است: اجرای کد در ابر
-([`code_run` و `/v1/code`](api-usage#server-tool-code-in-a-cloud-sandbox))،
+([`code_execution` و `/v1/code_execution`](api-usage#code-execution-rest-endpoint))،
 برای همه سازمان‌ها روشن است. اپراتور می‌تواند آن را برای همه یا برای یک سازمان
 خاموش کند؛ لازم نیست کسی آن را روشن کند.
 

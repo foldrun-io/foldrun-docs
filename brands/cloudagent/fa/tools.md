@@ -105,7 +105,7 @@ headers:
 | Write | `Write` | بدون برچسب |
 | Edit | `Edit`، `MultiEdit`، `NotebookEdit` | بدون برچسب |
 | Run | `Bash`، `BashJob`، `bash`، `bash_outside` | سندباکس؛ بیرون از سندباکس (`bash_outside`، یا وقتی سندباکس خاموش است) |
-| Run | `code_run` | cloud (یک سندباکس تازه و مخصوص خودش، بدون شبکه) |
+| Run | `code_execution` | cloud (یک سندباکس تازه و مخصوص خودش، بدون شبکه) |
 | Run | `cloud_jobs` | cloud (برای انتظار کشیدن برای jobها هم) |
 | Install | `install`، `mcp__foldrun_install__install` | سندباکس / بیرون از سندباکس |
 | Find symbol | `Symbols`، `symbols`، `mcp__foldrun_symbols__symbols` | بدون برچسب |
@@ -711,13 +711,13 @@ docs action=get library=/vercel/next.js version=16 query="generateMetadata and o
 /v1/debate` روی درگاه، بدون نیاز به مدل، با قیمت ابزارهای سرور
 ([استفاده از API](api-usage#tool-routes-search-fetch-and-debate-without-a-model)).
 
-اجرای کد در cloud همین ایده برای کد است: بیرون از اجرا، ابزار سرور `code_run` روی
-`/v1/messages` و `POST /v1/code` یک دستور bash را در یک سندباکس تازه CloudAgent
+اجرای کد در cloud همین ایده برای کد است: بیرون از اجرا، ابزار سرور `code_execution` روی
+`/v1/messages` و `POST /v1/code_execution` یک دستور bash را در یک سندباکس تازه CloudAgent
 بدون شبکه اجرا می‌کنند که با قیمت‌های محاسبات سازمان می‌شود
-([استفاده از API](api-usage#server-tool-code-in-a-cloud-sandbox)). در یک اجرا،
+([استفاده از API](api-usage#server-tool-anthropics-code-execution)). در یک اجرا،
 دسترسی `code` خود ایجنت تغییری نمی‌کند. `koder` روی این کامپیوتر وقتی web در
-cloud باشد و سازمان آن را داشته باشد (برای همه سازمان‌ها روشن است، مگر اپراتور خاموشش کرده باشد)، `code_run` را به مدل پیشنهاد می‌کند؛
-`disallowedTools: [code_run]` (یا `[code]`) آن را کنار می‌گذارد.
+cloud باشد و سازمان آن را داشته باشد (برای همه سازمان‌ها روشن است، مگر اپراتور خاموشش کرده باشد)، `code_execution` را به مدل پیشنهاد می‌کند؛
+`disallowedTools: [code_execution]` (یا `[code]`) آن را کنار می‌گذارد.
 
 ### ویدیو: `video` {#video--video}
 
