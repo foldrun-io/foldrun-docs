@@ -393,7 +393,7 @@ PDFs a key set to `media: text` has read before its model calls (since 16 Dec
 
 | Tool | Price |
 |---|---|
-| web search | $0.01 a search |
+| web search | $0.018 a search |
 | web fetch | free (the page's tokens are what it costs) |
 | web browse | $0.002 a browser-minute, one minute at least |
 | extract | $0.001 a page, $0.003 a page read by OCR, $0.006 a minute of audio or video, as the extraction service counted them; the same file again is free ([Files to text](extract.md#what-it-costs)) |
