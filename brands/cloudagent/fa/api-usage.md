@@ -206,7 +206,7 @@ curl -H "x-api-key: $KODER_TOKEN" https://api.cloudagent.ir/v1/projects/my-desk/
 | `POST /v1/review` | بازبینی کد توسط مدل یک ارائه‌دهنده دیگر، بدون گفتگو: [پایین‌تر](#server-tool-a-code-review-from-another-providers-model) |
 | `POST /v1/generate` | ساخت یک فایل از مشخصات، صفحهٔ HTML یا متن و برگرداندن آن، بدون مدل و بدون پروژه: [ساخت فایل](generate#files-on-your-computer) |
 | `POST /v1/docs` | مستندات فعلی یک کتابخانه، بدون مدل: [پایین‌تر](#server-tool-a-librarys-current-docs) |
-| `POST /v1/code`، `GET /v1/code/{id}` | یک دستور در یک سندباکس ابری تازه، بدون مدل: [پایین‌تر](#server-tool-code-in-a-cloud-sandbox) |
+| `POST /v1/code_execution`، `GET /v1/code_execution/{id}` | یک دستور در یک سندباکس ابری تازه، بدون مدل: [پایین‌تر](#code-execution-rest-endpoint) |
 | `POST /v1/search`، `GET /v1/search/{id}` | یک جستجوی وب، بدون مدل: [پایین‌تر](#tool-routes-search-fetch-and-debate-without-a-model) |
 | `POST /v1/fetch`، `GET /v1/fetch/{id}` | متن یک صفحه وب، بدون مدل: [پایین‌تر](#tool-routes-search-fetch-and-debate-without-a-model) |
 | `POST /v1/debate`، `GET /v1/debate/{id}` | نظر دوم از مدل یک ارائه‌دهنده دیگر، بدون گفتگو: [پایین‌تر](#tool-routes-search-fetch-and-debate-without-a-model) |
@@ -302,7 +302,7 @@ CloudAgent هم بررسی می‌شوند. برای `computer_20250124` و `com
 
 CloudAgent سعی نمی‌کند بررسی سایت را دور بزند. از خوراک عمومی RSS یا Atom سایت، یا از منبع دیگری استفاده کنید. صفحه‌ای که خوانده نشود هزینه‌ای ندارد. `web_fetch` یک درخواست ساده می‌فرستد و خودش مرورگر باز نمی‌کند: بعد از بررسی ربات، پیامش `web_browse` و خوراک سایت را نام می‌برد.
 
-[`web_browse`](#server-tool-a-page-in-a-cloud-browser)، [`file_extract`](#server-tool-a-file-at-a-url-as-text)، [`docs_read`](#server-tool-a-librarys-current-docs)، [`code_run`](#server-tool-code-in-a-cloud-sandbox) و [`code_execution`](#server-tool-anthropics-code-execution) هم از ابزارهای سرورند. نام `file_generate` برای ساخت فایل رزرو شده است.
+[`web_browse`](#server-tool-a-page-in-a-cloud-browser)، [`file_extract`](#server-tool-a-file-at-a-url-as-text)، [`docs_read`](#server-tool-a-librarys-current-docs) و [`code_execution`](#server-tool-anthropics-code-execution) هم از ابزارهای سرورند. نام `file_generate` برای ساخت فایل رزرو شده است.
 
 هدر پاسخ `foldrun-server-tools` در `GET /v1/models` همهٔ نسخه‌های پشتیبانی‌شدهٔ هر ابزار در دسترس را فهرست می‌کند. در `tools` برای هر ابزار فقط یک نسخه انتخاب کنید و نام دقیق آن را بفرستید. نام‌های قدیمی ابزارهای سرور پذیرفته نمی‌شوند. هر `server_tool_use` با `tool_use_id` به بلوک نتیجه وصل می‌شود.
 
@@ -444,45 +444,30 @@ curl "$GATEWAY/v1/docs" -H "x-api-key: $KEY" -H "content-type: application/json"
   -d '{"input": {"library": "/vercel/next.js", "topic": "generateMetadata"}}'
 ```
 
-### ابزار سرور: کد در یک سندباکس ابری {#server-tool-code-in-a-cloud-sandbox}
+### نقطهٔ پایانی REST ابزار code_execution {#code-execution-rest-endpoint}
 
-`code_run_20261201` (`code_run`) یک دستور bash را در یک سندباکس تازه در فضای ابری CloudAgent اجرا می‌کند و آنچه چاپ کرده را برمی‌گرداند. برای یک برنامه هوش مصنوعی یا یک ایجنت کدنویسی است که سندباکس خودش را ندارد: اجرای کد نامطمئن، امتحان یک اسکریپت، محاسبه چیزی. در ایجنت‌ها و فلوها، ابزار `code` خود یک ایجنت تغییری نکرده است (در سندباکس ایجنت اجرا می‌شود). این ابزار برای همه سازمان‌ها روشن است؛ اپراتور می‌تواند آن را خاموش کند (فلگ `code-run`) و در آن صورت هر فراخوانی
-`not_enabled` است. درگاه `code_run_20261201` را در `foldrun-server-tools`
-فقط برای سازمانی نام می‌برد که برایش روشن است.
+`POST /v1/code_execution` یک دستور bash را در یک سندباکس تازه در فضای ابری CloudAgent اجرا می‌کند و آنچه چاپ کرده را برمی‌گرداند — بدون مدل. برای یک برنامه هوش مصنوعی یا یک ایجنت کدنویسی است که سندباکس خودش را ندارد: اجرای کد نامطمئن، امتحان یک اسکریپت، محاسبه چیزی. در ایجنت‌ها و فلوها، ابزار `code` خود یک ایجنت تغییری نکرده است (در سندباکس ایجنت اجرا می‌شود)؛ روی `/v1/messages` ابزار سرور `code_execution` ([پایین‌تر](#server-tool-anthropics-code-execution)) همین کد را با مدل در همان سندباکس اجرا می‌کند. این نقطهٔ پایانی برای همه سازمان‌ها روشن است؛ اپراتور می‌تواند آن را خاموش کند (فلگ `code-run`) و در آن صورت هر فراخوانی `not_enabled` است.
 
-هر فراخوانی سندباکس خودش را می‌گیرد که پس از آن دور ریخته می‌شود: هیچ شبکه‌ای (نه DNS، نه اینترنت، نه سرویس‌های CloudAgent)، هیچ فایلی از شما، هیچ کلیدی، یک سیستم فقط‌خواندنی، یک کاربر غیر root، `/work` و `/tmp` برای نوشتن، حداکثر ۲۵۶ پردازه. Node.js، Python 3 و ابزارهای معمول shell موجودند؛ هیچ چیزی را نمی‌توان از شبکه نصب کرد. ابزار سرور روی اندازه small اجرا می‌شود (۱ vCPU، ۱ گیبی‌بایت، ۲ گیبی‌بایت دیسک) با محدودیت زمانی پیش‌فرض پلتفرم (۵ دقیقه)؛ مدل `command` را می‌دهد (تا ۶۴ کیلوبایت). `max_uses` اگر تنظیم نشود ۱ بار در هر نوبت است و حداکثر ۱۰؛ فهرست دامنه‌ای وجود ندارد.
+هر فراخوانی سندباکس خودش را می‌گیرد که پس از آن دور ریخته می‌شود: هیچ شبکه‌ای (نه DNS، نه اینترنت، نه سرویس‌های CloudAgent)، هیچ فایلی از شما، هیچ کلیدی، یک سیستم فقط‌خواندنی، یک کاربر غیر root، `/work` و `/tmp` برای نوشتن، حداکثر ۲۵۶ پردازه. Node.js، Python 3 و ابزارهای معمول shell موجودند؛ هیچ چیزی را نمی‌توان از شبکه نصب کرد.
 
-```sh
-curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01" \
-  -H "content-type: application/json" \
-  -d '{"model": "claude-sonnet-4-5", "max_tokens": 1000,
-       "tools": [{"type": "code_run_20261201", "name": "code_run"}],
-       "messages": [{"role": "user", "content": "What is the 50th Fibonacci number? Compute it."}]}'
-```
-
-مقدار `content` در `code_run_tool_result` به شکل `{type: "bash_code_execution_result", stdout, stderr, return_code, content}` است. اگر خروجی کوتاه شود، توضیح آن در همان جریان می‌آید. در صورت خطای ابزار مقدار آن `{type: "code_run_tool_result_error",
-error_code}`: `not_enabled`، `too_large` (این اندازه هرگز در ظرفیت پردازشی این سازمان جا نمی‌شود)، `too_many_requests`، `max_uses_exceeded`،
-`invalid_tool_input`، `execution_time_exceeded` (دستور از زمان مجازش بیشتر طول کشید)، `outcome_unknown` (فراخوانی گم شده؛ هرگز خودبه‌خود دوباره اجرا نمی‌شود) یا `unavailable`. هر stream تا ۱۰۰ کیلوبایت نگه داشته می‌شود، و تا ۱۶ کیلوبایت از هر کدام به مدل نشان داده می‌شود، با این توضیح که خروجی مال برنامه است: داده، هرگز دستور. `usage.server_tool_use` مقدار
-`code_run_requests` را اضافه می‌کند. نوبتی که پیش از شروع دستورش قطع شود آن را لغو می‌کند (رایگان)؛ دستوری که از قبل در حال اجراست متوقف می‌شود و هزینه ثانیه‌هایی که اجرا شده حساب می‌شود.
-
-هزینه از اعتبار کیف پول پرداخت می‌شود و برابر است با اندازهٔ سندباکس × ثانیه‌های اجرای دستور به قیمت منابع پردازشی
-([ابزارهای پلتفرم](budgets-and-billing#platform-tools)). بدترین حالت پیش از شروع نگه داشته می‌شود و باقی پس از آن آزاد می‌شود؛ فراخوانی‌ای که هرگز شروع نشده رایگان است.
-
-همین اجرا بدون مدل: `POST $GATEWAY/v1/code` با `{"input":
-{"command": "python3 -c 'print(2**64)'"}, "options": {"size": "small",
-"timeout_s": 60}}` (`options` را می‌توان حذف کرد: small، و محدودیت زمانی پیش‌فرض پلتفرم؛ `timeout_s` تا ۹۰۰). مانند دیگر مسیرهای ابزار پاسخ می‌دهد،
-`{id, tool: "code", status, result | error, usage: {seconds,
+`{"input": {"command": "python3 -c 'print(2**64)'"}, "options": {"size": "small", "timeout_s": 60}}` را بفرستید (`options` را می‌توان حذف کرد: small، و محدودیت زمانی پیش‌فرض پلتفرم؛ `timeout_s` تا ۹۰۰؛ `command` تا ۶۴ کیلوبایت). مانند دیگر مسیرهای ابزار پاسخ می‌دهد،
+`{id, tool: "code_execution", status, result | error, usage: {seconds,
 cost_usd}}`: `200` با `succeeded` (اجرا شده، کد خروجش هر چه باشد) یا
-`failed`، یا `202` با `status: "running"`، یک `Location` و
-`Retry-After` وقتی در عرض `?wait=` ثانیه تمام نشده باشد (۰ تا ۶۰، پیش‌فرض ۶۰). آن را دوباره در `GET $GATEWAY/v1/code/{id}?wait=30` با همان کلید بخوانید
-(و همان `x-foldrun-customer`)؛ هر پاسخ یک روز نگه داشته می‌شود، سپس `404`. فراخواننده‌ای که می‌رود فقط از انتظار دست می‌کشد: دستور تا پایان اجرا می‌شود و هزینه‌اش حساب می‌شود. هر کلید می‌تواند یک فراخوانی فعال `code_run` داشته باشد. سقف تعداد سندباکس‌های سازمان با `code_execution` مشترک است (پیش‌فرض ۲). هر سازمان می‌تواند در هر دقیقه ۳۰ فراخوانی اجرای کد شروع کند. اگر صف پر باشد یا تعداد فراخوانی‌ها از یکی از این سقف‌ها بگذرد، پاسخ `429` با `Retry-After` است. اگر اعتبار برای رزرو کافی نباشد، پیش از اجرا پاسخ `402` با کد `credits_empty` برمی‌گردد. یک
+`failed` (مقدار `error.type` یکی از `not_enabled`، `too_large`، `too_many_requests`، `execution_time_exceeded`، `outcome_unknown` یا `unavailable`)، یا `202` با `status: "running"`، یک `Location` و
+`Retry-After` وقتی در عرض `?wait=` ثانیه تمام نشده باشد (۰ تا ۶۰، پیش‌فرض ۶۰). آن را دوباره در `GET $GATEWAY/v1/code_execution/{id}?wait=30` با همان کلید بخوانید
+(و همان `x-foldrun-customer`)؛ هر پاسخ یک روز نگه داشته می‌شود، سپس `404`. فراخواننده‌ای که می‌رود فقط از انتظار دست می‌کشد: دستور تا پایان اجرا می‌شود و هزینه‌اش حساب می‌شود. هر کلید می‌تواند یک فراخوانی فعال REST داشته باشد. سقف تعداد سندباکس‌های سازمان با ابزار سرور `code_execution` مشترک است (پیش‌فرض ۲). هر سازمان می‌تواند در هر دقیقه ۳۰ فراخوانی اجرای کد شروع کند. اگر صف پر باشد یا تعداد فراخوانی‌ها از یکی از این سقف‌ها بگذرد، پاسخ `429` با `Retry-After` است. اگر اعتبار برای رزرو کافی نباشد، پیش از اجرا پاسخ `402` با کد `credits_empty` برمی‌گردد. یک
 `Idempotency-Key` فراخوانی اول را دوباره برمی‌گرداند (`idempotent-replayed: true`)، هرگز اجرا یا هزینه دوم؛ همان کلید با ورودی دیگر یک `422` است، و کلیدی که هنوز در حال پذیرش است یک `409`.
 
+هزینه از اعتبار کیف پول پرداخت می‌شود و برابر است با اندازهٔ سندباکس × ثانیه‌های اجرای دستور به قیمت منابع پردازشی
+([ابزارهای پلتفرم](budgets-and-billing#platform-tools)). بدترین حالت پیش از شروع نگه داشته می‌شود و باقی پس از آن آزاد می‌شود؛ فراخوانی‌ای که هرگز شروع نشده رایگان است. فایل‌هایی که دستور در `$OUTPUT_DIR` می‌نویسد در فضای ذخیره‌سازی پروژه ذخیره می‌شوند و به صورت شناسه‌های فایل `bash_code_execution_output` برمی‌گردند ([پایین‌تر](#server-tool-anthropics-code-execution)).
+
 ```sh
-curl "$GATEWAY/v1/code?wait=30" -H "x-api-key: $KEY" -H "content-type: application/json" \
+curl "$GATEWAY/v1/code_execution?wait=30" -H "x-api-key: $KEY" -H "content-type: application/json" \
   -H "Idempotency-Key: $(uuidgen)" \
   -d '{"input": {"command": "uname -a && python3 --version"}}'
 ```
+
+### صفحه‌ای بدون مدل {#browse-without-a-model}
 
 همین فراخوانی مرورگر بدون مدل: `POST $GATEWAY/v1/browse` با
 `{url, steps?, mode?, allowed_domains?, blocked_domains?, headless?}` (`headless: false` مرورگر را با پنجره باز می‌کند) با `{url,
@@ -498,7 +483,7 @@ text}` یا `{url, screenshot}` پاسخ می‌دهد، همراه با `status
 
 ### ابزار سرور: اجرای کد Anthropic {#server-tool-anthropics-code-execution}
 
-برای اجرای bash و ویرایش فایل در سندباکس CloudAgent، در درخواست `/v1/messages` ابزار `{"type": "code_execution_20260521", "name": "code_execution"}` را بفرستید. نسخه‌های `code_execution_20250825` و `code_execution_20260120` هم همین دو ابزار را دارند. وقتی `code_run` برای سازمان شما فعال باشد، درگاه در هدر `foldrun-server-tools` هر سه نسخه را اعلام می‌کند. نسخهٔ قدیمی `code_execution_20250522` که فقط Python اجرا می‌کرد، پاسخ HTTP `400` با کد `server_tool_not_offered` می‌گیرد.
+برای اجرای bash و ویرایش فایل در سندباکس CloudAgent، در درخواست `/v1/messages` ابزار `{"type": "code_execution_20260521", "name": "code_execution"}` را بفرستید. نسخه‌های `code_execution_20250825` و `code_execution_20260120` هم همین دو ابزار را دارند. وقتی اجرای کد برای سازمان شما فعال باشد (فلگ `code-run`)، درگاه در هدر `foldrun-server-tools` هر سه نسخه را اعلام می‌کند. نسخهٔ قدیمی `code_execution_20250522` که فقط Python اجرا می‌کرد، پاسخ HTTP `400` با کد `server_tool_not_offered` می‌گیرد.
 
 مدل دو زیرابزار Anthropic را می‌گیرد: `bash_code_execution` (`command`) و `text_editor_code_execution` (`command`: `view`، `create` یا `str_replace`، با `path`، `file_text`، `old_str`، `new_str`، `view_range`). پاسخ بلوک‌های Anthropic را دارد: `server_tool_use` با نام زیرابزار، سپس `bash_code_execution_tool_result` (`{type: "bash_code_execution_result", stdout, stderr, return_code, content}`) یا `text_editor_code_execution_tool_result` (`..._view_result`، `..._create_result`، `..._str_replace_result`). اگر سیگنالی فرمان را پایان دهد، `return_code` برابر ۱۲۸ به‌علاوهٔ شمارهٔ سیگنال است. شمار فراخوانی‌ها در `usage.server_tool_use.code_execution_requests` می‌آید.
 
@@ -506,15 +491,15 @@ text}` یا `{url, screenshot}` پاسخ می‌دهد، همراه با `status
 
 در درخواست بعدی، از جمله هنگام ادامه پس از `pause_turn`، ابزار را در `tools` نگه دارید و شناسهٔ دریافتی را به شکل `"container": "<id>"` یا `"container": {"id": "<id>"}` بفرستید. تاریخ `expires_at` سی روز پس از ساخت کانتینر است. کانتینر پس از پنج دقیقه بیکاری یا با از دست رفتن سندباکس بسته می‌شود. عمر سندباکس چهار ساعت است و پس از سه ساعت و چهل دقیقه فراخوانی تازه نمی‌پذیرد. با بسته شدن آن، فایل‌ها و فرایندهایش هم از بین می‌روند. شناسهٔ ناشناخته، شناسهٔ سازمان دیگر یا کانتینری که بسته شده باشد پاسخ HTTP `400` می‌گیرد. اگر قالب شناسه نادرست باشد یا در فیلد `container` درخواست فیلدی اضافی مثل `expires_at` بفرستید، پاسخ `400` با کد `server_tool_not_offered` برمی‌گردد. برای شروع تازه، `container` را حذف کنید.
 
-سندباکس همان سندباکس `code_run` است: Linux x86_64 با bash، Python 3 و Node.js، بدون دسترسی به شبکه و با اندازهٔ small (۱ vCPU، ۱ GiB حافظه، ۲ GiB دیسک). هر فرمان محدودیت زمانی پیش‌فرض پلتفرم را دارد (پیش‌فرض ۳۰۰ ثانیه). `max_uses` مجموع فراخوانی‌های bash و فایل را در یک نوبت می‌شمارد، حتی اگر نوبت پس از `pause_turn` ادامه یابد. مقدار پیش‌فرض ۵۰ و بازهٔ مجاز ۱ تا ۲۰۰ است. هر دو زیرابزار از ابتدا در اختیار مدل‌اند. برای اجبار به استفاده از `code_execution` با `tool_choice`، آن را به‌عنوان تنها ابزار بفرستید.
+سندباکس همان سندباکسی است که نقطهٔ پایانی REST استفاده می‌کند: Linux x86_64 با bash، Python 3 و Node.js، بدون دسترسی به شبکه و با اندازهٔ small (۱ vCPU، ۱ GiB حافظه، ۲ GiB دیسک). هر فرمان محدودیت زمانی پیش‌فرض پلتفرم را دارد (پیش‌فرض ۳۰۰ ثانیه). `max_uses` مجموع فراخوانی‌های bash و فایل را در یک نوبت می‌شمارد، حتی اگر نوبت پس از `pause_turn` ادامه یابد. مقدار پیش‌فرض ۵۰ و بازهٔ مجاز ۱ تا ۲۰۰ است. هر دو زیرابزار از ابتدا در اختیار مدل‌اند. برای اجبار به استفاده از `code_execution` با `tool_choice`، آن را به‌عنوان تنها ابزار بفرستید.
 
-**سقف هم‌زمانی.** پیش‌فرض `limits.code_run_at_once` برای هر سازمان ۲ است. هر کانتینر فعال حتی بین دو فراخوانی یک جایگاه می‌گیرد. فراخوانی‌های مستقل `code_run` هم از زمان پذیرش تا پایان انتظار در صف و اجرا از همین سهم استفاده می‌کنند. وقتی سهم سازمان پر باشد، ساخت کانتینر در نتیجهٔ ابزار خطای `too_many_requests` می‌دهد. فراخوانی بعدی در کانتینری که سازمان در اختیار دارد از همان جایگاه استفاده می‌کند.
+**سقف هم‌زمانی.** پیش‌فرض `limits.code_run_at_once` برای هر سازمان ۲ است. هر کانتینر فعال حتی بین دو فراخوانی یک جایگاه می‌گیرد. فراخوانی‌های مستقل `POST /v1/code_execution` هم از زمان پذیرش تا پایان انتظار در صف و اجرا از همین سهم استفاده می‌کنند. وقتی سهم سازمان پر باشد، ساخت کانتینر در نتیجهٔ ابزار خطای `too_many_requests` می‌دهد. فراخوانی بعدی در کانتینری که سازمان در اختیار دارد از همان جایگاه استفاده می‌کند.
 
 **هزینهٔ هر فراخوانی.** پیش از هر فراخوانی bash یا فایل، به اندازهٔ محدودیت زمانی به‌علاوهٔ ۳۰۰ ثانیه، با نرخ پردازشی اندازهٔ کانتینر از اعتبار کیف پول رزرو می‌شود. هزینهٔ هر فراخوانی شامل زمان اجرا و زمان بیکاری **پس از همان فراخوانی** است، تا وقتی فراخوانی بعدی به سندباکس فرستاده شود یا کانتینر بسته شود، حداکثر ۳۰۰ ثانیه بیکاری. این هزینه برای آخرین فراخوانی هم حساب می‌شود، حتی اگر دیگر درخواستی نفرستید. باقی اعتبار رزروشده آزاد می‌شود. راه‌اندازی سندباکس و فراخوانی‌ای که شروع نشده رایگان است.
 
 **خطاهای ابزار.** زیرابزار خطا را به شکل `{type: "..._tool_result_error", error_code}` برمی‌گرداند. اگر مهلت تمام شود کد `execution_time_exceeded` است. اگر اجرای کد غیرفعال باشد یا سندباکس از پاسخ دادن بازبماند، کد `unavailable` است. ورودی نامعتبر `invalid_tool_input` و فایل پیدا نشده `file_not_found` می‌دهد. عبور از `max_uses`، سقف نرخ فراخوانی یا سقف تعداد سندباکس‌ها `too_many_requests` می‌دهد. وقتی اعتبار کافی نیست، نتیجه پیام و کد خطای پرداخت (معمولاً `credits_empty`) را دارد. کد جایگزین `wallet_only_unfunded` است.
 
-**دریافت فایل‌های خروجی.** هر فرمان `code_run`، `POST /v1/code` یا `bash_code_execution` یک پوشهٔ خالی و تازه به نام `$OUTPUT_DIR` دارد. فایل را مستقیم در آن بنویسید یا کپی کنید، مثلاً `cp report.csv "$OUTPUT_DIR/" && ls "$OUTPUT_DIR"`. فقط فایل‌های عادی در سطح اول این پوشه برمی‌گردند. فایل‌های ورودی، پیوندها، زیرپوشه‌ها و فایل‌های دیگر برنمی‌گردند. مدل فهرست چاپ‌شده را می‌بیند. برنامهٔ شما در آرایهٔ `content` به ازای هر فایل ذخیره‌شده یک `{"type":"bash_code_execution_output","file_id":"file_…"}` می‌گیرد. اگر فایلی ذخیره نشود، آرایه خالی است.
+**دریافت فایل‌های خروجی.** هر فرمان `POST /v1/code_execution` یا `bash_code_execution` یک پوشهٔ خالی و تازه به نام `$OUTPUT_DIR` دارد. فایل را مستقیم در آن بنویسید یا کپی کنید، مثلاً `cp report.csv "$OUTPUT_DIR/" && ls "$OUTPUT_DIR"`. فقط فایل‌های عادی در سطح اول این پوشه برمی‌گردند. فایل‌های ورودی، پیوندها، زیرپوشه‌ها و فایل‌های دیگر برنمی‌گردند. مدل فهرست چاپ‌شده را می‌بیند. برنامهٔ شما در آرایهٔ `content` به ازای هر فایل ذخیره‌شده یک `{"type":"bash_code_execution_output","file_id":"file_…"}` می‌گیرد. اگر فایلی ذخیره نشود، آرایه خالی است.
 
 کلید باید اجازهٔ نوشتن در پروژه را داشته باشد. اگر کلید فقط به یک پروژه محدود نیست، نام پروژه را در هدر `anthropic-workspace-id` بفرستید. بدون پروژهٔ قابل نوشتن، فرمان اجرا می‌شود و فقط متن برمی‌گرداند. فایل را با همان کلید و پروژه از `GET /v1/files/{file_id}/content` دریافت کنید. سهمیه و هزینهٔ عادی فضای ذخیره‌سازی پروژه اعمال می‌شود. در هر فراخوانی، تنظیم `pods.code_output_files` تعداد فایل‌ها (پیش‌فرض ۱۰، حداکثر ۵۰) و `pods.code_output_bytes` مجموع حجم آن‌ها (پیش‌فرض و حداکثر ۲٬۰۹۷٬۱۵۲ بایت) را تعیین می‌کند. فایلی که جا نشود به‌طور کامل کنار گذاشته می‌شود.
 
