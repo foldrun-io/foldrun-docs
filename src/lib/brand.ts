@@ -154,8 +154,8 @@ function exact(f: BrandFacts): [RegExp, string][] {
     [/\(req, foldrun\)/g, "(req, platform)"],
     [/(?<![\w./@$:~-])foldrun\.(?=[a-z]+\(|$)/gm, "platform."],
     // The MCP server's name in an app's config: what the setup calls it on CloudAgent.
-    [/"foldrun"(: \{ "command": )/g, `"${f.cli}"$1`],
-    [/(\b(?:claude|codex) mcp add(?: --[\w-]+(?: (?!foldrun\b)[\w]+)?)*) foldrun\b/g, `$1 ${f.cli}`],
+    [/"foldrun"(: \{ "command": )/g, `"cloudagent"$1`],
+    [/(\b(?:claude|codex) mcp add(?: --[\w-]+(?: (?!foldrun\b)[\w]+)?)*) foldrun\b(?!-)/g, `$1 cloudagent`],
     // The browser's MCP server, as the setup names it on CloudAgent.
     [/(?<![\w./@$:~-])foldrun-browser\b/g, `${f.cli}-browser`],
     // koder's mark on what it writes (koder.md), in CloudAgent's words.

@@ -36,14 +36,14 @@ https://<your dashboard>/v1/mcp
 روی رایانه‌ای که وارد شده است:
 
 ```sh
-claude mcp add koder -- koder mcp               # Claude Code
-codex mcp add koder -- koder mcp                # Codex
+claude mcp add cloudagent -- koder mcp               # Claude Code
+codex mcp add cloudagent -- koder mcp                # Codex
 ```
 
 Claude Desktop، Cursor و اپ‌های دیگری که پیکربندی JSON می‌گیرند:
 
 ```json
-{ "mcpServers": { "koder": { "command": "koder", "args": ["mcp"] } } }
+{ "mcpServers": { "cloudagent": { "command": "koder", "args": ["mcp"] } } }
 ```
 
 `koder mcp` هر پیام را به پلتفرمی که CLI در آن وارد شده می‌فرستد، به‌عنوان سازمانی که `koder whoami` نام می‌برد؛ `--profile <name>` سازمان واردشده دیگری را انتخاب می‌کند، و `--url` و `--token` (یا `KODER_URL`، `KODER_TOKEN`) پلتفرم یا کلید دیگری را. سازمان هنگام شروع ثابت می‌شود (`koder use` در ترمینالی دیگر هرگز یک نشست در حال اجرا را جابه‌جا نمی‌کند) و کلید برای هر پیام دوباره خوانده می‌شود، پس ورودی که دستور دیگری تمدید کند دریافت می‌شود؛ خود تمدید روزی دو بار دوباره بررسی می‌شود. اگر آن را در ترمینال تایپ کنید، روش اتصال را چاپ می‌کند و خارج می‌شود: این دستور برای آن است که یک اپ آن را اجرا کند.
@@ -53,7 +53,7 @@ Claude Desktop، Cursor و اپ‌های دیگری که پیکربندی JSON �
 از طریق HTTP، با کلیدی از صفحه API keys:
 
 ```sh
-claude mcp add --transport http koder https://<your platform>/v1/mcp \
+claude mcp add --transport http cloudagent https://<your platform>/v1/mcp \
   --header "Authorization: Bearer fr_api_..."
 ```
 
@@ -140,8 +140,8 @@ not one you were given access to`.
 برای اینکه به یک اپ فقط ابزارهای خواندنی را بدهید، آن را فقط‌خواندنی متصل کنید؛ ابزارهای عمل‌کننده ارائه نمی‌شوند و فراخوانی آن‌ها رد می‌شود:
 
 ```sh
-claude mcp add koder -- koder mcp --read-only
-claude mcp add --transport http koder "https://<your platform>/v1/mcp?readonly=1" --header "Authorization: Bearer fr_api_..."
+claude mcp add cloudagent -- koder mcp --read-only
+claude mcp add --transport http cloudagent "https://<your platform>/v1/mcp?readonly=1" --header "Authorization: Bearer fr_api_..."
 ```
 
 کلید یک بیننده نسخه قوی‌تر همین است: بر اساس نقش فقط‌خواندنی است، هر چه به اپ گفته شود.
