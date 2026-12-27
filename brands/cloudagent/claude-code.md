@@ -69,6 +69,26 @@ can add it later from [{{site}}/browser]({{site}}/browser).
 
 To leave all of this out, set `KODER_BROWSER` to `0` and run the setup again.
 
+### Your projects in Claude Desktop
+
+The setup makes a folder on your computer for each of your CloudAgent projects,
+in `CloudAgent` in your home folder. To work on one in Claude Desktop, once for
+each project:
+
+1. Open **Projects**, then **New project**.
+2. Choose **Use a folder** and pick the project's folder, for example
+   `CloudAgent/my-project`. The name fills in by itself.
+3. Press **Create project**.
+
+Every chat there follows that project's instructions, its `AGENTS.md`. The
+project's files stay on CloudAgent: Claude reads them without asking, and asks
+you before it saves, runs or deletes anything.
+
+A project you make later gets its folder the next time you open Claude Desktop.
+Add it there the same way. `{{cli}} projects folders` does it at once. A folder
+is never deleted for you, and notes you add to its `CLAUDE.md`, below our part,
+stay.
+
 ### Update
 
 Run the same command again. It updates Claude Code, {{cli}} and Claude Desktop.
