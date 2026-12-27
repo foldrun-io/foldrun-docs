@@ -277,9 +277,12 @@ Two things add credits:
 A subscription is optional. Billing → Plans and `{{cli}} billing plans` show
 each plan's price, its credits, how many of them one week may use, and what it
 divides Claude's price by. Buy one with
-`{{cli}} billing plan starter|pro|max|ultra`. Upgrades start immediately at
-the prorated price. Downgrades take effect at renewal. A plan is paid for with
-topped-up money, never with welcome credits or a plan's own credits.
+`{{cli}} billing plan starter|pro|max|ultra`. A move up starts a fresh period
+from that day: you pay the new plan's full price less the credit still owed for
+the unused days of the one you were on, and get a whole month of the new plan's
+credits. (The dashboard and the CLI show the exact amount before you confirm.)
+A move down takes effect at the next renewal, on the new plan. A plan is paid
+for with topped-up money, never with welcome credits or a plan's own credits.
 
 | | Plan credits | Top-ups |
 |---|---|---|
