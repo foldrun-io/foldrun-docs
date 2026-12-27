@@ -30,6 +30,18 @@ newer. In a script, `KODER_TOKEN` is the API key a command uses and
 `KODER_URL` the address, the same as `--token` and `--url`.
 -->
 
+## On Windows
+
+- **Git for Windows** ([git-scm.com](https://git-scm.com/download/win)) must be
+  installed: the agent's commands run in its Git Bash. If it is somewhere
+  unusual, set `CLAUDE_CODE_GIT_BASH_PATH` to its `bash.exe`. WSL's bash is
+  never used. What you type yourself after `!` runs in PowerShell.
+- **There is no sandbox** for commands on Windows, so a session on this
+  computer starts by only reading. `/permissions sandbox off` lets the agent
+  change files and run commands, each asked first except the ones that only
+  look; `/where cloud` works in a sandbox on the platform; WSL2 has the
+  local sandbox.
+
 ## Where the agent works
 
 `foldrun code` asks where each new session works, with last time's answer
