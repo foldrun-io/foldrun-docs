@@ -352,13 +352,29 @@ function inlineWords(words: string): unknown[] {
 function brandMarkdownOnce(raw: string, name: string): string {
   // A heading's pinned anchor ({#id}, Persian pages) is not part of its words.
   const text = fillFacts(cloudagentText(raw)).replace(/<!--[\s\S]*?-->\s*/g, "").replace(/^(#{1,6} .*?)[ \t]*\{#[\w-]+\}[ \t]*$/gm, "$1");
+  // Fences whole; then code spans within one block, and within one line of a table: a backtick with no partner
+  // (a key's name, a hook's `!`) must not turn every later span of the file inside out.
+  return text
+    .split(/(^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?\n[ \t]*\2[`~]*[ \t]*$)/m)
+    .map((part, i) => (i % 3 === 0 ? part.split(/(\n[ \t]*\n|\n(?=[ \t]*\|))/).map((block) => brandSpans(block, name)).join("") : i % 3 === 1 ? fencedCode(part) : ""))
+    .join("");
+}
+
+/** A fence with its code in the brand's words; the fence lines stay. */
+function fencedCode(fence: string): string {
+  const lines = fence.split("\n");
+  return [lines[0], brandCode(lines.slice(1, -1).join("\n")), lines.at(-1)].join("\n");
+}
+
+/** One block of markdown: its code spans as code, the rest as prose. */
+function brandSpans(block: string, name: string): string {
   let out = "";
   let last = 0;
-  for (const m of text.matchAll(/(`+)([\s\S]*?[^`])\1(?!`)/g)) {
-    out += brandText(text.slice(last, m.index), name) + m[1] + brandCode(m[2]) + m[1];
+  for (const m of block.matchAll(/(?<![\\`])(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g)) {
+    out += brandText(block.slice(last, m.index), name) + m[1] + brandCode(m[2]) + m[1];
     last = m.index! + m[0].length;
   }
-  return out + brandText(text.slice(last), name);
+  return out + brandText(block.slice(last), name);
 }
 
 type Ctx = Parameters<NonNullable<Exclude<MdastPluginDefinition, (...a: never[]) => unknown>["html"]>>[1];
