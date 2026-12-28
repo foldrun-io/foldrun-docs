@@ -826,8 +826,7 @@ stops accepting that version, run the deploy again to review a fresh preview.
 sign-in and settings, and your computer gets it with its daily update. Where
 `koder` was installed it still starts `{{cli}}`, so your scripts go on working,
 and `KODER_TOKEN` and `KODER_URL` are still read when `{{env}}_TOKEN` and
-`{{env}}_URL` are not set. If you put it in with `npm i -g cloudagent`, start
-`{{cli}}` once: from then on `koder` starts it too.
+`{{env}}_URL` are not set.
 -->
 
 `foldrun code` has its own page: [foldrun code: the coding agent](code).
