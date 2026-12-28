@@ -69,6 +69,46 @@ can add it later from [{{site}}/browser]({{site}}/browser).
 
 To leave all of this out, set `KODER_BROWSER` to `0` and run the setup again.
 
+### The sandbox {#sandbox}
+
+On a Mac and on Linux, the setup turns on Claude's sandbox: a lock around the
+commands Claude runs on your computer, in the terminal and in the Code tab of
+Claude Desktop.
+
+- **Files:** a command changes files only in the folder you opened, and in the
+  download caches of npm and pip.
+- **Internet:** it reaches the usual package and code sites, such as npm, PyPI
+  and GitHub. For any other site, Claude asks you first.
+- **Outside the lock:** `git push`, `git pull` and `git fetch`, which need your
+  SSH key, and `{{cli}} gateway` and `{{cli}} generate`. Claude's usual permission rules apply to
+  them.
+
+| Your computer | The sandbox |
+|---|---|
+| Mac | Works, nothing to install |
+| Ubuntu, Debian and other Linux | The setup installs `bubblewrap` and `socat`, and on new Ubuntu versions allows `bubblewrap` to start. It may ask for your password |
+| Windows | Claude Code has no sandbox on Windows. Claude's permission questions protect you. For the sandbox, use Claude Code inside WSL 2 and run the Linux command there |
+
+On a Linux computer with several users, Claude Desktop reaches the package and
+code sites only, and does not ask for others.
+
+**Allow a site for good:** choose **Always allow** when Claude asks.
+
+**Turn it off:** type `/sandbox` in Claude Code. To have the setup leave it alone,
+set `KODER_SANDBOX` to `0`:
+
+```sh
+curl -fsSL {{site}}/claude-code.sh | KODER_SANDBOX=0 bash
+```
+
+If you already have sandbox settings of your own, the setup does not change them.
+
+**"The sandbox cannot start":** Claude still works, without this lock, and asks before
+it runs a command. To fix it, run the setup command again and enter your password
+when it asks. In a container, such as Docker, the sandbox usually cannot start: use
+Claude on the computer itself. If your organization manages the computer, ask its
+administrator to allow `bubblewrap`.
+
 ### Your projects in Claude Desktop
 
 The setup makes a folder on your computer for each of your CloudAgent projects,
@@ -207,6 +247,7 @@ settings file.
 | A download was cut or failed | Run the same command again: it carries on from where it stopped. If Node.js or an npm package keeps failing in Iran, turn a VPN on and run it again. |
 | Claude Desktop on Windows says "Additional setup needed" or asks for Virtual Machine Platform | Run the setup command again, choose **Yes**, and restart Windows once. |
 | Claude Desktop on Linux says the keyring is missing or locked | Sign out of the computer and back in once, then open Claude again. |
+| "Sandbox" is off or cannot start | See [the sandbox](#sandbox). |
 | `402` in fast mode | Top up your credits or switch back to standard speed. |
 | `402` at standard speed or "move up to a bigger plan" | A plan limit is full and there are no top-ups, or the model is not in your plan. The message says which, and when a limit resets. Wait, top up or move to a bigger plan. |
 | `503` `supply_busy` | Claude is busy and there are no top-ups to pay for another route. Try again shortly, or top up. |
