@@ -32,9 +32,9 @@ export const onRequest = async ({ request, next }: Context): Promise<Response> =
   const url = new URL(request.url);
   const canonical = ALIASES[url.hostname];
   const edge = canonical === "docs.cloudagent.ir" && request.headers.get(EDGE_HEADER) === "1";
-  const renamed = /^(\/en)?\/(team-and-access|workspaces)\/?$/.exec(url.pathname);
+  const renamed = /^(\/en)?\/(team-and-access|workspaces|koder)\/?$/.exec(url.pathname);
   if (renamed) {
-    const slug = renamed[2] === "team-and-access" ? "organization-and-access" : "projects";
+    const slug = { "team-and-access": "organization-and-access", workspaces: "projects", koder: "code" }[renamed[2]];
     url.pathname = `${renamed[1] ?? ""}/${slug}/`;
     if (canonical) {
       url.hostname = canonical;

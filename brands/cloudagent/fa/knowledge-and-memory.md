@@ -89,7 +89,7 @@ Memory، State): فهرستی با دکمه **New** و یک
 State نوع، اندازه و زمان تغییر هر فایل را نشان می‌دهد؛ فهرست خالی
 دکمه **New** را در همان‌جا نشان می‌دهد. **Create new** در نوار بالا
 همه آن‌ها را پیشنهاد می‌کند. **Files** کل پروژه به شکل درختی است، برای کسی که
-پوشه‌ها را می‌خواهد. از ترمینال: `koder source new state <name> --template
+پوشه‌ها را می‌خواهد. از ترمینال: `cloudagent source new state <name> --template
 csv --to <project>` (یا `knowledge`، `memory`، `skills`).
 
 ## قاعده‌ای برای نوشتن {#the-rule-to-write-by}

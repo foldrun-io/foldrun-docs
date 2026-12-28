@@ -60,7 +60,7 @@ Claude Code از Anthropic در سطح پیش‌فرض *Trusted* خود مجاز
 | ابر | \*.googleapis.com، \*.amazonaws.com، \*.microsoftonline.com، … |
 | لینوکس | deb.debian.org، security.debian.org، archive.ubuntu.com، … |
 
-کل فهرست `TRUSTED_SITES` در `@foldrun/core/network` است؛ `koder agent
+کل فهرست `TRUSTED_SITES` در `@foldrun/core/network` است؛ `cloudagent agent
 network <agent>` می‌گوید چند سایت در آن است. این فهرست wildcardهای گسترده‌ای
 مانند `*.amazonaws.com` را شامل می‌شود، چون SDKها به آن‌ها نیاز دارند؛ یعنی باکتی که
 هر کسی می‌تواند بسازد هم در دسترس است. ایجنتی که با چیز حساسی کار می‌کند
@@ -83,7 +83,7 @@ network:
 
 سیاست شبکه از `AGENTS.md` سازمان و پروژه، فلو و ایجنت خوانده می‌شود. هر سطح می‌تواند دسترسی ارث‌رسیده را محدودتر کند. برای نمونه، پروژه می‌تواند زیر سیاست `trusted` سازمان سطح `none` را انتخاب کند و ایجنت می‌تواند `*.example.org` را به `api.example.org` محدود کند. فهرست صریح با دسترسی محدود سطح بالاتر اشتراک گرفته می‌شود، بنابراین ممکن است دسترسی به میزبان‌های ارث‌رسیدهٔ بیرون از فهرست از بین برود. اگر سطح بالاتر `open` باشد، شکل کوتاه فهرست سطح را به `trusted` تغییر می‌دهد. با حذف `allow` از تنظیم، فهرست سطح بالاتر به ارث می‌رسد.
 
-`koder check` و هر استقرار مقداری را که نتوانند بخوانند رد می‌کنند (سطحی
+`cloudagent check` و هر استقرار مقداری را که نتوانند بخوانند رد می‌کنند (سطحی
 که سطح معتبری نیست، سایتی با `https://` یا یک مسیر)، چون ایجنت را
 در سطح بالاتر از آن رها می‌کند، گسترده‌تر یا محدودتر از آنچه نوشته‌اید.
 
@@ -94,10 +94,10 @@ network:
 و سایت‌هایی را که باید اضافه شوند تنظیم می‌کند. از ترمینال:
 
 ```sh
-koder agent network crm-sync                          # what a run resolves
-koder agent network crm-sync --add api.hubapi.com     # add a site
-koder agent network crm-sync none --remove a.com      # a level, and take one off
-koder agent network crm-sync inherit                  # back to the project's or the default
+cloudagent agent network crm-sync                          # what a run resolves
+cloudagent agent network crm-sync --add api.hubapi.com     # add a site
+cloudagent agent network crm-sync none --remove a.com      # a level, and take one off
+cloudagent agent network crm-sync inherit                  # back to the project's or the default
 ```
 
 هر دو فقط همان یک خط `network:` در `agent.md` را می‌نویسند و چیز دیگری را نه. از طریق
@@ -217,9 +217,9 @@ search: a query (37 characters, 5 words) sent to yandex, naver, brave, wikipedia
 
 ارائه‌دهنده جستجویی که در `web:` نام برده شده (`web: {search: brave}`) تغییری نمی‌کند:
 میزبان آن سایتی است که ایجنت تعریف می‌کند، و کلیدش در پراکسی پر می‌شود. ایجنتی
-که محصور نیست (فهرست باز، فهرستی که فقط گزارش می‌شود، `koder run` روی
+که محصور نیست (فهرست باز، فهرستی که فقط گزارش می‌شود، `cloudagent run` روی
 ماشین شما، سطح تک‌کانتینری) مستقیم از موتور جستجو می‌کند، همان‌طور که
-همیشه می‌کرد. کارت **شبکه** در داشبورد و `koder agent network`
+همیشه می‌کرد. کارت **شبکه** در داشبورد و `cloudagent agent network`
 می‌گویند کدام حالت برای یک ایجنت برقرار است.
 
 ### ابتدا فقط گزارش، سپس رد {#report-only-then-refuse}
@@ -234,7 +234,7 @@ search: a query (37 characters, 5 words) sent to yandex, naver, brave, wikipedia
 روشن کرده خاموش کند. برای یک پروژه از **تنظیمات پروژه ← سیاست‌ها ← حفاظ**
 و برای همهٔ پروژه‌ها از **تنظیمات سازمان ← پیش‌فرض‌ها و سیاست‌ها ← حفاظ** استفاده کنید.
 فرمان
-`koder organization set network_enforce on` هم برای سازمان همین کار را می‌کند.
+`cloudagent organization set network_enforce on` هم برای سازمان همین کار را می‌کند.
 
 تا وقتی یکی از آن‌ها چنین نگوید، پراکسی فقط **گزارش می‌دهد**: سایتی بیرون از فهرست
 مجاز است، و رد اجرا آن را برای هر ایجنت در یک اجرا یک بار نام می‌برد:
@@ -256,16 +256,16 @@ network: api.example.com would be refused (network: trusted) — allowed, becaus
 
 یک اجرا را می‌توان به میزبان‌های کمتری از آنچه `network:` ایجنت‌هایش اجازه می‌دهد محدود کرد، که
 هنگام شروع آن انتخاب می‌شوند: `allowedHosts` در `POST …/flows/<flow>/run` (کادر
-**اجرا با…** در داشبورد، `koder invoke <flow> --allowed-hosts a,b`)
-یا در `POST …/agents/<agent>/run` (کادر **اجرا** یک ایجنت، `koder agent run
+**اجرا با…** در داشبورد، `cloudagent invoke <flow> --allowed-hosts a,b`)
+یا در `POST …/agents/<agent>/run` (کادر **اجرا** یک ایجنت، `cloudagent agent run
 <agent> --allowed-hosts a,b`).
 فلوی ساختی که پیش‌نمایشی را که همین الان ساخته بررسی می‌کند، میزبان همان پیش‌نمایش را
 به اجرا می‌دهد، و ایجنتی که آن را بررسی می‌کند نمی‌تواند پیش‌نمایش مشتری دیگری را روی
 همان دامنه باز کند، هر کاری که اسکریپتش امتحان کند.
 
 ```sh
-curl -X POST "$KODER_URL/v1/projects/$WS/flows/build/run" \
-  -H "authorization: Bearer $KODER_TOKEN" -H "content-type: application/json" \
+curl -X POST "$CLOUDAGENT_URL/v1/projects/$WS/flows/build/run" \
+  -H "authorization: Bearer $CLOUDAGENT_TOKEN" -H "content-type: application/json" \
   -d '{"task": "check the deploy", "allowedHosts": ["preview-42.example.com"]}'
 ```
 
@@ -313,7 +313,7 @@ curl -X POST "$KODER_URL/v1/projects/$WS/flows/build/run" \
 
 ### جایی که اعمال نمی‌شود {#where-it-is-not-held}
 
-`koder run` روی ماشین خودتان سندباکس ندارد، و یک نصب compose بدون
+`cloudagent run` روی ماشین خودتان سندباکس ندارد، و یک نصب compose بدون
 پراکسی خروجی (بدون `FOLDRUN_EGRESS_URL`) در forward ندارد: آنجا
 `network:` بررسی و تعیین می‌شود اما اعمال نمی‌شود، و رد اجرا
 `not enforced here` را می‌گوید. در سطح تک‌کانتینری (Docker)، از ۲۵ نوامبر ۲۰۲۶ کانتینر یک ایجنت محدودشده
@@ -378,7 +378,7 @@ network: trusted (agent) — the trusted list (207 sites); added: example.com �
 [DNS](#dns) را ببینید)، و (مانند هر تونلی) اینکه یک صفحه درون اتصال به یک سایت مجاز
 کدام originها را بارگذاری می‌کند.
 
-در همه جای دیگر (`koder run` روی ماشین شما، سطح تک‌کانتینری،
+در همه جای دیگر (`cloudagent run` روی ماشین شما، سطح تک‌کانتینری،
 نصبی بدون این کلید، فهرستی که فقط گزارش می‌شود، `network: open`)، ایجنتی که
 مرور می‌کند **محدود نمی‌شود**: هیچ پراکسی‌ای نمی‌گیرد، و مرورگر و هر
 برنامه دیگری در سندباکس ایجنت مستقیم به سایت‌ها می‌رسند (مگر اینکه نصب
@@ -397,7 +397,7 @@ network: trusted (agent) — the trusted list (207 sites); added: example.com �
 | vendor | Browserbase، Steel، Hyperbrowser، Browserless؛ این‌ها پراکسی مشتری را می‌پذیرند | هنوز نه: هر کدام پس از گذراندن آزمون‌های خود ما از طریق پراکسی خروجی زیر فهرست قرار می‌گیرد؛ تا آن زمان فهرست محدود آن را رد می‌کند |
 | none | Bright Data، ZenRows، هر نشانی DevTools؛ این‌ها از طریق شبکه خودشان مرور می‌کنند | هرگز؛ فهرست محدود آن‌ها را رد می‌کند |
 
-کارت **شبکه** در داشبورد و `koder agent network <agent>` می‌گویند کدام حالت
+کارت **شبکه** در داشبورد و `cloudagent agent network <agent>` می‌گویند کدام حالت
 برای یک ایجنت برقرار است. ایجنتی که باید درون فهرستش بماند، جایی که مرور
 محدود نمی‌شود، نباید مرور کند: به آن `web: {actions: [search, fetch]}` بدهید،
 که مانند هر برنامه دیگری از طریق پراکسی می‌رود.

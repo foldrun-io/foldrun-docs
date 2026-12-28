@@ -13,7 +13,7 @@
 //     and other pages keep landing (brand.ts);
 //   - the names in ALLOW below: protocol names the platform itself sends,
 //     reads or writes and a person must type exactly as they are. Each goes
-//     when the platform gains a CloudAgent alias for it (as KODER_TOKEN for
+//     when the platform gains a CloudAgent alias for it (as CLOUDAGENT_TOKEN for
 //     FOLDRUN_TOKEN), not by renaming it in the docs alone.
 // JavaScript bundles under _astro/ are not read: they are @foldrun/ui's code,
 // and nothing in them is shown.
@@ -25,7 +25,7 @@ import path from "node:path";
 /** [pattern for one whole token, why it stays]. A token is the run of
  *  letters, digits and ._-/:@$~ around the word. */
 export const ALLOW = [
-  [/^(?:process\.env\.|\$)?FOLDRUN_(?!(?:TOKEN|URL)$)[A-Z0-9_]+$/, "variables the platform reads or sets in a run (FOLDRUN_REPLY_FILE…); the CLI's own two are KODER_TOKEN/KODER_URL on CloudAgent"],
+  [/^(?:process\.env\.|\$)?FOLDRUN_(?!(?:TOKEN|URL|TIMEOUT|NO_AUTO_UPDATE|HOME|A2A_KEY|CODE_RESOURCES|CODE_ACCENT|CODE_CLOUD_AT_MEMORY|CODE_LOG|CODE_STALL_MS)$)[A-Z0-9_]+$/, "variables the platform reads or sets in a run (FOLDRUN_REPLY_FILE…); the CLI's own are CLOUDAGENT_TOKEN, CLOUDAGENT_URL… there"],
   [/^(?:X-Foldrun-[A-Za-z-]+|x-foldrun-(?:[a-z-]+|\*)?|Foldrun-Keepalive):?$/, "HTTP header names the platform sends and reads (X-Foldrun-Signature, x-foldrun-customer…)"],
   [/^foldrun-(?:signup|pricing)-(?:url|api)$/, "meta names @foldrun/ui's header reads its sign-up and pricing addresses from (never shown)"],
   [/^(?:foldrun-(?:server-tools|media-to-text|paid-from|call-id|dropped-betas):?)$/, "answer and request headers the API names (foldrun-server-tools, foldrun-call-id…)"],

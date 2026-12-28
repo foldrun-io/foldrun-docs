@@ -43,7 +43,7 @@ irm {{site}}/claude-code.ps1 | iex
 
 برای اینکه Claude در همان Chrome هر روز شما و با حساب‌هایی که وارد شده‌اید کار کند، افزونهٔ ما لازم است. اسکریپت صفحهٔ آن را در Chrome باز می‌کند؛ روی **Add to Chrome** بزنید. بعداً هم می‌توانید از [{{site}}/browser]({{site}}/browser) آن را اضافه کنید.
 
-اگر این ابزارها را نمی‌خواهید، مقدار `KODER_BROWSER` را `0` بگذارید و دستور را دوباره اجرا کنید.
+اگر این ابزارها را نمی‌خواهید، مقدار `CLOUDAGENT_BROWSER` را `0` بگذارید و دستور را دوباره اجرا کنید.
 
 ### سندباکس (قفل ایمنی) {#sandbox}
 
@@ -63,10 +63,10 @@ irm {{site}}/claude-code.ps1 | iex
 
 **اجازهٔ همیشگی به یک سایت:** وقتی Claude می‌پرسد، **Always allow** را بزنید.
 
-**خاموش کردن:** در Claude Code دستور `/sandbox` را بنویسید. اگر می‌خواهید اسکریپت به آن دست نزند، مقدار `KODER_SANDBOX` را `0` بگذارید:
+**خاموش کردن:** در Claude Code دستور `/sandbox` را بنویسید. اگر می‌خواهید اسکریپت به آن دست نزند، مقدار `CLOUDAGENT_SANDBOX` را `0` بگذارید:
 
 ```sh
-curl -fsSL {{site}}/claude-code.sh | KODER_SANDBOX=0 bash
+curl -fsSL {{site}}/claude-code.sh | CLOUDAGENT_SANDBOX=0 bash
 ```
 
 اگر از قبل خودتان تنظیمات سندباکس دارید، اسکریپت آن‌ها را تغییر نمی‌دهد.
@@ -93,24 +93,24 @@ Claude Desktop روی ویندوز (x64)، macOS و اوبونتو یا دبیا
 
 ### نصب فقط یکی از آن‌ها
 
-مقدار `KODER_SETUP` را `cli` یا `desktop` بگذارید:
+مقدار `CLOUDAGENT_SETUP` را `cli` یا `desktop` بگذارید:
 
 ```sh
-curl -fsSL {{site}}/claude-code.sh | KODER_SETUP=cli bash
+curl -fsSL {{site}}/claude-code.sh | CLOUDAGENT_SETUP=cli bash
 ```
 
 ```powershell
-$env:KODER_SETUP = 'cli'; irm {{site}}/claude-code.ps1 | iex
+$env:CLOUDAGENT_SETUP = 'cli'; irm {{site}}/claude-code.ps1 | iex
 ```
 
 ### برگرداندن تنظیمات Claude Desktop
 
 ```sh
-curl -fsSL {{site}}/claude-code.sh | KODER_SETUP=undo bash
+curl -fsSL {{site}}/claude-code.sh | CLOUDAGENT_SETUP=undo bash
 ```
 
 ```powershell
-$env:KODER_SETUP = 'undo'; irm {{site}}/claude-code.ps1 | iex
+$env:CLOUDAGENT_SETUP = 'undo'; irm {{site}}/claude-code.ps1 | iex
 ```
 
 خود برنامه نصب می‌ماند. کلید **Claude Desktop** سی روز اعتبار دارد و خروج از برنامه آن را لغو می‌کند.
@@ -194,7 +194,7 @@ ANTHROPIC_BASE_URL={{gateway}} claude
 
 `/model` علاوه بر مدل‌های Claude، مدل‌های دیگری را که کلید شما همین حالا می‌تواند استفاده کند هم نشان می‌دهد. هزینه آن‌ها با هر پلنی از اعتبار کم می‌شود.
 
-یک مهارت `account` هم افزوده می‌شود که وقتی به‌جای کدنویسی در این رایانه می‌خواهید با حساب CloudAgent خودتان کار کنید — اجرای فلوها و ایجنت‌ها، دیدن اجراها، و `koder check` و `koder deploy` — Claude خودش از آن استفاده می‌کند، از راه سرور MCP پلتفرم. مهارت یا فرمان هم‌نام خودتان دست‌نخورده می‌ماند.
+یک مهارت `account` هم افزوده می‌شود که وقتی به‌جای کدنویسی در این رایانه می‌خواهید با حساب CloudAgent خودتان کار کنید — اجرای فلوها و ایجنت‌ها، دیدن اجراها، و `cloudagent check` و `cloudagent deploy` — Claude خودش از آن استفاده می‌کند، از راه سرور MCP پلتفرم. مهارت یا فرمان هم‌نام خودتان دست‌نخورده می‌ماند.
 
 ### ساخت ارائه، طرح، نمودار و ویدیو
 

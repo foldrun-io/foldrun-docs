@@ -6,7 +6,7 @@
 
 یک سازمان نمی‌تواند فلگ‌هایش را تغییر دهد، به‌جز یک استثنا:
 [بتا](#beta-features). اما می‌تواند آن‌ها را ببیند: **Settings → Advanced → Feature flags** در
-داشبورد، `koder flags` در ترمینال، یا `GET /v1/organization/flags`. هر
+داشبورد، `cloudagent flags` در ترمینال، یا `GET /v1/organization/flags`. هر
 فلگ می‌گوید برای این سازمان روشن است یا نه، و به چه دلیل.
 
 ## چه چیزی وضعیت یک فلگ را تعیین می‌کند {#what-decides-a-flag}
@@ -39,7 +39,7 @@
 پروژه‌ها انجام می‌دهد، و هر زمان قابل بازگشت است:
 
 - در داشبورد: **Settings → Advanced → Beta features**؛
-- `koder organization beta on` (یا `off`؛ اجرای `koder organization beta` به‌تنهایی وضعیت فعلی
+- `cloudagent organization beta on` (یا `off`؛ اجرای `cloudagent organization beta` به‌تنهایی وضعیت فعلی
   و فلگ‌های بتا را نشان می‌دهد)؛
 - `PUT /v1/organization/beta` با `{ "beta": true }` (یا `false`)؛ `GET` پاسخ
   `{ beta, flags }` را برمی‌گرداند.
@@ -62,8 +62,8 @@
 با آن امتحان کنید.
 
 ```sh
-koder flags                # every flag, on or off for this organization, and why
-koder flags --json
+cloudagent flags                # every flag, on or off for this organization, and why
+cloudagent flags --json
 ```
 
 ```json

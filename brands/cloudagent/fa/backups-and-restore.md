@@ -5,7 +5,7 @@
 
 | | چه چیزی را برمی‌گرداند | چه کسی انجامش می‌دهد | تا چه زمانی در گذشته |
 |---|---|---|---|
-| **تاریخچه یک پروژه** | ایجنت‌ها، فلوها، دانش، مهارت‌ها و ابزارهای آن، یعنی فایل‌های markdown | خود شما، از تنظیمات ← پیشرفته ← پشتیبان‌ها، `koder restore` یا API | همه تغییراتی که تا به حال داشته است |
+| **تاریخچه یک پروژه** | ایجنت‌ها، فلوها، دانش، مهارت‌ها و ابزارهای آن، یعنی فایل‌های markdown | خود شما، از تنظیمات ← پیشرفته ← پشتیبان‌ها، `cloudagent restore` یا API | همه تغییراتی که تا به حال داشته است |
 | **بازیابی توسط پلتفرم** | بقیه چیزها: سوابق اجراها، `state/`، فایل‌های `storage/`، سکرت‌ها، افراد، کلیدها و موجودی‌ها | سازمان پلتفرم، هر وقت درخواست کنید | هر لحظه‌ای از ۱۴ روز گذشته |
 
 ## از چه چیزهایی پشتیبان گرفته می‌شود {#what-is-backed-up}
@@ -39,12 +39,12 @@
 پس چه سورس را در git نگه دارید و چه نه، یکسان کار می‌کند:
 
 ```sh
-koder restore sales --to 2026-09-28T14:00 --dry-run     # what would change, with the diff
-koder restore sales --to 2026-09-28T14:00               # asks you to type the name, then does it
+cloudagent restore sales --to 2026-09-28T14:00 --dry-run     # what would change, with the diff
+cloudagent restore sales --to 2026-09-28T14:00               # asks you to type the name, then does it
 ```
 
 `--to` یکی از این‌ها را می‌پذیرد: شناسه یک نسخه (`r-…`، از صفحه «نسخه‌ها» یا
-`koder
+`cloudagent
 history`)، commit‌ای که یک استقرار نام برده، یک تاریخ یا زمان (آخرین نسخه
 در آن لحظه یا پیش از آن؛ زمانی که منطقه زمانی نداشته باشد با منطقه زمانی
 سرور خوانده می‌شود، پس برای دقیق بودن `Z` یا یک offset اضافه کنید)، یا یک
@@ -102,8 +102,8 @@ POST /v1/projects/<ws>/restore
 فهرست می‌کند. برای درخواست دادن به نقش ادمین و دسترسی به همه پروژه‌ها نیاز دارید.
 
 ```sh
-koder backups request --what runs --at "2026-09-28 14:00" --to sales --note "a run record was deleted"
-koder backups requests          # every request, and where each stands
+cloudagent backups request --what runs --at "2026-09-28 14:00" --to sales --note "a run record was deleted"
+cloudagent backups requests          # every request, and where each stands
 ```
 
 ```http
@@ -115,7 +115,7 @@ POST /v1/organization/backups/requests
 
 ## دیدن وضعیت پشتیبان‌گیری {#seeing-how-you-are-backed-up}
 
-تنظیمات ← پیشرفته ← **پشتیبان‌ها** و `koder backups` می‌گویند از سازمان چطور
+تنظیمات ← پیشرفته ← **پشتیبان‌ها** و `cloudagent backups` می‌گویند از سازمان چطور
 پشتیبان گرفته می‌شود و چه چیزهایی را شامل می‌شود.
 
 ```http

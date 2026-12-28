@@ -16,7 +16,7 @@ test("both billing guides say what only top-ups pay for", () => {
 });
 
 test("one wallet (24 Dec 2026): no page promises credit that never ends, and the old terms are one paragraph", () => {
-  for (const file of ["budgets-and-billing.md", "providers.md", "koder.md", "cli.md", "extract.md", "api-usage.md", "brands/cloudagent/claude-code.md"]) {
+  for (const file of ["budgets-and-billing.md", "providers.md", "code.md", "cli.md", "extract.md", "api-usage.md", "brands/cloudagent/claude-code.md"]) {
     const page = readFileSync(file, "utf8");
     assert.doesNotMatch(page, /[Tt]op-ups never expire|top up never expire/, file);
     if (file !== "budgets-and-billing.md") assert.doesNotMatch(page, /subscription credit/i, file);

@@ -48,7 +48,7 @@ evaluation:
 ## قواعد {#the-rules}
 
 - **یک جا، نه هر دو.** فیلدی که هم در بالای فایل *و* هم درون بلوک خودش نوشته شده باشد
-  پذیرفته نمی‌شود: `koder check` و استقرار با
+  پذیرفته نمی‌شود: `cloudagent check` و استقرار با
   [`config/conflict`](checks#config-conflict) متوقف می‌شوند تا یکی حذف شود.
 - **بلوک درست.** تنظیمی که درون بلوک وظیفه دیگری باشد خوانده نمی‌شود
   (یک محافظ زیر `governance:` از هیچ چیز محافظت نمی‌کرد)، بنابراین بررسی آن را رد می‌کند
@@ -79,12 +79,12 @@ evaluation:
 
 | وظیفه | در داشبورد | در CLI |
 |---|---|---|
-| حاکمیت | Settings → Defaults & policies → Governance: مالک، بودجه، قواعد استقرار، توقف موقت، سازمان، API | `koder jobs`، `koder organization set governance.<field>` |
-| محافظ | Settings → Defaults & policies → Guardrail: اعمال محدودیت شبکه؛ صفحه هر ایجنت | `koder check --security`، `koder agent network` |
-| مشاهده‌پذیری | Settings → Defaults & policies → Observability: اعلان، هشدارها، telemetry؛ Observe، Issues | `koder issues`، `koder organization telemetry` |
-| ارزیابی | Settings → Defaults & policies → Evaluation: ارزیاب؛ صفحه Evals | `koder eval --to <project>` |
+| حاکمیت | Settings → Defaults & policies → Governance: مالک، بودجه، قواعد استقرار، توقف موقت، سازمان، API | `cloudagent jobs`، `cloudagent organization set governance.<field>` |
+| محافظ | Settings → Defaults & policies → Guardrail: اعمال محدودیت شبکه؛ صفحه هر ایجنت | `cloudagent check --security`، `cloudagent agent network` |
+| مشاهده‌پذیری | Settings → Defaults & policies → Observability: اعلان، هشدارها، telemetry؛ Observe، Issues | `cloudagent issues`، `cloudagent organization telemetry` |
+| ارزیابی | Settings → Defaults & policies → Evaluation: ارزیاب؛ صفحه Evals | `cloudagent eval --to <project>` |
 
-`koder jobs` هر چهار وظیفه را چاپ می‌کند؛ با `--to <project>`، مقدار هر فیلد
+`cloudagent jobs` هر چهار وظیفه را چاپ می‌کند؛ با `--to <project>`، مقدار هر فیلد
 در آن پروژه، مقدار سازمان، و نحوه ترکیب این دو را نشان می‌دهد. همه آن‌ها صرفاً
 جایگزین یکدیگر نمی‌شوند: `network_enforce` وقتی هر کدام آن را روشن کند روشن است، `budget` یک پروژه
 و سازمان هر دو اعمال می‌شوند، `hooks` از هر دو اجرا می‌شوند، `network`

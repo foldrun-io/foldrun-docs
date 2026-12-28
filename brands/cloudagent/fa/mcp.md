@@ -9,14 +9,14 @@ CloudAgent یک سرور [MCP](https://modelcontextprotocol.io) است. یک ا�
 | | نیاز دارد | برای |
 |---|---|---|
 | OAuth | هیچ چیز: اپ را در CloudAgent تأیید می‌کنید | claude.ai (وب و موبایل)، و هر اپی که خودش وارد می‌شود |
-| `koder mcp` | CLI، واردشده (`koder login`) | اپی روی همان رایانه؛ چیزی برای paste کردن نیست |
+| `cloudagent mcp` | CLI، واردشده (`cloudagent login`) | اپی روی همان رایانه؛ چیزی برای paste کردن نیست |
 | `POST /v1/mcp` با یک کلید | یک کلید API | اپی که هدر می‌پذیرد، یا رایانه‌ای بدون CLI |
 
 ## اتصال {#connecting}
 
 ### claude.ai، و اپ‌هایی که خودشان وارد می‌شوند {#claudeai-and-apps-that-sign-in}
 
-در claude.ai: **Settings ← Connectors ← Add custom connector**، نام آن را koder بگذارید و نشانی MCP را روی نشانی داشبورد خودتان (جایی که وارد می‌شوید) به آن بدهید:
+در claude.ai: **Settings ← Connectors ← Add custom connector**، نام آن را cloudagent بگذارید و نشانی MCP را روی نشانی داشبورد خودتان (جایی که وارد می‌شوید) به آن بدهید:
 
 ```
 https://<your dashboard>/v1/mcp
@@ -36,17 +36,17 @@ https://<your dashboard>/v1/mcp
 روی رایانه‌ای که وارد شده است:
 
 ```sh
-claude mcp add cloudagent -- koder mcp               # Claude Code
-codex mcp add cloudagent -- koder mcp                # Codex
+claude mcp add cloudagent -- cloudagent mcp               # Claude Code
+codex mcp add cloudagent -- cloudagent mcp                # Codex
 ```
 
 Claude Desktop، Cursor و اپ‌های دیگری که پیکربندی JSON می‌گیرند:
 
 ```json
-{ "mcpServers": { "cloudagent": { "command": "koder", "args": ["mcp"] } } }
+{ "mcpServers": { "cloudagent": { "command": "cloudagent", "args": ["mcp"] } } }
 ```
 
-`koder mcp` هر پیام را به پلتفرمی که CLI در آن وارد شده می‌فرستد، به‌عنوان سازمانی که `koder whoami` نام می‌برد؛ `--profile <name>` سازمان واردشده دیگری را انتخاب می‌کند، و `--url` و `--token` (یا `KODER_URL`، `KODER_TOKEN`) پلتفرم یا کلید دیگری را. سازمان هنگام شروع ثابت می‌شود (`koder use` در ترمینالی دیگر هرگز یک نشست در حال اجرا را جابه‌جا نمی‌کند) و کلید برای هر پیام دوباره خوانده می‌شود، پس ورودی که دستور دیگری تمدید کند دریافت می‌شود؛ خود تمدید روزی دو بار دوباره بررسی می‌شود. اگر آن را در ترمینال تایپ کنید، روش اتصال را چاپ می‌کند و خارج می‌شود: این دستور برای آن است که یک اپ آن را اجرا کند.
+`cloudagent mcp` هر پیام را به پلتفرمی که CLI در آن وارد شده می‌فرستد، به‌عنوان سازمانی که `cloudagent whoami` نام می‌برد؛ `--profile <name>` سازمان واردشده دیگری را انتخاب می‌کند، و `--url` و `--token` (یا `CLOUDAGENT_URL`، `CLOUDAGENT_TOKEN`) پلتفرم یا کلید دیگری را. سازمان هنگام شروع ثابت می‌شود (`cloudagent use` در ترمینالی دیگر هرگز یک نشست در حال اجرا را جابه‌جا نمی‌کند) و کلید برای هر پیام دوباره خوانده می‌شود، پس ورودی که دستور دیگری تمدید کند دریافت می‌شود؛ خود تمدید روزی دو بار دوباره بررسی می‌شود. اگر آن را در ترمینال تایپ کنید، روش اتصال را چاپ می‌کند و خارج می‌شود: این دستور برای آن است که یک اپ آن را اجرا کند.
 
 ### با یک کلید {#with-a-key}
 
@@ -64,12 +64,12 @@ claude mcp add --transport http cloudagent https://<your platform>/v1/mcp \
 هر اپی که از طریق OAuth متصل شده در **Connected apps** فهرست می‌شود: اپ‌های هوش مصنوعی روی `/v1/mcp`، و اپ‌هایی که REST API را با scopeهایی که یک فرد تأیید کرده فراخوانی می‌کنند ([اپ‌های OAuth برای REST API](api#oauth-apps-for-the-rest-api)). هر کدام نشان می‌دهد چه اپی است، پاسخ‌هایش به کجا رفته، تأیید چه کسی، چه دسترسی‌ای (scopeهای یک اپ API) و کدام پروژه‌ها، چه زمانی متصل شده و آخرین بار استفاده شده؛ **Details** شناسه کلاینت، نقشی که با آن عمل می‌کند و، پس از پایان، علت پایان را اضافه می‌کند. **Disconnect** آن را پایان می‌دهد (همه توکن‌هایی که دارد بی‌درنگ از کار می‌افتند) و فرد می‌تواند دوباره آن را متصل کند. شما اپ‌های خودتان را می‌بینید؛ ادمین اپ‌های همه را می‌بیند و می‌تواند هر کدام را قطع کند.
 
 ```sh
-koder mcp connections              # yours, or everyone's for an admin (--all adds the disconnected)
-koder mcp connections <id>         # one: its scopes, projects and the role it acts as
-koder mcp disconnect <id>          # asks first; --yes on a pipe
+cloudagent mcp connections              # yours, or everyone's for an admin (--all adds the disconnected)
+cloudagent mcp connections <id>         # one: its scopes, projects and the role it acts as
+cloudagent mcp disconnect <id>          # asks first; --yes on a pipe
 ```
 
-اینکه یک اتصال چه کاری می‌تواند بکند در هر فراخوانی تعیین می‌شود، نه فقط هنگام تأیید: به‌عنوان فردی که آن را تأیید کرده عمل می‌کند، با پایین‌ترِ نقشی که آن زمان انتخاب کرد و نقشی که اکنون دارد، در پروژه‌هایی که هر دو اجازه می‌دهند. فردی که سازمان را ترک کند، یا بیننده شود، اپ‌هایش را با خود می‌برد. توکن دسترسی یک ساعت اعتبار دارد و فقط `/v1/mcp` را باز می‌کند؛ اگر به هر مسیر دیگری فرستاده شود رد می‌شود. توکن‌های refresh در هر استفاده تعویض می‌شوند، و توکنی که دو بار استفاده شود اپ را قطع می‌کند: کس دیگری یک نسخه از آن دارد. **کلاینت‌های ماشینی.** برنامه‌ای که فردی برای تأییدش وجود ندارد، مانند یک کار شبانه، یک pipeline در CI یا سرویسی دیگر، می‌تواند با client credentials وارد شود. ادمین آن را در Connected apps (**Add a machine client**) یا با `koder mcp clients add <name>` ثبت می‌کند و نقش، پروژه‌ها و اینکه می‌تواند عمل کند یا فقط بخواند را انتخاب می‌کند. یک شناسه کلاینت و یک سکرت می‌گیرد که یک بار نمایش داده می‌شود، یا کلیدهای عمومی ثبت می‌کند و assertion امضا می‌کند (`private_key_jwt`). از token endpoint با `grant_type=client_credentials` درخواست می‌کند و یک توکن دسترسی یک‌ساعته می‌گیرد، بدون توکن refresh: فقط دوباره درخواست می‌کند. درون نقش و پروژه‌های ادمینی که آن را ثبت کرده عمل می‌کند و اگر آن ادمین آن‌ها را از دست بدهد متوقف می‌شود. همراه اپ‌های متصل فهرست می‌شود و قطع کردنش بی‌درنگ آن را پایان می‌دهد: درخواست توکن بعدی آن با `invalid_client` رد می‌شود.
+اینکه یک اتصال چه کاری می‌تواند بکند در هر فراخوانی تعیین می‌شود، نه فقط هنگام تأیید: به‌عنوان فردی که آن را تأیید کرده عمل می‌کند، با پایین‌ترِ نقشی که آن زمان انتخاب کرد و نقشی که اکنون دارد، در پروژه‌هایی که هر دو اجازه می‌دهند. فردی که سازمان را ترک کند، یا بیننده شود، اپ‌هایش را با خود می‌برد. توکن دسترسی یک ساعت اعتبار دارد و فقط `/v1/mcp` را باز می‌کند؛ اگر به هر مسیر دیگری فرستاده شود رد می‌شود. توکن‌های refresh در هر استفاده تعویض می‌شوند، و توکنی که دو بار استفاده شود اپ را قطع می‌کند: کس دیگری یک نسخه از آن دارد. **کلاینت‌های ماشینی.** برنامه‌ای که فردی برای تأییدش وجود ندارد، مانند یک کار شبانه، یک pipeline در CI یا سرویسی دیگر، می‌تواند با client credentials وارد شود. ادمین آن را در Connected apps (**Add a machine client**) یا با `cloudagent mcp clients add <name>` ثبت می‌کند و نقش، پروژه‌ها و اینکه می‌تواند عمل کند یا فقط بخواند را انتخاب می‌کند. یک شناسه کلاینت و یک سکرت می‌گیرد که یک بار نمایش داده می‌شود، یا کلیدهای عمومی ثبت می‌کند و assertion امضا می‌کند (`private_key_jwt`). از token endpoint با `grant_type=client_credentials` درخواست می‌کند و یک توکن دسترسی یک‌ساعته می‌گیرد، بدون توکن refresh: فقط دوباره درخواست می‌کند. درون نقش و پروژه‌های ادمینی که آن را ثبت کرده عمل می‌کند و اگر آن ادمین آن‌ها را از دست بدهد متوقف می‌شود. همراه اپ‌های متصل فهرست می‌شود و قطع کردنش بی‌درنگ آن را پایان می‌دهد: درخواست توکن بعدی آن با `invalid_client` رد می‌شود.
 
 اپی که یک کلید خصوصی دارد می‌تواند به‌جای سکرت کلاینت با آن احراز هویت کند (`private_key_jwt`). کلیدهای عمومی خود را ثبت می‌کند (`jwks` یا `jwks_uri`) و هر بار که از token endpoint استفاده می‌کند یک assertion کوتاه امضا می‌کند. assertion کپی‌شده در استفاده دوم رد می‌شود.
 
@@ -88,15 +88,15 @@ koder mcp disconnect <id>          # asks first; --yes on a pipe
 | `run_list` | اجراهای اخیر، با نتیجه، خلاصه و خطا (`limit` تا ۱۰۰، پیش‌فرض ۲۰؛ `flow` اجراهای همان فلو را از میان ۵۰۰ اجرای جدیدتر نگه می‌دارد) | `GET …/runs` |
 | `run_get` | یک اجرا به‌طور کامل | `GET …/runs/<id>` |
 | `file_read` | یک فایل از منبع یک پروژه (با `sha256` آن)، یا درخت فایل‌ها | `GET …/source` |
-| `project_check` | آنچه `koder check` درباره یک پروژه می‌گوید: یافته‌ها با شناسه قاعده (`security: true` فقط برای قواعد امنیتی) | `GET …/check` |
+| `project_check` | آنچه `cloudagent check` درباره یک پروژه می‌گوید: یافته‌ها با شناسه قاعده (`security: true` فقط برای قواعد امنیتی) | `GET …/check` |
 | `flow_run` | شروع یک فلو (`task`، `test: true` برای [اجرای آزمایشی](runs#test-runs)، `context` برای یک نوبت از یک [گفت‌وگو](runs#conversations)، `inputs` برای [فایل‌ها](runs#inputs)) | `POST …/flows/<flow>/run` |
 | `agent_run` | اجرای یک ایجنت روی وظیفه‌ای از خودتان، در سندباکس خودش، بدون نیاز به فلو (`task`، `test: true` برای [اجرای آزمایشی](runs#test-runs)، `context` برای یک نوبت از یک [گفت‌وگو](runs#conversations)، `inputs` برای [فایل‌ها](runs#inputs))؛ بی‌درنگ شناسه اجرا را برمی‌گرداند؛ آن را با `run_get` بخوانید | `POST …/agents/<agent>/run` |
 | `approval_decide` | تأیید یا رد یک دروازه (`note`، `step` یعنی کدام ایجنت منتظر، شماره آن در اجرا از 0) | `POST …/runs/<id>/approve` |
 | `question_answer` | پاسخ به پرسش یک ایجنت در حین کار | `POST …/runs/<id>/answer` |
 | `run_message` | گفتن چیزی به ایجنتی در حال اجرا | `POST …/runs/<id>/message` |
 | `run_stop` | توقف یک اجرا | `POST …/runs/<id>/stop` |
-| `session_list` | گفت‌وگوهای پروژه (نشست‌های koder، محلی و ابری)، جدیدترین اول | `GET …/sessions` |
-| `session_send` | پیام به یک نشست koder (`to`، `text`، `from` نشانی بازگشت شما)؛ نشست آن را در نوبت بعدی‌اش می‌خواند | `POST …/sessions/<id>/messages` |
+| `session_list` | گفت‌وگوهای پروژه (نشست‌های cloudagent، محلی و ابری)، جدیدترین اول | `GET …/sessions` |
+| `session_send` | پیام به یک نشست cloudagent (`to`، `text`، `from` نشانی بازگشت شما)؛ نشست آن را در نوبت بعدی‌اش می‌خواند | `POST …/sessions/<id>/messages` |
 | `session_message_list` | آنچه برای یک گفت‌وگو فرستاده شده: صندوق ورودی شما با `waiting: true`، یک رشته گفت‌وگو با `with` | `GET …/sessions/<id>/messages` |
 | `session_mark_read` | علامت زدن شناسه‌هایی که خوانده‌اید، تا دیگر در انتظار نمایش داده نشوند | `POST …/sessions/<id>/messages/take` |
 | `project_create` | یک پروژه جدید و خالی: یک `AGENTS.md` و هیچ چیز دیگر؛ وقتی نام گرفته شده باشد رد می‌شود | `POST /v1/projects` |
@@ -128,7 +128,7 @@ MCP روی CloudAgent به هر درخواست با یک پاسخ JSON جواب 
 - **همان‌طور بررسی می‌شود که استقرار بررسی می‌کند.** فایلی با خطا (فلویی که ایجنتی ناموجود را نام می‌برد، frontmatter‌ای که YAML نمی‌تواند بخواند) با `HTTP 422` و مشکلاتش رد می‌شود و چیزی نوشته نمی‌شود. هشدارها در ذخیره‌ای که انجام شده به‌صورت `issues` برمی‌گردند.
 - **یک تغییر هرگز تغییر کس دیگری را بازنویسی نمی‌کند.** `sha256`‌ای را که `file_read` داده به‌عنوان `if_match` بفرستید: فایلی که از آن زمان تغییر کرده با `HTTP 409` رد می‌شود. `if_match: "absent"` فقط می‌سازد و وقتی فایلی از قبل وجود داشته باشد رد می‌شود.
 
-کلیدی که CLI و شل دارد (Claude Code، Codex) می‌تواند روی یک پوشه محلی هم کار کند و آن را با `koder deploy` مستقر کند ([CLI](cli))؛ هر دو به همان فایل‌ها می‌رسند.
+کلیدی که CLI و شل دارد (Claude Code، Codex) می‌تواند روی یک پوشه محلی هم کار کند و آن را با `cloudagent deploy` مستقر کند ([CLI](cli))؛ هر دو به همان فایل‌ها می‌رسند.
 
 ## چه کاری می‌تواند بکند {#what-it-may-do}
 
@@ -140,7 +140,7 @@ not one you were given access to`.
 برای اینکه به یک اپ فقط ابزارهای خواندنی را بدهید، آن را فقط‌خواندنی متصل کنید؛ ابزارهای عمل‌کننده ارائه نمی‌شوند و فراخوانی آن‌ها رد می‌شود:
 
 ```sh
-claude mcp add cloudagent -- koder mcp --read-only
+claude mcp add cloudagent -- cloudagent mcp --read-only
 claude mcp add --transport http cloudagent "https://<your platform>/v1/mcp?readonly=1" --header "Authorization: Bearer fr_api_..."
 ```
 
@@ -158,4 +158,4 @@ claude mcp add --transport http cloudagent "https://<your platform>/v1/mcp?reado
 
 ورود از مشخصات مجوزدهی MCP روی OAuth 2.1 پیروی می‌کند: `/.well-known/oauth-protected-resource` (RFC 9728) این نصب را به‌عنوان سرور مجوزدهی نام می‌برد؛ `/.well-known/oauth-authorization-server` (RFC 8414) endpointها را فهرست می‌کند، فقط PKCE `S256`، و `mcp:read` / `mcp:write`؛ اپ خودش را ثبت می‌کند (RFC 7591) یا خودش را با یک نشانی `https` به سند metadata خودش معرفی می‌کند که CloudAgent آن را از طریق محافظ SSRF خود دریافت می‌کند؛ هر توکن به همین `/v1/mcp` مقید است (RFC 8707). نشانی‌های بازگشت (Redirect URI) از نوع `https` هستند، یا `http` به localhost برای اپ دسکتاپ؛ و برای این‌ها صفحه تأیید هشدار می‌دهد که اپ روی همین رایانه است.
 
-`koder mcp` در هر خط یک پیام از stdin می‌خواند و در هر خط یک پیام روی stdout می‌نویسد، و هیچ چیز دیگری آنجا نمی‌نویسد: هر یادداشتی به stderr می‌رود. فراخوانی‌ها پس از پاسخ دادن `initialize` به‌صورت موازی اجرا می‌شوند. پلتفرمی از پیش از ۱ نوامبر ۲۰۲۶ مسیر `/v1/mcp` ندارد؛ CLI این را به‌صورت یک خطای JSON-RPC اعلام می‌کند.
+`cloudagent mcp` در هر خط یک پیام از stdin می‌خواند و در هر خط یک پیام روی stdout می‌نویسد، و هیچ چیز دیگری آنجا نمی‌نویسد: هر یادداشتی به stderr می‌رود. فراخوانی‌ها پس از پاسخ دادن `initialize` به‌صورت موازی اجرا می‌شوند. پلتفرمی از پیش از ۱ نوامبر ۲۰۲۶ مسیر `/v1/mcp` ندارد؛ CLI این را به‌صورت یک خطای JSON-RPC اعلام می‌کند.

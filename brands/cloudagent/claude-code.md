@@ -67,7 +67,7 @@ For Claude to work in the Chrome you use every day, with your sign-ins, it needs
 our extension. The setup opens its page in Chrome: click **Add to Chrome**. You
 can add it later from [{{site}}/browser]({{site}}/browser).
 
-To leave all of this out, set `KODER_BROWSER` to `0` and run the setup again.
+To leave all of this out, set `CLOUDAGENT_BROWSER` to `0` and run the setup again.
 
 ### The sandbox {#sandbox}
 
@@ -95,10 +95,10 @@ code sites only, and does not ask for others.
 **Allow a site for good:** choose **Always allow** when Claude asks.
 
 **Turn it off:** type `/sandbox` in Claude Code. To have the setup leave it alone,
-set `KODER_SANDBOX` to `0`:
+set `CLOUDAGENT_SANDBOX` to `0`:
 
 ```sh
-curl -fsSL {{site}}/claude-code.sh | KODER_SANDBOX=0 bash
+curl -fsSL {{site}}/claude-code.sh | CLOUDAGENT_SANDBOX=0 bash
 ```
 
 If you already have sandbox settings of your own, the setup does not change them.
@@ -138,24 +138,24 @@ systems the setup installs Claude Code only.
 
 ### Only one of them
 
-Set `KODER_SETUP` to `cli` or `desktop`:
+Set `CLOUDAGENT_SETUP` to `cli` or `desktop`:
 
 ```sh
-curl -fsSL {{site}}/claude-code.sh | KODER_SETUP=cli bash
+curl -fsSL {{site}}/claude-code.sh | CLOUDAGENT_SETUP=cli bash
 ```
 
 ```powershell
-$env:KODER_SETUP = 'cli'; irm {{site}}/claude-code.ps1 | iex
+$env:CLOUDAGENT_SETUP = 'cli'; irm {{site}}/claude-code.ps1 | iex
 ```
 
 ### Undo Claude Desktop's settings
 
 ```sh
-curl -fsSL {{site}}/claude-code.sh | KODER_SETUP=undo bash
+curl -fsSL {{site}}/claude-code.sh | CLOUDAGENT_SETUP=undo bash
 ```
 
 ```powershell
-$env:KODER_SETUP = 'undo'; irm {{site}}/claude-code.ps1 | iex
+$env:CLOUDAGENT_SETUP = 'undo'; irm {{site}}/claude-code.ps1 | iex
 ```
 
 The app stays installed. The **Claude Desktop** key lasts 30 days, and signing

@@ -60,7 +60,7 @@ CloudAgent آن را صدا می‌زند؛ **خروجی** یعنی CloudAgent �
 
 ## MCP {#mcp}
 
-`POST /v1/mcp` (Streamable HTTP)، یا `koder mcp` روی stdio؛ با یک کلید API یا ورود OAuth یک برنامه هوش مصنوعی. Model Context Protocol 2025-11-25. برای برنامه‌های هوش مصنوعی: Claude Desktop، Claude Code، Cursor، Codex.
+`POST /v1/mcp` (Streamable HTTP)، یا `cloudagent mcp` روی stdio؛ با یک کلید API یا ورود OAuth یک برنامه هوش مصنوعی. Model Context Protocol 2025-11-25. برای برنامه‌های هوش مصنوعی: Claude Desktop، Claude Code، Cursor، Codex.
 
 | | فلوها | ایجنت‌ها | چگونه، یا چرا نه |
 |---|---|---|---|

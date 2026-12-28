@@ -6,6 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { findings } from "../scripts/check-brand.mjs";
 
@@ -99,8 +100,8 @@ test("check-brand lets anchors, protocol names and kept values through", () => {
   assert.deepEqual(findings(page), []);
 });
 
-test("the CLI's own variables must be the KODER_ ones: FOLDRUN_TOKEN and FOLDRUN_URL are reported", () => {
-  assert.deepEqual(findings("<code>koder deploy</code> <code>KODER_TOKEN</code> <code>$KODER_URL</code>"), []);
+test("the CLI's own variables must be the CLOUDAGENT_ ones: FOLDRUN_TOKEN and FOLDRUN_URL are reported", () => {
+  assert.deepEqual(findings("<code>cloudagent deploy</code> <code>CLOUDAGENT_TOKEN</code> <code>$CLOUDAGENT_URL</code>"), []);
   assert.deepEqual(findings("<code>FOLDRUN_TOKEN</code> <code>$FOLDRUN_URL</code>").map(([t]) => t), ["FOLDRUN_TOKEN", "$FOLDRUN_URL"]);
 });
 
@@ -153,6 +154,9 @@ test("old project and organization docs redirect on both brands", async () => {
     ["https://docs.foldrun.io/workspaces/?from=guide", "https://docs.foldrun.io/projects/?from=guide"],
     ["https://docs.cloudagent.ir/team-and-access", "https://docs.cloudagent.ir/organization-and-access/"],
     ["https://cloudagent-docs.pages.dev/en/workspaces/", "https://docs.cloudagent.ir/en/projects/"],
+    ["https://docs.foldrun.io/koder", "https://docs.foldrun.io/code/"],
+    ["https://docs.cloudagent.ir/koder/?a=1", "https://docs.cloudagent.ir/code/?a=1"],
+    ["https://docs.cloudagent.ir/en/koder/", "https://docs.cloudagent.ir/en/code/"],
     ["https://cloudagent-docs.pages.dev/en/team-and-access/", "https://docs.cloudagent.ir/en/organization-and-access/"],
   ];
   for (const [old, expected] of cases) {
@@ -245,4 +249,16 @@ test("Generate is documented in both languages with the same grant and Files API
     assert.match(page,/generate.pptx: 10/);
     assert.match(readPage(dir+"api-usage.md"),/file_generate_tool_result[\s\S]*content.content\[0\].file_id/);
   }
+});
+
+test("the docs the cloudagent package ships: every command is `cloudagent`, and one stray backtick upsets nothing after it", () => {
+  // Its own process: brand.ts reads the brand once.
+  const js = 'const d = await (await import("./cloudagent-docs.mjs")).cloudagentDocs("."); process.stdout.write(JSON.stringify(d))';
+  const r = spawnSync(process.execPath, ["--input-type=module", "-e", js], { cwd: path.join(here, ".."), encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  assert.equal(r.status, 0, r.stderr);
+  const wrong = [];
+  for (const [file, text] of Object.entries(JSON.parse(r.stdout)))
+    for (const [i, line] of text.split("\n").entries()) for (const m of line.matchAll(/`CloudAgent (?!v\d)[a-z-][^`]*`|^\s*CloudAgent (?:login|deploy|check|run|init) .*$/g)) wrong.push(`${file}:${i + 1} ${m[0]}`);
+  assert.deepEqual(wrong, []);
+  assert.match(JSON.parse(r.stdout)["cli.md"], /\| `cloudagent check \[dir\]` \|/);
 });
