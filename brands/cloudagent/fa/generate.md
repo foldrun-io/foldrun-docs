@@ -75,7 +75,7 @@ koder generate png poster.html#front --here --as poster.png
 
 این فرمان فقط در همان پوشه می‌خواند و ذخیره می‌کند. تصویرها و قلم‌هایی که در همان پوشه‌اند همراه فایل فرستاده می‌شوند. فایل موجود عوض نمی‌شود، مگر با `--replace`. با `--dry-run` قیمت را ببینید.
 
-در Claude Code فرمان‌های `/slides`، `/design` و `/whiteboard` همهٔ این کار را برایتان انجام می‌دهند.
+در Claude Code فرمان‌های `/slides`، `/design` و `/whiteboard` همهٔ این کار را برایتان انجام می‌دهند. در Claude Desktop، `/design` را بنویسید و `cloudagent:design-page` را انتخاب کنید.
 
 برنامهٔ شما هم می‌تواند با کلید API به `POST /v1/generate` درخواست بفرستد:
 
