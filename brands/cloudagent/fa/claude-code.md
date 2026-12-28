@@ -63,10 +63,10 @@ irm {{site}}/claude-code.ps1 | iex
 
 **اجازهٔ همیشگی به یک سایت:** وقتی Claude می‌پرسد، **Always allow** را بزنید.
 
-**خاموش کردن:** در Claude Code دستور `/sandbox` را بنویسید. اگر می‌خواهید اسکریپت به آن دست نزند، مقدار `KODER_SANDBOX` را `0` بگذارید:
+**خاموش کردن:** در Claude Code دستور `/sandbox` را بنویسید. اگر می‌خواهید اسکریپت به آن دست نزند، مقدار `CLOUDAGENT_SANDBOX` را `0` بگذارید:
 
 ```sh
-curl -fsSL {{site}}/claude-code.sh | KODER_SANDBOX=0 bash
+curl -fsSL {{site}}/claude-code.sh | CLOUDAGENT_SANDBOX=0 bash
 ```
 
 اگر از قبل خودتان تنظیمات سندباکس دارید، اسکریپت آن‌ها را تغییر نمی‌دهد.

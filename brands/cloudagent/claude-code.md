@@ -95,10 +95,10 @@ code sites only, and does not ask for others.
 **Allow a site for good:** choose **Always allow** when Claude asks.
 
 **Turn it off:** type `/sandbox` in Claude Code. To have the setup leave it alone,
-set `KODER_SANDBOX` to `0`:
+set `CLOUDAGENT_SANDBOX` to `0`:
 
 ```sh
-curl -fsSL {{site}}/claude-code.sh | KODER_SANDBOX=0 bash
+curl -fsSL {{site}}/claude-code.sh | CLOUDAGENT_SANDBOX=0 bash
 ```
 
 If you already have sandbox settings of your own, the setup does not change them.
