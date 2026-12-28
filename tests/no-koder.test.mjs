@@ -13,8 +13,8 @@ const ALLOW = [
   [/(^|\/)api\.md$/, /`koder_sessions_at_once`/g, "a value the API answers"],
   [/(^|\/)cli\.md$/, /koder\.log(?:\.1)?/g, "the log file's name on the reader's disk"],
   // One short note, for people who have the old command.
-  [/^cli\.md$/, /^\*\*If you know the command as `koder`:\*\*[\s\S]*?not set\.$/gm, "the note for existing users"],
-  [/^brands\/cloudagent\/fa\/cli\.md$/, /^\*\*اگر این دستور را با نام `koder` می‌شناسید:\*\*[\s\S]*?خوانده می‌شوند\.$/gm, "the same note in Persian"],
+  [/^cli\.md$/, /^\*\*If you know the command as `koder`:\*\*[\s\S]*?starts it too\.$/gm, "the note for existing users"],
+  [/^brands\/cloudagent\/fa\/cli\.md$/, /^\*\*اگر این دستور را با نام `koder` می‌شناسید:\*\*[\s\S]*?هم آن را اجرا می‌کند\.$/gm, "the same note in Persian"],
 ];
 
 /** Comments are for us, but a CloudAgent block inside one is a CloudAgent reader's text. */
