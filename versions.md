@@ -224,10 +224,3 @@ install: `npm i -g foldrun@<version>` with `FOLDRUN_NO_AUTO_UPDATE=1` keeps
 you on it.<!-- brand: foldrun -->
 
 To update by hand: `npm i -g foldrun@latest`.
-
-<!-- brand: cloudagent
-If your terminal stops finding `koder` after an `npm install -g`, npm removed
-the name with an older package. Start `cloudagent` once, with any command: it
-puts `koder` back, with updates off too. `koder` cannot do that itself while
-it is missing.
--->

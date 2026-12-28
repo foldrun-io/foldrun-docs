@@ -128,7 +128,7 @@ cloudagent storage text inbox/letter.pdf --to sales     # a stored file: writes 
 
 در `cloudagent`، فایلی که در یک پیام نام برده شود (`@scan.pdf`، یا فایلی که روی ترمینال
 رها شود) به همین شکل خوانده می‌شود و متنش به ایجنت داده می‌شود، یا به خود شما، بدون
-فراخوانی مدل ([cloudagent](koder.md#files-in-a-message)).
+فراخوانی مدل ([cloudagent](code.md#files-in-a-message)).
 
 ## برای یک ایجنت {#for-an-agent}
 
@@ -158,17 +158,17 @@ Read each scanned letter in project/storage/inbox/ with extract_text
 
 ```sh
 # a file sent whole
-curl -sS -X POST "$KODER_URL/v1/extract?name=letter.jpg&lang=fa" \
-  -H "authorization: Bearer $KODER_TOKEN" \
+curl -sS -X POST "$CLOUDAGENT_URL/v1/extract?name=letter.jpg&lang=fa" \
+  -H "authorization: Bearer $CLOUDAGENT_TOKEN" \
   --data-binary @letter.jpg
 
 # a stored file, its text written to inbox/letter.pdf.txt
-curl -sS -X POST "$KODER_URL/v1/projects/sales/storage/extract" \
-  -H "authorization: Bearer $KODER_TOKEN" -H "content-type: application/json" \
+curl -sS -X POST "$CLOUDAGENT_URL/v1/projects/sales/storage/extract" \
+  -H "authorization: Bearer $CLOUDAGENT_TOKEN" -H "content-type: application/json" \
   -d '{"path": "inbox/letter.pdf", "lang": "fa"}'
 
 # a 202's job, polled
-curl -sS "$KODER_URL/v1/extract/xj-…" -H "authorization: Bearer $KODER_TOKEN"
+curl -sS "$CLOUDAGENT_URL/v1/extract/xj-…" -H "authorization: Bearer $CLOUDAGENT_TOKEN"
 ```
 
 پاسخ:

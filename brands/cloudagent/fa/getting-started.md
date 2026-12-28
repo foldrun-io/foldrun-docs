@@ -95,8 +95,8 @@ cloudagent invoke publish --to main --wait    # runs it there (main: the project
 ```
 
 `cloudagent login` شما را وارد پلتفرم میزبانی‌شده می‌کند و `cloudagent login --url
-https://your-server` وارد سرور خودتان. در CI به‌جای آن `KODER_URL` و
-`KODER_TOKEN` (از صفحه کلیدهای API) را تنظیم کنید؛ [استقرار](/deploying/) را ببینید.
+https://your-server` وارد سرور خودتان. در CI به‌جای آن `CLOUDAGENT_URL` و
+`CLOUDAGENT_TOKEN` (از صفحه کلیدهای API) را تنظیم کنید؛ [استقرار](/deploying/) را ببینید.
 
 یک استقرار پیش از فعال شدن هر بخشی از آن بررسی می‌شود، و تا وقتی اجرایی در
 جریان است رد می‌شود؛ جابه‌جا کردن فایل‌ها زیر پای یک فلوی در حال اجرا یعنی ایجنت گروه ۳ فایل‌هایی را بخواند که

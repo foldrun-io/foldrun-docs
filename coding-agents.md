@@ -29,7 +29,7 @@ that was already given a prompt follows that one.
 Build me an agent on foldrun and put it live. Follow these steps in order, in my language.
 
 1. First ask me two things: a name for the project (offer one: lowercase, with dashes), and what it should do, when it runs and where the result goes. NAME below is that name. Ask my timezone too.
-2. Install or update the CLI: `npm i -g foldrun` (if that fails, read https://docs.foldrun.io/koder). Then run `foldrun login --url https://dash.foldrun.io` in the background. Show me the address and code it prints and wait up to ten minutes for my approval. It stores the key itself: never ask for, print or write it.
+2. Install or update the CLI: `npm i -g foldrun` (if that fails, read https://docs.foldrun.io/code). Then run `foldrun login --url https://dash.foldrun.io` in the background. Show me the address and code it prints and wait up to ten minutes for my approval. It stores the key itself: never ask for, print or write it.
 3. Run `foldrun projects`. If `NAME` is there, ask me for another name, or, if I meant it, run `foldrun pull NAME` in an empty folder. Otherwise run `foldrun init NAME --project NAME`, replace or delete its example files (agents, flow, eval, knowledge, memory) and rewrite the project's `AGENTS.md`. There, first read `foldrun docs coding-agents` and needed pages (or https://docs.foldrun.io/coding-agents).
 4. Run `foldrun check` and fix every error (warnings about files the run makes are fine).
 5. Tell me when it will run, what it sends and to whom. Wait for my yes, then run `foldrun deploy NAME`. If it stops, pull if it says so, or show me what it would delete or replace, and ask. Never add `--yes` yourself.
@@ -44,7 +44,7 @@ Build me an agent on foldrun and put it live. Follow these steps in order, in my
 Build me an agent on CloudAgent and put it live. Follow these steps in order, in my language.
 
 1. First ask me two things: a name for the project (offer one: lowercase, with dashes), and what it should do, when it runs and where the result goes. NAME below is that name. Ask my timezone too.
-2. Install or update the CLI: `{{install}}` (if that fails, read {{docs}}/koder). Then run `{{cli}} login --url {{app}}` in the background. Show me the address and code it prints and wait up to ten minutes for my approval. It stores the key itself: never ask for, print or write it.
+2. Install or update the CLI: `{{install}}` (if that fails, read {{docs}}/code). Then run `{{cli}} login --url {{app}}` in the background. Show me the address and code it prints and wait up to ten minutes for my approval. It stores the key itself: never ask for, print or write it.
 3. Run `{{cli}} projects`. If `NAME` is there, ask me for another name, or, if I meant it, run `{{cli}} pull NAME` in an empty folder. Otherwise run `{{cli}} init NAME --project NAME`, replace or delete its example files (agents, flow, eval, knowledge, memory) and rewrite the project's `AGENTS.md`. There, first read `{{cli}} docs coding-agents` and needed pages (or {{docs}}/coding-agents).
 4. Run `{{cli}} check` and fix every error (warnings about files the run makes are fine).
 5. Tell me when it will run, what it sends and to whom. Wait for my yes, then run `{{cli}} deploy NAME`. If it stops, pull if it says so, or show me what it would delete or replace, and ask. Never add `--yes` yourself.

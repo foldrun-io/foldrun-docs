@@ -100,8 +100,8 @@ test("check-brand lets anchors, protocol names and kept values through", () => {
   assert.deepEqual(findings(page), []);
 });
 
-test("the CLI's own variables must be the KODER_ ones: FOLDRUN_TOKEN and FOLDRUN_URL are reported", () => {
-  assert.deepEqual(findings("<code>koder deploy</code> <code>KODER_TOKEN</code> <code>$KODER_URL</code>"), []);
+test("the CLI's own variables must be the CLOUDAGENT_ ones: FOLDRUN_TOKEN and FOLDRUN_URL are reported", () => {
+  assert.deepEqual(findings("<code>cloudagent deploy</code> <code>CLOUDAGENT_TOKEN</code> <code>$CLOUDAGENT_URL</code>"), []);
   assert.deepEqual(findings("<code>FOLDRUN_TOKEN</code> <code>$FOLDRUN_URL</code>").map(([t]) => t), ["FOLDRUN_TOKEN", "$FOLDRUN_URL"]);
 });
 
@@ -154,6 +154,9 @@ test("old project and organization docs redirect on both brands", async () => {
     ["https://docs.foldrun.io/workspaces/?from=guide", "https://docs.foldrun.io/projects/?from=guide"],
     ["https://docs.cloudagent.ir/team-and-access", "https://docs.cloudagent.ir/organization-and-access/"],
     ["https://cloudagent-docs.pages.dev/en/workspaces/", "https://docs.cloudagent.ir/en/projects/"],
+    ["https://docs.foldrun.io/koder", "https://docs.foldrun.io/code/"],
+    ["https://docs.cloudagent.ir/koder/?a=1", "https://docs.cloudagent.ir/code/?a=1"],
+    ["https://docs.cloudagent.ir/en/koder/", "https://docs.cloudagent.ir/en/code/"],
     ["https://cloudagent-docs.pages.dev/en/team-and-access/", "https://docs.cloudagent.ir/en/organization-and-access/"],
   ];
   for (const [old, expected] of cases) {

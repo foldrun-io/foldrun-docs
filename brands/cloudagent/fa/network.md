@@ -264,8 +264,8 @@ network: api.example.com would be refused (network: trusted) — allowed, becaus
 همان دامنه باز کند، هر کاری که اسکریپتش امتحان کند.
 
 ```sh
-curl -X POST "$KODER_URL/v1/projects/$WS/flows/build/run" \
-  -H "authorization: Bearer $KODER_TOKEN" -H "content-type: application/json" \
+curl -X POST "$CLOUDAGENT_URL/v1/projects/$WS/flows/build/run" \
+  -H "authorization: Bearer $CLOUDAGENT_TOKEN" -H "content-type: application/json" \
   -d '{"task": "check the deploy", "allowedHosts": ["preview-42.example.com"]}'
 ```
 

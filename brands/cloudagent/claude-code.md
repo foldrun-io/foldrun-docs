@@ -67,7 +67,7 @@ For Claude to work in the Chrome you use every day, with your sign-ins, it needs
 our extension. The setup opens its page in Chrome: click **Add to Chrome**. You
 can add it later from [{{site}}/browser]({{site}}/browser).
 
-To leave all of this out, set `KODER_BROWSER` to `0` and run the setup again.
+To leave all of this out, set `CLOUDAGENT_BROWSER` to `0` and run the setup again.
 
 ### Your projects in Claude Desktop
 
@@ -98,24 +98,24 @@ systems the setup installs Claude Code only.
 
 ### Only one of them
 
-Set `KODER_SETUP` to `cli` or `desktop`:
+Set `CLOUDAGENT_SETUP` to `cli` or `desktop`:
 
 ```sh
-curl -fsSL {{site}}/claude-code.sh | KODER_SETUP=cli bash
+curl -fsSL {{site}}/claude-code.sh | CLOUDAGENT_SETUP=cli bash
 ```
 
 ```powershell
-$env:KODER_SETUP = 'cli'; irm {{site}}/claude-code.ps1 | iex
+$env:CLOUDAGENT_SETUP = 'cli'; irm {{site}}/claude-code.ps1 | iex
 ```
 
 ### Undo Claude Desktop's settings
 
 ```sh
-curl -fsSL {{site}}/claude-code.sh | KODER_SETUP=undo bash
+curl -fsSL {{site}}/claude-code.sh | CLOUDAGENT_SETUP=undo bash
 ```
 
 ```powershell
-$env:KODER_SETUP = 'undo'; irm {{site}}/claude-code.ps1 | iex
+$env:CLOUDAGENT_SETUP = 'undo'; irm {{site}}/claude-code.ps1 | iex
 ```
 
 The app stays installed. The **Claude Desktop** key lasts 30 days, and signing

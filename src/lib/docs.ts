@@ -27,7 +27,7 @@ export const allDocs = (): string[] => indexAllDocs().filter((s) => !WITHHELD.ha
 export const GROUPS: DocGroup[] = INDEX_GROUPS.map(branded);
 /** This brand's own pages (brands/<brand>/*.md, content.config.ts), each after the doc it follows in
  *  the sidebar; one not placed here lands at the end of the first group. */
-const BRAND_AFTER: Record<string, string> = { "claude-code": "koder" };
+const BRAND_AFTER: Record<string, string> = { "claude-code": "code" };
 export function brandDocs(): string[] {
   if (BRAND === "foldrun") return [];
   try {

@@ -14,7 +14,7 @@ cloudagent deploy                             # this folder → the project name
 cloudagent deploy --to leads --commit $(git rev-parse HEAD)
 ```
 
-در CI مرورگری وجود ندارد: `KODER_URL` و `KODER_TOKEN` را تنظیم کنید (کلیدی از
+در CI مرورگری وجود ندارد: `CLOUDAGENT_URL` و `CLOUDAGENT_TOKEN` را تنظیم کنید (کلیدی از
 صفحه کلیدهای API، یا با `cloudagent keys create`) تا همان دستورها اجرا شوند. کلید
 CI باید فقط به همان یک پروژه‌ای که مستقر می‌کند دسترسی داشته باشد:
 `cloudagent keys create ci --projects leads`.

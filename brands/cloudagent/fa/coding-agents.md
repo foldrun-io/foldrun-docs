@@ -12,7 +12,7 @@
 یک ایجنت روی کلاودایجنت برایم بساز و راه بینداز. این مرحله‌ها را به ترتیب و به زبان من انجام بده.
 
 ۱. اول دو چیز بپرس: نام پروژه (یکی پیشنهاد بده: حروف کوچک انگلیسی با خط تیره)، و اینکه چه کاری انجام دهد، کی اجرا شود و نتیجه کجا برود. NAME در ادامه همان نام است. منطقه زمانی‌ام را هم بپرس.
-۲. ابزار خط فرمان را نصب یا به‌روز کن: `{{install}}` (اگر نشد، {{docs}}/koder را بخوان). بعد `cloudagent login --url {{app}}` را در پس‌زمینه اجرا کن. نشانی و کدی را که چاپ می‌کند نشانم بده و تا ده دقیقه منتظر تأییدم بمان. کلید را خودش نگه می‌دارد: آن را نخواه، چاپ نکن و ننویس.
+۲. ابزار خط فرمان را نصب یا به‌روز کن: `{{install}}` (اگر نشد، {{docs}}/code را بخوان). بعد `cloudagent login --url {{app}}` را در پس‌زمینه اجرا کن. نشانی و کدی را که چاپ می‌کند نشانم بده و تا ده دقیقه منتظر تأییدم بمان. کلید را خودش نگه می‌دارد: آن را نخواه، چاپ نکن و ننویس.
 ۳. `cloudagent projects` را اجرا کن. اگر `NAME` آنجا بود، نام دیگری بپرس یا، اگر همان را می‌خواهم، `cloudagent pull NAME` را در پوشه‌ای خالی اجرا کن. وگرنه `cloudagent init NAME --project NAME` را؛ بعد فایل‌های نمونه‌اش (ایجنت، فلو، ارزیابی، دانش، حافظه) را عوض یا حذف کن و `AGENTS.md` پروژه را بازنویسی کن. همان‌جا اول `cloudagent docs coding-agents` و صفحه‌های لازم را بخوان (یا {{docs}}/coding-agents).
 ۴. `cloudagent check` را اجرا کن تا خطایی نماند (هشدار فایلی که خود اجرا می‌سازد مهم نیست).
 ۵. بگو کی اجرا می‌شود، چه می‌فرستد و برای چه کسی. صبر کن تا بگویم بله، بعد `cloudagent deploy NAME` را اجرا کن. اگر ایستاد و pull خواست، انجامش بده؛ وگرنه بگو چه حذف یا جایگزین می‌شود و بپرس. خودت `--yes` نگذار.
@@ -66,10 +66,10 @@ cloudagent deploy               # push the organization (or `deploy <project>`) 
 
 ## ارتباط با پلتفرم {#talking-to-the-platform}
 
-CLI محلی کار می‌کند، جز `deploy`، `pull`، `runs`، `logs`، `invoke` و دستورهای مشابه که با پلتفرمی که در آن وارد شده‌اید (`cloudagent login`، یا `KODER_URL` + `KODER_TOKEN`) ارتباط برقرار می‌کنند. هر کاری که CLI انجام می‌دهد، HTTP API هم با همان کلید انجام می‌دهد:
+CLI محلی کار می‌کند، جز `deploy`، `pull`، `runs`، `logs`، `invoke` و دستورهای مشابه که با پلتفرمی که در آن وارد شده‌اید (`cloudagent login`، یا `CLOUDAGENT_URL` + `CLOUDAGENT_TOKEN`) ارتباط برقرار می‌کنند. هر کاری که CLI انجام می‌دهد، HTTP API هم با همان کلید انجام می‌دهد:
 
 ```sh
-api() { p=$1; shift; curl -sS -H "authorization: Bearer $KODER_TOKEN" "$KODER_URL/v1/$p" "$@"; }
+api() { p=$1; shift; curl -sS -H "authorization: Bearer $CLOUDAGENT_TOKEN" "$CLOUDAGENT_URL/v1/$p" "$@"; }
 
 api projects/$WS/runs                       # recent runs, newest first
 api projects/$WS/runs/<id>                  # the full trail of one

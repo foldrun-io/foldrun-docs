@@ -5,7 +5,7 @@
 //
 // On CloudAgent nothing says foldrun (owner, 6 Dec 2026; foldrun-infra
 // docs/cloudagent-koder-plan.md §2, §4): the name in prose, `cloudagent` for the
-// command, KODER_TOKEN/KODER_URL, and CloudAgent's own hosts, install line,
+// command, CLOUDAGENT_TOKEN/CLOUDAGENT_URL, and CloudAgent's own hosts, install line,
 // setup scripts and contact page, all from CLOUDAGENT below. What a name
 // cannot decide is marked where the text is written (the brand marks, below).
 // `npm run check:brand` builds CloudAgent's docs and fails on any "foldrun"
@@ -53,7 +53,7 @@ const own = (name: string, fallback: string): string => {
 export interface BrandFacts {
   /** The command a reader types. */
   cli: string;
-  /** The prefix of the CLI's own variables: KODER_TOKEN, KODER_URL. */
+  /** The prefix of the CLI's own variables: CLOUDAGENT_TOKEN, CLOUDAGENT_URL. */
   env: string;
   /** The brand's site, its API, dashboard and docs (origins, no trailing slash). */
   site: string;
@@ -93,7 +93,7 @@ export function englishFacts(f: BrandFacts): BrandFacts {
 }
 export const CLOUDAGENT: BrandFacts = {
   cli: "cloudagent",
-  env: "KODER",
+  env: "CLOUDAGENT",
   site: CA_SITE,
   api: own("PUBLIC_API_URL", "https://api.cloudagent.ir"),
   app: own("PUBLIC_APP_URL", "https://dash.cloudagent.ir"),
@@ -158,12 +158,13 @@ function exact(f: BrandFacts): [RegExp, string][] {
     [/(\b(?:claude|codex) mcp add(?: --[\w-]+(?: (?!foldrun\b)[\w]+)?)*) foldrun\b(?!-)/g, `$1 cloudagent`],
     // The browser's MCP server, as the setup names it on CloudAgent.
     [/(?<![\w./@$:~-])foldrun-browser\b/g, `${f.cli}-browser`],
-    // The coding agent's mark on what it writes (koder.md), in CloudAgent's words.
+    // The coding agent's mark on what it writes (code.md), in CloudAgent's words.
     [/Co-Authored-By: foldrun <noreply@foldrun\.io>/g, "Co-Authored-By: CloudAgent"],
     [/^Exported from foldrun$/g, "Exported from CloudAgent"],
     [/Generated with foldrun from (?:foldrun\.io|cloudagent\.ir)/g, "Generated with CloudAgent"],
-    // The CLI's own variables (slice D gives koder the KODER_ names).
-    [/\bFOLDRUN_(TOKEN|URL)\b/g, `${f.env}_$1`],
+    // The CLI's own variables (foldrun-cli src/brand-words.mjs, SETTINGS).
+    [/\bFOLDRUN_(TOKEN|URL|TIMEOUT|NO_AUTO_UPDATE|HOME|A2A_KEY|CODE_RESOURCES)\b/g, `${f.env}_$1`],
+    [/\bFOLDRUN_CODE_(ACCENT|CLOUD_AT_MEMORY|LOG|STALL_MS)\b/g, `${f.env}_$1`],
   ];
 }
 const applyAll = (text: string, rules: [RegExp, string][]) => rules.reduce((t, [re, to]) => t.replace(re, to), text);

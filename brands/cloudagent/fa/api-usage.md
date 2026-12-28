@@ -7,7 +7,7 @@
 ## احراز هویت {#authentication}
 
 ```sh
-curl -H "Authorization: Bearer $KODER_TOKEN" "$KODER_URL/v1/projects"
+curl -H "Authorization: Bearer $CLOUDAGENT_TOKEN" "$CLOUDAGENT_URL/v1/projects"
 ```
 
 کلید از صفحه **کلیدهای API** ساخته می‌شود و یک نقش (بیننده، ویرایشگر، ادمین) و دامنه‌ای از پروژه‌ها دارد که از دسترسی کسی که آن را ساخته گسترده‌تر نیست. داشبورد به جای آن از کوکی نشست استفاده می‌کند؛ هر دو از یک مسیر واحد عبور می‌کنند. چند مسیر فقط مخصوص خود شخص هستند و کلید را رد می‌کنند؛ بخش
@@ -175,8 +175,8 @@ CloudAgent در یک نشانی به برنامه‌ها پاسخ می‌دهد�
 `Authorization: Bearer` در هر دو نیمه فرستاده می‌شود، و یک بدنه خطا.
 
 ```sh
-curl -H "x-api-key: $KODER_TOKEN" https://api.cloudagent.ir/v1/projects
-curl -H "x-api-key: $KODER_TOKEN" https://api.cloudagent.ir/v1/projects/my-desk/runs
+curl -H "x-api-key: $CLOUDAGENT_TOKEN" https://api.cloudagent.ir/v1/projects
+curl -H "x-api-key: $CLOUDAGENT_TOKEN" https://api.cloudagent.ir/v1/projects/my-desk/runs
 ```
 
 
