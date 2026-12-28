@@ -15,14 +15,14 @@ test("both billing guides say what only top-ups pay for", () => {
   for (const file of ["providers.md", "budgets-and-billing.md"]) assert.match(cloudagent(file), /[Oo]nly top-ups pay for\**\s+fast mode, (Message B|b)atches/);
 });
 
-test("one wallet (24 Dec 2026): no page promises credit that never ends, and the old terms are one paragraph", () => {
+test("one wallet (24 Dec 2026): no page promises credit that never ends, nor speaks of plans bought earlier (owner, 28 Dec 2026)", () => {
   for (const file of ["budgets-and-billing.md", "providers.md", "code.md", "cli.md", "extract.md", "api-usage.md", "brands/cloudagent/claude-code.md"]) {
     const page = readFileSync(file, "utf8");
     assert.doesNotMatch(page, /[Tt]op-ups never expire|top up never expire/, file);
-    if (file !== "budgets-and-billing.md") assert.doesNotMatch(page, /subscription credit/i, file);
+    assert.doesNotMatch(page, /subscription credit|bought on the earlier terms/i, file);
   }
-  assert.equal(readFileSync("budgets-and-billing.md", "utf8").match(/subscription credit/gi)?.length, 1);
   const fa = readFileSync("brands/cloudagent/fa/budgets-and-billing.md", "utf8");
   assert.doesNotMatch(fa, /اعتبار خریداری‌شده هرگز|هرگز منقضی نمی‌شود/);
+  assert.doesNotMatch(fa, /شرایط قبلی/);
   assert.match(fa, /۱۲ ماه پس از خرید/);
 });
