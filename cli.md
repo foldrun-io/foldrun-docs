@@ -828,6 +828,7 @@ sign-in and settings, and your computer gets it with its daily update. Where
 and `KODER_TOKEN` and `KODER_URL` are still read when `{{env}}_TOKEN` and
 `{{env}}_URL` are not set.
 -->
+
 `foldrun code` has its own page: [foldrun code: the coding agent](code).
 What used to be here is there:
 
