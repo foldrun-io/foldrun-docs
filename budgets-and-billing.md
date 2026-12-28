@@ -288,12 +288,17 @@ for with topped-up money, never with welcome credits or a plan's own credits.
 |---|---|---|
 | **Used** | first | when the plan's credits cannot pay |
 | **Claude costs** | Anthropic's list price, divided by your plan's number | the standard price |
-| **Everything else costs** | the standard price | the standard price |
+| **Everything else costs** | the standard price times your plan's rate | the standard price |
 | **Weekly limit** | yes | no |
 | **They end** | with the 30 days | 12 months after you buy them |
 
-For example, on a plan that divides by 15, a Claude call with a list price of
-150 credits costs 10 plan credits.
+For example, on a plan that divides by 10, a Claude call with a list price of
+150 credits costs 15 plan credits. With a rate of 1.8 for everything else, a
+web search with a standard price of 1 credit costs 1.8 plan credits. The Rates
+tab in Usage shows both prices of everything, for your plan and for top-ups.
+
+A bigger plan gives more credits for each dollar. What a call costs in credits
+is the same on every plan.
 
 - **The weekly limit** is the most plan credits one week may use. A week is
   seven days, counted from the day your 30 days began. A renewal starts a

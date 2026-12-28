@@ -65,9 +65,10 @@ calls, cloud runs, agents, flows, eval judges, the dashboard assistant and
 foldrun code. The key and the organization must allow the spending.
 <!-- brand: cloudagent
 A subscription's credits pay first, for every model. Claude then costs
-Anthropic's list price divided by your plan's number. Top-ups pay the standard
-price when a plan limit is reached. Only top-ups pay for fast mode, batches,
-a Claude model named as a Bedrock model, and calls made for an end customer.
+Anthropic's list price divided by your plan's number, and everything else its
+standard price times your plan's rate. Top-ups pay the standard price when a
+plan limit is reached. Only top-ups pay for fast mode, batches, a Claude model
+named as a Bedrock model, and calls made for an end customer.
 -->
 See [usage and billing](budgets-and-billing.md#foldruns-models).
 
