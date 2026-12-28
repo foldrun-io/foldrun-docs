@@ -461,10 +461,11 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 ```json
 {
   "leftCredits": 2140,
-  "subscription": { "leftCredits": 1640, "ofCredits": 2500, "endsAt": "2027-01-20T10:00:00.000Z" },
+  "subscription": { "leftCredits": 1640, "ofCredits": 3750, "endsAt": "2027-01-20T10:00:00.000Z" },
   "topUp": { "leftCredits": 500, "nextEndsAt": "2027-12-24T09:00:00.000Z", "nextEndsCredits": 500 },
-  "week": { "leftCredits": 410, "ofCredits": 600, "resetsAt": "2026-12-27T10:00:00.000Z" },
-  "claudeDiscount": 15,
+  "week": { "leftCredits": 410, "ofCredits": 900, "resetsAt": "2026-12-27T10:00:00.000Z" },
+  "claudeDiscount": 10,
+  "otherRate": 1.8,
   "paidFrom": "subscription",
   "limitReached": null
 }
@@ -480,6 +481,7 @@ curl "$GATEWAY/v1/messages" -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-
 | `subscription` | <!-- brand: foldrun( -->`null`: an organization here pays as it goes<!-- brand: ) cloudagent: what is left of the plan's credits this period, and when they end; `null` without a plan --> |
 | `week` | <!-- brand: foldrun( -->`null`<!-- brand: ) cloudagent: what this week may still use of them, and when it resets --> |
 | `claudeDiscount` | <!-- brand: foldrun( -->`null`<!-- brand: ) cloudagent: what Anthropic's list price is divided by while the plan's credits pay for Claude --> |
+| `otherRate` | <!-- brand: foldrun( -->absent<!-- brand: ) cloudagent: what the standard price of everything else is multiplied by while the plan's credits pay for it; absent means 1 --> |
 
 Only a caller that sees the whole organization gets it.
 
