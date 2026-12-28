@@ -885,7 +885,8 @@ card top-up here — it does not buy a plan. Billing → Balance (and
 organization filled in, wherever foldrun.ir is selling.
 
 1. On foldrun.ir the customer types the organization's sign-in email (any
-   member's) or its organization id, and an amount in dollars ($5–$500).
+   member's) or its organization id, and an amount in dollars, inside
+   the same limits as in the dashboard (from $5).
    foldrun.ir shows the organization masked (`o•••r@a•••e.co · ac••`) and the
    price in Toman at today's rate.
 2. Confirming opens an order here with that Toman figure locked for 30
