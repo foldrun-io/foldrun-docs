@@ -311,11 +311,6 @@ For example, on a plan that divides by 15, a Claude call with a list price of
 - **Top-ups bought when they were sold without an end date never end.**
   `{{cli}} billing` lists what ends and when.
 
-**A subscription bought on the earlier terms** keeps them until it renews: a
-separate subscription credit that pays only for Claude on `/v1/messages`, and
-a smaller number of credits for the rest. The renewal moves it to the terms
-above. `{{cli}} billing` shows the day and what changes.
-
 Top-ups have no monthly limit unless you set one. A **monthly spending limit**
 runs with the plan period: set it in Billing → Plans or with `{{cli}} billing limit <usd>`. Clear it with
 `{{cli}} billing limit none` to spend up to your balance.
