@@ -1,6 +1,6 @@
 # یک مرورگر برای برنامه‌های هوش مصنوعی {#a-browser-for-ai-apps}
 
-`koder browser` به یک برنامه هوش مصنوعی روی کامپیوتر شما (Claude Code، Claude
+`cloudagent browser` به یک برنامه هوش مصنوعی روی کامپیوتر شما (Claude Code، Claude
 Desktop، Cursor، Codex) یک پنجره واقعی Google Chrome می‌دهد تا در آن کار کند.
 برنامه صفحه‌ها را باز می‌کند، می‌خواند، کلیک می‌کند، تایپ می‌کند، فرم‌ها را پر
 می‌کند، بین تب‌ها جابه‌جا می‌شود، فایل آپلود و دانلود می‌کند، و وقتی کاری به یک
@@ -21,26 +21,26 @@ Desktop، Cursor، Codex) یک پنجره واقعی Google Chrome می‌دهد
 
 با پس دادن کنترل، ایجنت صفحه را بررسی می‌کند و ادامه می‌دهد. دور انداختن نشست آن را می‌بندد. هیچ‌کدام ارسال قبلی را لغو نمی‌کند. سازمان نرخ عادی سندباکس پروژه را می‌پردازد. مهلت پیش‌فرض (`runner.browser_wait_sec`) از زمان درخواست اولیه یا گرفتن دستی کنترل ۵ دقیقه است و با تمدید تغییر نمی‌کند. [خط فرمان](cli#browser-control) و [API](api#browser-control) را ببینید.
 
-## در `koder`، روی همین کامپیوتر {#in-foldrun-code-on-this-computer}
+## در `cloudagent`، روی همین کامپیوتر {#in-foldrun-code-on-this-computer}
 
-یک session از `koder` که روی همین کامپیوتر کار می‌کند (`/where local`)، همین
+یک session از `cloudagent` که روی همین کامپیوتر کار می‌کند (`/where local`)، همین
 مرورگر را به عنوان یک ابزار به ایجنتش می‌دهد: `web` با `action: browse`، همان
 ابزار و همان آرگومان‌هایی که ابزار `web` یک ایجنت مستقرشده می‌پذیرد، که در همین
 پنجره اجرا می‌شود. هر صفحه‌ای را که باز می‌کند می‌بینید و می‌توانید وارد عمل شوید.
-این ابزار پس از اجرای `koder browser setup` در دسترس قرار می‌گیرد؛ برای هر
+این ابزار پس از اجرای `cloudagent browser setup` در دسترس قرار می‌گیرد؛ برای هر
 فراخوانی مانند هر ابزار دیگری از شما اجازه گرفته می‌شود. sessionای که در cloud
 است، مانند هر ایجنتی در یک اجرا در cloud مرور می‌کند.
 
 ### چه کسی پنجره را هدایت می‌کند {#who-is-driving-the-window}
 
 پنجره در گوشه پایین سمت راست یک نشان کوچک دارد که می‌گوید چه کسی آن را هدایت
-می‌کند و چه کاری انجام می‌دهد: `koder · code-1a2b3c4d5e6f7a8b — step 2 of 3:
+می‌کند و چه کاری انجام می‌دهد: `cloudagent · code-1a2b3c4d5e6f7a8b — step 2 of 3:
 click @e13`
 در حین اجرای یک فراخوانی، و سپس `done — waiting for the next step` (یا
-`stopped at step 2 — waiting`). یک session از `koder` خودش را با شناسه‌اش معرفی
+`stopped at step 2 — waiting`). یک session از `cloudagent` خودش را با شناسه‌اش معرفی
 می‌کند، همانی که `/sessions` نشان می‌دهد؛ یک برنامه هوش مصنوعی از طریق
-`koder browser mcp` با نام برنامه‌ای که خودش می‌دهد
-(`claude-code · koder browser`)، وگرنه به صورت `an AI
+`cloudagent browser mcp` با نام برنامه‌ای که خودش می‌دهد
+(`claude-code · cloudagent browser`)، وگرنه به صورت `an AI
 app`.
 
 این نشان داخل صفحه رسم می‌شود، پس سایت می‌تواند آن را بخواند، پنهان کند یا تقلید
@@ -100,24 +100,24 @@ screenshot، یک pdf) و پیش از خوانده شدن نتیجه برداش�
 ## راه‌اندازی {#set-it-up}
 
 به Google Chrome و CLI پلتفرم CloudAgent نیاز دارید، در حالی که وارد شده باشید
-(`koder login`).
+(`cloudagent login`).
 
 ```sh
-koder browser setup
-claude mcp add --scope user koder-browser -- koder browser mcp
+cloudagent browser setup
+claude mcp add --scope user cloudagent-browser -- cloudagent browser mcp
 ```
 
 `setup` وجود Chrome را بررسی می‌کند، برنامه مرورگر را دریافت می‌کند و Playwright
 را یک بار، با نسخه‌ای که برنامه نام می‌برد نصب می‌کند (بدون دانلود مرورگر: از
 Chrome خود شما استفاده می‌شود). برای برنامه‌ای دیگر، همان دستور را
-(`koder browser mcp`) به عنوان یک سرور MCP محلی (stdio) به آن بدهید.
+(`cloudagent browser mcp`) به عنوان یک سرور MCP محلی (stdio) به آن بدهید.
 
 ## جست‌وجو، خواندن و مرور در یک برنامه هوش مصنوعی {#search-read-and-browse-in-an-ai-app}
 
 یک سرور هر سه را با همان نام‌هایی که `/v1/messages` دارد به برنامه می‌دهد:
 
 ```sh
-claude mcp add --scope user web -- koder mcp --web
+claude mcp add --scope user web -- cloudagent mcp --web
 ```
 
 | ابزار | کار | محل اجرا |
@@ -148,10 +148,10 @@ claude mcp add --scope user web -- koder mcp --web
 تغییر آن:
 
 ```sh
-koder browser first chrome   # یا window، cloud، ask
+cloudagent browser first chrome   # یا window، cloud، ask
 ```
 
-`koder browser first` به‌تنهایی انتخاب فعلی را نشان می‌دهد و `ask` آن را پاک می‌کند. می‌توانید
+`cloudagent browser first` به‌تنهایی انتخاب فعلی را نشان می‌دهد و `ask` آن را پاک می‌کند. می‌توانید
 به خود برنامه هم بگویید («از این به بعد از پنجره جداگانه استفاده کن»): آن را با `web_browse` و
 `remember` ذخیره می‌کند. مرورگری که برای یک کار نام می‌برید همیشه مقدم است. اگر مرورگر
 انتخابی کار نکند، برنامه می‌گوید و سراغ بعدی می‌رود، و پیش از ابر از شما می‌پرسد. اجرایی که
@@ -169,17 +169,17 @@ koder browser first chrome   # یا window، cloud، ask
 یک بار وارد سایت‌هایی شوید که می‌خواهید برنامه از آن‌ها استفاده کند:
 
 ```sh
-koder browser open https://mail.example.com
+cloudagent browser open https://mail.example.com
 ```
 
 ورودها در آن نمایه، در طول sessionها و راه‌اندازی‌های دوباره باقی می‌مانند.
-`koder browser reset` نمایه را حذف می‌کند و شما را از همه چیز خارج می‌کند
+`cloudagent browser reset` نمایه را حذف می‌کند و شما را از همه چیز خارج می‌کند
 (اول می‌پرسد).
 
 ## یک پنجره {#one-window}
 
 روی کامپیوتر شما فقط یک پنجره CloudAgent وجود دارد، هر کسی که آن را هدایت کند: هر
-فراخوانی از هر session (Claude Desktop، Claude Code، `koder`) از همان Chrome که از
+فراخوانی از هر session (Claude Desktop، Claude Code، `cloudagent`) از همان Chrome که از
 قبل باز است دوباره استفاده می‌کند (یک صفحه جداگانه، یک تب در آن است)، هرگز یک Chrome
 دوم. فراخوانی‌ها به نوبت از پنجره استفاده می‌کنند: یکی منتظر می‌ماند تا دیگری اجرا
 شود. Chromeای که از فراخوانی قطع‌شده‌ای روی نمایه باقی مانده، یا Chromeای که یک
@@ -187,15 +187,15 @@ koder browser open https://mail.example.com
 Chromeای که crash کرده یا بسته شده دوباره راه‌اندازی می‌شود.
 
 پنجره هرگز بدون پرسیدن بسته نمی‌شود (مالک، ۴ دسامبر ۲۰۲۶). وقتی از یک session در
-`koder` خارج می‌شوید و هیچ session دیگری از پنجره استفاده نمی‌کند، koder می‌پرسد
+`cloudagent` خارج می‌شوید و هیچ session دیگری از پنجره استفاده نمی‌کند، cloudagent می‌پرسد
 که آیا آن را هم ببندد (پیش‌فرض «نه» است)؛ در غیر این صورت باز می‌ماند و
-`koder browser close` آن را می‌بندد. ورودها برای دفعه بعد در نمایه می‌مانند.
+`cloudagent browser close` آن را می‌بندد. ورودها برای دفعه بعد در نمایه می‌مانند.
 
 پنجره به طور پیش‌فرض **نمایش داده می‌شود**، تا بتوانید ببینید ایجنت چه می‌کند.
-`koder browser window hidden` آن را به جای این به صورت headless اجرا می‌کند
+`cloudagent browser window hidden` آن را به جای این به صورت headless اجرا می‌کند
 (`shown` آن را برمی‌گرداند)؛ این انتخاب برای شما نگه داشته می‌شود.
 
-در `koder`، تنها ابزار `web` ایجنت یا روی همین کامپیوتر (در همین پنجره) اجرا
+در `cloudagent`، تنها ابزار `web` ایجنت یا روی همین کامپیوتر (در همین پنجره) اجرا
 می‌شود یا در cloud پلتفرم CloudAgent، و در هر فراخوانی می‌گوید کدام
 (`where: here|cloud`). صفحه‌ای روی همین کامپیوتر (`localhost`، `127.0.0.1`) همیشه
 اینجا باز می‌شود: cloud به آن دسترسی ندارد.
@@ -226,7 +226,7 @@ Chromeای که crash کرده یا بسته شده دوباره راه‌اند
 | `browser_screenshot` | تصویری از آنچه در دید است، کل صفحه (`full_page`) یا یک عنصر؛ تصویری که برای ارسال بیش از حد بزرگ باشد (یک صفحه بسیار طولانی) با ذکر جایگزین رد می‌شود |
 | `browser_wait_for_person` | صفحه را به شما می‌سپارد؛ وقتی نشانی تغییر کند، یا شرط داده‌شده (`until_url_contains`، `until_gone`، `until_visible`) برقرار شود، برمی‌گردد |
 | `browser_close` | پنجره را می‌بندد؛ ورودها باقی می‌مانند |
-| `web` | همان ابزار `web` خود cloud، با `action: browse`، با همه گزینه‌هایی که این کامپیوتر می‌تواند اجرا کند (`mode`، `actions`، `device`، `block`، `capture`، `har`…): همان ابزاری که یک ایجنت مستقرشده و `koder` با آن مرور می‌کنند. آنچه به cloud نیاز دارد با نام رد می‌شود ([جدول](#in-foldrun-code-on-this-computer)). پس از آنکه `koder browser setup` آن را دریافت کرد در دسترس است |
+| `web` | همان ابزار `web` خود cloud، با `action: browse`، با همه گزینه‌هایی که این کامپیوتر می‌تواند اجرا کند (`mode`، `actions`، `device`، `block`، `capture`، `har`…): همان ابزاری که یک ایجنت مستقرشده و `cloudagent` با آن مرور می‌کنند. آنچه به cloud نیاز دارد با نام رد می‌شود ([جدول](#in-foldrun-code-on-this-computer)). پس از آنکه `cloudagent browser setup` آن را دریافت کرد در دسترس است |
 
 خواندن یک صفحه به صورت متن برای برنامه بسیار کم‌هزینه‌تر از یک screenshot است که
 یک تصویر است؛ به برنامه گفته شده فقط وقتی چیدمان مهم است screenshot بگیرد.
@@ -248,10 +248,10 @@ Chromeای که crash کرده یا بسته شده دوباره راه‌اند
 
 | | |
 |---|---|
-| `koder browser setup` | Chrome را بررسی می‌کند، برنامه مرورگر را دریافت می‌کند، Playwright را نصب می‌کند |
-| `koder browser open [url]` | پنجره را خودتان باز می‌کنید تا وارد سایت‌ها شوید |
-| `koder browser close` | پنجره را می‌بندد |
-| `koder browser reset` | نمایه را حذف می‌کند (می‌پرسد؛ `--yes`) |
-| `koder browser first [chrome\|window\|cloud\|ask]` | مرورگری را که برنامه اول استفاده می‌کند نشان می‌دهد یا انتخاب می‌کند |
-| `koder browser doctor` | چه چیزی نصب است، نمایه کجاست، آیا پنجره باز است |
-| `koder browser mcp` | سرور MCP که یک برنامه اجرا می‌کند |
+| `cloudagent browser setup` | Chrome را بررسی می‌کند، برنامه مرورگر را دریافت می‌کند، Playwright را نصب می‌کند |
+| `cloudagent browser open [url]` | پنجره را خودتان باز می‌کنید تا وارد سایت‌ها شوید |
+| `cloudagent browser close` | پنجره را می‌بندد |
+| `cloudagent browser reset` | نمایه را حذف می‌کند (می‌پرسد؛ `--yes`) |
+| `cloudagent browser first [chrome\|window\|cloud\|ask]` | مرورگری را که برنامه اول استفاده می‌کند نشان می‌دهد یا انتخاب می‌کند |
+| `cloudagent browser doctor` | چه چیزی نصب است، نمایه کجاست، آیا پنجره باز است |
+| `cloudagent browser mcp` | سرور MCP که یک برنامه اجرا می‌کند |

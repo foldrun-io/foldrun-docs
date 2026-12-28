@@ -117,18 +117,18 @@ Whisper large-v3-turbo.
 ## از CLI {#from-the-cli}
 
 ```sh
-koder text scan.jpg                        # a file on this machine: its text, printed
-koder text voice-note.ogg --lang fa        # Persian speech
-koder storage text inbox/letter.pdf --to sales     # a stored file: writes inbox/letter.pdf.txt
+cloudagent text scan.jpg                        # a file on this machine: its text, printed
+cloudagent text voice-note.ogg --lang fa        # Persian speech
+cloudagent storage text inbox/letter.pdf --to sales     # a stored file: writes inbox/letter.pdf.txt
 ```
 
 `--lang fa|en|auto`، `--ocr auto|always|never` و `--engine docling` روی هر دو کار
 می‌کنند؛ `storage text --no-write` متن را بدون نوشتن `.txt` چاپ می‌کند. هر دو برای
 یک ضبط طولانی صبر می‌کنند تا کار تمام شود ([cli](cli.md)).
 
-در `koder`، فایلی که در یک پیام نام برده شود (`@scan.pdf`، یا فایلی که روی ترمینال
+در `cloudagent`، فایلی که در یک پیام نام برده شود (`@scan.pdf`، یا فایلی که روی ترمینال
 رها شود) به همین شکل خوانده می‌شود و متنش به ایجنت داده می‌شود، یا به خود شما، بدون
-فراخوانی مدل ([koder](koder.md#files-in-a-message)).
+فراخوانی مدل ([cloudagent](koder.md#files-in-a-message)).
 
 ## برای یک ایجنت {#for-an-agent}
 

@@ -10,10 +10,10 @@ curl -fsSL https://cloudagent.ir/install.sh | sh
 export ANTHROPIC_API_KEY=sk-ant-...     # an API key from console.anthropic.com
 # or: export CLAUDE_CODE_OAUTH_TOKEN=...  from `claude setup-token` (see the CLI reference)
 
-koder init my-organization
+cloudagent init my-organization
 cd my-organization
-koder check                              # free: no model is called
-koder run publish --task "write about rain"
+cloudagent check                              # free: no model is called
+cloudagent run publish --task "write about rain"
 ```
 
 `init` یک **پوشه سازمان** با یک پروژه در آن می‌سازد، و آن
@@ -43,7 +43,7 @@ my-organization/
 
 این همان ساختاری است که پلتفرم نگه می‌دارد، پس پوشه‌ای که ویرایش می‌کنید همان پوشه‌ای است که
 اجرا می‌شود. `--project <name>` نام نخستین پروژه را تعیین می‌کند (پیش‌فرض `main`) و
-`koder new <name>` پروژه دیگری اضافه می‌کند. `koder init --flat` به‌جای آن ساختار قدیمی‌تر
+`cloudagent new <name>` پروژه دیگری اضافه می‌کند. `cloudagent init --flat` به‌جای آن ساختار قدیمی‌تر
 تک‌پوشه‌ای را می‌سازد، و همه دستورها همچنان آن را می‌خوانند.
 
 `CLAUDE.md` تنها فایلی است که CloudAgent هرگز نمی‌خواند. آن‌جاست تا Claude Code و
@@ -89,12 +89,12 @@ tools:
 ## اجرا در جایی غیر از لپ‌تاپ شما {#running-it-somewhere-that-is-not-your-laptop}
 
 ```sh
-koder login                              # approve it in the browser, once
-koder deploy                             # pushes this project
-koder invoke publish --to main --wait    # runs it there (main: the project init made — the name deploy printed)
+cloudagent login                              # approve it in the browser, once
+cloudagent deploy                             # pushes this project
+cloudagent invoke publish --to main --wait    # runs it there (main: the project init made — the name deploy printed)
 ```
 
-`koder login` شما را وارد پلتفرم میزبانی‌شده می‌کند و `koder login --url
+`cloudagent login` شما را وارد پلتفرم میزبانی‌شده می‌کند و `cloudagent login --url
 https://your-server` وارد سرور خودتان. در CI به‌جای آن `KODER_URL` و
 `KODER_TOKEN` (از صفحه کلیدهای API) را تنظیم کنید؛ [استقرار](/deploying/) را ببینید.
 
@@ -110,7 +110,7 @@ https://your-server` وارد سرور خودتان. در CI به‌جای آن 
 ## سکرت‌ها {#secrets}
 
 ```sh
-koder secrets set STRIPE_KEY            # prompted, never echoed, never in a file
+cloudagent secrets set STRIPE_KEY            # prompted, never echoed, never in a file
 ```
 
 ایجنت‌ها نام آن‌ها را در `secrets:` می‌آورند و مقدار را هنگام اجرا دریافت می‌کنند. سکرت‌ها هرگز
@@ -143,8 +143,8 @@ MCP)، سپس آن را یک بار اجرا کنید و کار هر ایجنت 
 CLI ساخته شده)، پس به هر روشی که کار را انجام داده باشید خودبه‌خود تیک می‌خورد؛ چیزی برای
 علامت زدن نیست. تا وقتی سازمانی کلید مدل نداشته باشد، هر صفحه داشبورد
 نواری با همین پیام نشان می‌دهد، با لینکی به Settings → Models
-(`koder organization model set anthropic --key …`، یا روی پلتفرم خود CloudAgent
-`koder organization model use foldrun --provider anthropic` برای اجرا روی مدل‌های
+(`cloudagent organization model set anthropic --key …`، یا روی پلتفرم خود CloudAgent
+`cloudagent organization model use foldrun --provider anthropic` برای اجرا روی مدل‌های
 CloudAgent، که هزینه‌شان به‌صورت اعتبار محاسبه می‌شود). منوی **…** هر مورد آن مورد را برای شما پنهان می‌کند؛
 منوی کارت کل کارت را پنهان می‌کند، و خط پایین صفحه آن را
 برمی‌گرداند. وقتی همه موارد انجام شوند، کارت خودبه‌خود ناپدید می‌شود.
@@ -157,8 +157,8 @@ CloudAgent، که هزینه‌شان به‌صورت اعتبار محاسبه 
 جایی که انجام می‌شود. یک مورد، یا کل کارت، را برای خودتان پنهان کنید.
 
 ```sh
-koder onboarding                         # the same checklist, in the terminal
-koder onboarding --to main               # and that project's checklist
+cloudagent onboarding                         # the same checklist, in the terminal
+cloudagent onboarding --to main               # and that project's checklist
 ```
 
 API آن `GET /v1/me/onboarding` است (`?project=` برای چک‌لیست)؛

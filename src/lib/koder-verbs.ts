@@ -1,6 +1,6 @@
-// Every verb `koder <verb>` takes: a copy of PLATFORM_VERBS in foldrun-cli
+// Every verb `cloudagent <verb>` takes: a copy of PLATFORM_VERBS in foldrun-cli
 // src/koder-args.mjs (cli #568, 4 Dec 2026), so CloudAgent's docs print a
-// `koder` command only where koder has it (brand.ts). tests/brand.test.mjs
+// `cloudagent` command only where it exists (brand.ts). tests/brand.test.mjs
 // compares the two when foldrun-cli is checked out beside this repo.
 
 export const KODER_VERBS: ReadonlySet<string> = new Set([

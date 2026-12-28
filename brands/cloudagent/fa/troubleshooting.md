@@ -74,7 +74,7 @@ checkoutای که یک ابزار ساخته) و رد شده است. پیام، 
 
 push پذیرفته شده و وقتی اجراها تمام شوند اعمال می‌شود. اجرایی که پشت یک
 دروازه تأیید منتظر مانده هم سازمان می‌شود. درباره آن دروازه تصمیم بگیرید، یا
-صبر کنید؛ اگر واقعاً می‌خواهید، `koder deploy --force` روی فلوی در حال اجرا
+صبر کنید؛ اگر واقعاً می‌خواهید، `cloudagent deploy --force` روی فلوی در حال اجرا
 اعمال می‌شود.
 
 ## پیام «missing `type:`: OKF requires a non-empty type on every concept» {#missing-type--okf-requires-a-non-empty-type-on-every-concept}

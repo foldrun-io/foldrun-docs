@@ -9,9 +9,9 @@
 پلتفرم است: تنظیم `models.byok` (`FOLDRUN_BYOK=1`). در پلتفرم میزبانی‌شده CloudAgent
 این تنظیم خاموش است: هر فراخوانی مدل از طریق
 [مدل‌های CloudAgent](#foldruns-models) انجام می‌شود و با اعتبار اندازه‌گیری و محاسبه می‌شود. جایی که
-خاموش است، **تنظیمات ← مدل‌ها** فرم کلید را نشان نمی‌دهد، `koder organization model set`
+خاموش است، **تنظیمات ← مدل‌ها** فرم کلید را نشان نمی‌دهد، `cloudagent organization model set`
 و `use own` رد می‌شوند (`403`)، کلیدی که پیش‌تر ذخیره شده هرگز خوانده نمی‌شود (با
-`koder organization model remove` آن را حذف کنید)، و هر استقرار، ذخیره یا فایل AGENTS.md سازمان
+`cloudagent organization model remove` آن را حذف کنید)، و هر استقرار، ذخیره یا فایل AGENTS.md سازمان
 که یک `provider:` را نام ببرد با
 [`config/own-model-key`](checks.md#config-own-model-key) رد می‌شود. نصب خودمیزبان
 با این تنظیم خاموش، روی اعتبارنامه خود همان نصب اجرا می‌شود
@@ -19,7 +19,7 @@
 یک ادمین پلتفرم آن‌ها را روشن کرده است، چگونه کار می‌کنند.
 
 ساده‌ترین راه برای آوردن کلید: **تنظیمات ← مدل‌ها**، یا
-`koder organization model set <provider> --key <api key>`، یا
+`cloudagent organization model set <provider> --key <api key>`، یا
 `PUT /v1/organization/model`. یک نام از جدول زیر انتخاب کنید (یا `custom`
 همراه با یک base URL و یک قالب)، یک **کلید API** وارد کنید، و هر ایجنت در
 هر پروژه روی آن اجرا می‌شود. به بلوک `provider:` نیازی نیست؛ بلوکی که در
@@ -55,12 +55,12 @@ Alibaba Qwen، MiniMax یا Xiaomi MiMo، هر بار یکی
 ([بودجه‌ها و صورت‌حساب](budgets-and-billing.md#foldruns-models)).
 
 - **انتخاب آن:** **تنظیمات ← مدل‌ها** ← *CloudAgent's models*، ارائه‌دهنده را
-  انتخاب کنید و *Use* را بزنید. یا `koder organization model use foldrun --provider openai`،
+  انتخاب کنید و *Use* را بزنید. یا `cloudagent organization model use foldrun --provider openai`،
   یا `PUT /v1/organization/model` با `{ "source": "foldrun", "supply": "openai" }`.
-  انتخاب با یک ادمین است، مانند کلید. `koder organization model use own` (یا
+  انتخاب با یک ادمین است، مانند کلید. `cloudagent organization model use own` (یا
   همان صفحه) به حالت قبل برمی‌گردد: کلیدی که ذخیره کرده‌اید تا وقتی روی
   مدل‌های CloudAgent هستید نگه داشته می‌شود، پس بازگشت فقط یک فرمان است.
-  `--if-version <n>` (همان `choiceVersion` که `koder organization model --json`
+  `--if-version <n>` (همان `choiceVersion` که `cloudagent organization model --json`
   نشان می‌دهد؛ در درخواست PUT، `ifVersion`) باعث می‌شود اگر کسی پس از خواندن شما
   انتخاب را تغییر داده باشد، هر دو رد شوند (409)، همان‌طور که صفحه تنظیمات عمل می‌کند.
 - **ترتیبی** که مدل یک ایجنت در آن پیدا می‌شود، جز در یک پله، تغییری نکرده است: ابتدا
@@ -68,7 +68,7 @@ Alibaba Qwen، MiniMax یا Xiaomi MiMo، هر بار یکی
   سپس مدل‌های CloudAgent، اگر انتخاب شده باشند؛ سپس کلید اختصاصی سازمان.
 - **اینکه هر خانواده کدام مدل را اجرا می‌کند**، در آنجا نقشه پلتفرم برای آن
   ارائه‌دهنده است (`haiku` کوچک‌ترین، `sonnet` میانی، `opus` و `fable`
-  بزرگ‌ترین مدل آن)، که در همان صفحه و با `koder organization model prices` نشان داده می‌شود. در
+  بزرگ‌ترین مدل آن)، که در همان صفحه و با `cloudagent organization model prices` نشان داده می‌شود. در
   Anthropic هر خانواده همان مدل معمول Claude است. شناسه کامل یک مدل فقط وقتی اجرا می‌شود که در تعرفه‌ها آمده
   باشد؛ هر چیزی که در فهرست نباشد، پیش از انجام فراخوانی رد می‌شود.
 - **`effort:` شما در هر ارائه‌دهنده.** محیط اجرای ایجنت با
@@ -123,7 +123,7 @@ Alibaba Qwen، MiniMax یا Xiaomi MiMo، هر بار یکی
 **مستند است، نه اثبات‌شده**: نشانی، قالب ارتباط
 و شکل هدر از مستندات خود ارائه‌دهنده خوانده شده و
 هیچ‌کس در اینجا ندیده است که یک ایجنت اجرایی را روی آن کامل کند. پیش از اینکه یک فلو به یکی از آن‌ها وابسته شود،
-`koder probe <model>` را اجرا کنید.
+`cloudagent probe <model>` را اجرا کنید.
 
 امروز این تعداد **۳ از ۲۹** است: فقط `anthropic`، `openrouter` و `openai`
 تا کنون یک ایجنت را از این محیط اجرا اجرا کرده‌اند. این شمارش‌ها و هر علامت `verified`
@@ -195,7 +195,7 @@ interpreter) همچنان کنار گذاشته می‌شوند (ابزارها 
 گفتگو را با خود می‌برد، همان‌طور که در همه جای دیگر. نگاشت در برابر شکل‌های
 SDK خود OpenAI (`openai@6`، `resources/responses`) انجام شد و در
 ۷ سپتامبر ۲۰۲۶ از طریق مسیر Responses در OpenRouter به‌طور زنده اجرا شد (`base_url:
-https://openrouter.ai/api/v1`، `format: responses`): `koder probe
+https://openrouter.ai/api/v1`، `format: responses`): `cloudagent probe
 openai/gpt-4o-mini` یک حلقه ابزار استریم‌شده را بست: فراخوانی ابزار انجام شد، نتیجه
 خوانده شد، سه درخواست، ۰٫۰۰۵۷ دلار. سپس در همان روز در برابر endpoint خود OpenAI
 (`name: openai`، `format: responses`، بدون `base_url`):
@@ -310,12 +310,12 @@ CloudAgent گفتار را رونویسی می‌کند و متن روی صفح�
 چه به یک دنباله توقف رسیده باشد، `stop` می‌گوید، پس در خود OpenAI یک دنباله توقف به صورت
 `end_turn` خوانده می‌شود.
 
-`koder probe` دلیل توقفی را که مدل با آن تمام کرده چاپ می‌کند. یک probe سالم
+`cloudagent probe` دلیل توقفی را که مدل با آن تمام کرده چاپ می‌کند. یک probe سالم
 `end_turn` می‌گوید؛ `max_tokens`، `refusal` یا `model_context_window_exceeded`
 در آنجا خطایی را نام می‌برد که یک اجرا هم به همان شکل به آن برمی‌خورد.
 ## تأییدشده در ۲ سپتامبر ۲۰۲۶ {#verified-2026-09-02}
 
-خود مترجم از ابتدا تا انتها با `koder probe` در برابر
+خود مترجم از ابتدا تا انتها با `cloudagent probe` در برابر
 مسیر Chat Completions در OpenRouter اجرا شد (`format: openai`،
 `base_url: https://openrouter.ai/api/v1`)، تنها endpoint به شکل OpenAI که
 برای آن کلید داریم. یک حلقه ابزار، به صورت استریم، روی این مدل‌ها بسته شد:
@@ -344,7 +344,7 @@ CloudAgent گفتار را رونویسی می‌کند و متن روی صفح�
 کمتر از یک اجرای معمولی هزینه دارد. بلوک‌هایی که endpoint و کلید مشترک دارند
 یک بار بررسی می‌شوند، چون یک اعتبارنامه هستند.
 
-این `koder probe` نیست. آن یکی می‌پرسد آیا یک مدل می‌تواند یک ایجنت را هدایت کند،
+این `cloudagent probe` نیست. آن یکی می‌پرسد آیا یک مدل می‌تواند یک ایجنت را هدایت کند،
 که سؤالی درباره یک مدل است و یک بار پرسیده می‌شود. این یکی می‌پرسد آیا یک
 endpoint هنوز کلید شما را می‌پذیرد، که سؤالی درباره یک اعتبارنامه است و
 باید بارها و بارها پرسیده شود؛ پس باید ارزان باشد.
@@ -362,7 +362,7 @@ endpoint هنوز کلید شما را می‌پذیرد، که سؤالی در�
 امروز هم از کار افتاده، خبر تازه‌ای نیست، و هشداری که هر صبح می‌رسد، هشداری است
 که مردم فیلترش می‌کنند. `GET /v1/organization/providers` آخرین بررسی و
 آنچه بررسی خواهد شد را نشان می‌دهد؛ `POST` یک بررسی را فوراً انجام می‌دهد، برای دقیقه پس از جایگزین کردن
-یک کلید. در ترمینال، `koder organization providers` همان جدول را چاپ می‌کند
+یک کلید. در ترمینال، `cloudagent organization providers` همان جدول را چاپ می‌کند
 (✓، ✗ همراه با نتیجه، یا · برای هرگز بررسی‌نشده) و `--check` یک بررسی را فوراً انجام می‌دهد؛
 کلید از کار افتاده کد خروج غیرصفر می‌دهد، پس یک اسکریپت استقرار می‌تواند از ادامه کار خودداری کند.
 در داشبورد، **تنظیمات ← اسرار و اتصال‌ها ← بررسی ارائه‌دهنده** همین بررسی را برای هر
@@ -387,7 +387,7 @@ API Error: 402 This request would exceed your available credits
 `anthropic-ratelimit-unified-*` و `retry-after` را از همان یک
 پاسخ نگه می‌دارد و یک خط در ردِ ایجنت و روی خط
 شکست آن می‌نویسد؛ همان خطی که سابقه اجرا نشان می‌دهد، تیترهای میزهای کار نقل می‌کنند و
-`koder report` می‌خواند:
+`cloudagent report` می‌خواند:
 
 ```
 the subscription refused this burst — the 5-hour window is 35% used but

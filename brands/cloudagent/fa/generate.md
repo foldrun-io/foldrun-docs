@@ -3,11 +3,11 @@
 در بخش فضای ذخیره‌سازی، فایل را باز کنید، «ساخت فایل» را بزنید و قالب خروجی را انتخاب کنید. پس از تأیید قیمت، فایل جدید در ریشهٔ فضای ذخیره‌سازی پروژه قرار می‌گیرد. فایل دارای برچسب محرمانه را نمی‌توان منبع قرار داد.
 
 ```sh
-koder generate pdf brief.md --to studio --dry-run
-koder generate pdf brief.md --as report.pdf --to studio
-koder generate xlsx figures.json --template default --to studio
-koder generate zip brief.md figures.json --to studio
-koder generate png --from charts/chart.svg --as chart.png --to studio
+cloudagent generate pdf brief.md --to studio --dry-run
+cloudagent generate pdf brief.md --as report.pdf --to studio
+cloudagent generate xlsx figures.json --template default --to studio
+cloudagent generate zip brief.md figures.json --to studio
+cloudagent generate png --from charts/chart.svg --as chart.png --to studio
 ```
 
 ## ورودی‌ها {#inputs}
@@ -69,8 +69,8 @@ koder generate png --from charts/chart.svg --as chart.png --to studio
 با `--here` فایل بدون پروژه ساخته و کنار فایل منبع ذخیره می‌شود. هزینه از اعتبار شما کم می‌شود.
 
 ```sh
-koder generate pptx deck.json --here --template editorial
-koder generate png poster.html#front --here --as poster.png
+cloudagent generate pptx deck.json --here --template editorial
+cloudagent generate png poster.html#front --here --as poster.png
 ```
 
 این فرمان فقط در همان پوشه می‌خواند و ذخیره می‌کند. تصویرها و قلم‌هایی که در همان پوشه‌اند همراه فایل فرستاده می‌شوند. فایل موجود عوض نمی‌شود، مگر با `--replace`. با `--dry-run` قیمت را ببینید.

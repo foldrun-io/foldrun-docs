@@ -17,7 +17,7 @@
 یا در ترمینال:
 
 ```bash
-koder support open "Runs stop at step two" --category agents --severity high \
+cloudagent support open "Runs stop at step two" --category agents --severity high \
   --message "Since this morning every run of daily stops at step two" --file ./log.txt
 ```
 
@@ -26,7 +26,7 @@ koder support open "Runs stop at step two" --category agents --severity high \
 
 ## چه کسی آن را می‌خواند {#who-reads-it}
 
-مالک یا مدیر کل سازمان، در داشبورد یا با `koder login` خودش، همهٔ درخواست‌های آن را
+مالک یا مدیر کل سازمان، در داشبورد یا با `cloudagent login` خودش، همهٔ درخواست‌های آن را
 می‌خواند. دیگران درخواست‌هایی را می‌خوانند که خودشان ثبت کرده‌اند. کلید API که دستی ساخته
 شده باشد، با هر نقشی، فقط درخواست‌هایی را می‌خواند که خودش ثبت کرده است؛ آن مالک‌ها و
 مدیرها هم آن‌ها را می‌خوانند.
@@ -46,4 +46,4 @@ koder support open "Runs stop at step two" --category agents --severity high \
 بخواهید می‌توانید آن را با پیام یا بدون پیام دوباره باز کنید.
 
 همین کار از API: [`/v1/support-cases`](api). در خط فرمان:
-[`koder support`](cli).
+[`cloudagent support`](cli).

@@ -64,9 +64,9 @@ POST /v1/projects/<ws>/shares   { "path": "storage/cover.jpg", "ttlDays": 7 }
 ترمینال:
 
 ```
-koder storage share cover.jpg --to <ws>          # 7 days; --ttl 30, or --forever
-koder storage shares --to <ws>                   # live links; --all shows expired and revoked
-koder storage unshare <token|id> --to <ws>
+cloudagent storage share cover.jpg --to <ws>          # 7 days; --ttl 30, or --forever
+cloudagent storage shares --to <ws>                   # live links; --all shows expired and revoked
+cloudagent storage unshare <token|id> --to <ws>
 ```
 
 - لینک‌ها پس از **۷ روز** منقضی می‌شوند، مگر اینکه چیز دیگری بگویید؛ `null` هرگز منقضی نمی‌شود.
@@ -150,11 +150,11 @@ files: debug.txt — it holds the secret CRM_TOKEN. It is kept as written, but n
 از همین‌جا می‌توانید هر فایلی، از هر نوعی، را در هر پروژه‌ای بارگذاری کنید. از
 **Upload** در نوار ابزار استفاده کنید و پروژه را انتخاب کنید، از دکمه **Upload** در
 بخش یک پروژه استفاده کنید، یا فایل‌ها را روی آن بخش رها کنید. از ترمینال،
-`koder storage put` همین کار را انجام می‌دهد و پوشه‌ها را به‌طور کامل می‌پذیرد:
+`cloudagent storage put` همین کار را انجام می‌دهد و پوشه‌ها را به‌طور کامل می‌پذیرد:
 
 ```sh
-koder storage put report.pdf photos/ --into inspections/ --to blog-desk
-koder storage put draft.md --as drafts/today.md --to blog-desk
+cloudagent storage put report.pdf photos/ --into inspections/ --to blog-desk
+cloudagent storage put draft.md --as drafts/today.md --to blog-desk
 ```
 
 ## پیش‌نمایش‌ها {#previews}

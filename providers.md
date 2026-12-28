@@ -62,7 +62,7 @@ there is refused with `model_unavailable` when no route can serve it.
 
 Every call is paid from the organization's credits, wherever it runs: direct
 calls, cloud runs, agents, flows, eval judges, the dashboard assistant and
-koder. The key and the organization must allow the spending.
+foldrun code. The key and the organization must allow the spending.
 <!-- brand: cloudagent
 A subscription's credits pay first, for every model. Claude then costs
 Anthropic's list price divided by your plan's number. Top-ups pay the standard
