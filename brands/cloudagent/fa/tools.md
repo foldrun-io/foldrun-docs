@@ -1106,7 +1106,7 @@ web:
 | Jina | `data[]` | `title, url, description, content, publishedTime` | title · url · snippet · date |
 | Firecrawl | `data.web[]` | `title, url, description` | title · url · snippet |
 | Perplexity | `results[]` | `title, url, snippet, date, last_updated` | title · url · snippet · date |
-| Linkup | `results[]` | `name, url, content, type` | title · url · snippet |
+| Linkup | `results[]` | `name, url, content, publishedAt, type` | title · url · snippet · date |
 | Serper | `organic[]` | `title, link, snippet, date, position` | title · url · snippet · date |
 | SerpApi | `organic_results[]` | `title, link, snippet, date, position` | title · url · snippet · date |
 | DataForSEO | `tasks[0].result[0].items[]` جایی که `type: organic` | `title, url, description, rank_group` | title · url · snippet |
@@ -1153,7 +1153,7 @@ web:
 | `plain` | مال ما | صفحه، فقط با یک درخواست ساده | ۱، یا تا ۲۰ با `urls=` | - |
 | `jina` | reader | markdown، text یا html تمیز | ۱ | **اختیاری**؛ بدون آن ۲۰ در دقیقه |
 | `firecrawl` | reader | markdown یا html محتوای اصلی، بدون بخش‌های تکراری | ۱ | `FIRECRAWL_API_KEY` |
-| `exa` | extract | متن، از cache خود Exa مگر اینکه گفته شود تازه دریافت کند؛ ابزار این را می‌گوید | تا ۱۰۰ | `EXA_API_KEY` |
+| `exa` | extract | متن، تازه دریافت می‌شود؛ اگر دریافت زنده ناموفق باشد، نسخهٔ cache خود Exa | تا ۱۰۰ | `EXA_API_KEY` |
 | `tavily` | extract | markdown یا text، خطاها کنار موفقیت‌ها فهرست می‌شوند | تا ۲۰ | `TAVILY_API_KEY` |
 | `parallel` | extract | markdown کامل صفحه؛ صفحه‌های JavaScript و PDFها را هم می‌خواند | تا ۲۰ | `PARALLEL_API_KEY` |
 | `zyte` | **unblocker** | صفحه رندرشده در یک مرورگر واقعی پشت یک pool پراکسی؛ پرداخت به ازای هر موفقیت | ۱ | `ZYTE_API_KEY_BASIC` |
@@ -1169,6 +1169,7 @@ web:
 می‌دارد: `printf 'KEY:' | base64` که به‌صورت `ZYTE_API_KEY_BASIC` ذخیره می‌شود.
 **Exa** به‌طور پیش‌فرض fetch را از index خودش پاسخ می‌دهد؛ از fetch انتظار می‌رود
 زنده باشد، پس ابزار صفحه را همان‌طور که الان هست درخواست می‌کند (`maxAgeHours: 0`).
+اگر دریافت زنده ناموفق باشد، Exa آخرین نسخهٔ cache خودش را، با هر قدمتی، برمی‌گرداند.
 
 آنچه هر کدام برمی‌گرداند و آنچه ابزار از آن می‌سازد:
 
@@ -1332,14 +1333,14 @@ web:
 | `vendor_session:` | browserbase | steel | hyperbrowser | browserless | brightdata | zenrows |
 |---|---|---|---|---|---|---|
 | `proxy: true` | `proxies` | `useProxy` | `useProxy` | `proxy=residential` | همیشه روشن | همیشه روشن |
-| `proxy.country` · `state` · `city` | ✓ ✓ ✓ | ✓ ✓ ✓ | ✓ ✓ ✓ | ✓ - ✓ | ✓ - - (نام کاربری) | ✓ - - |
+| `proxy.country` · `state` · `city` | ✓ ✓ ✓ | ✓ ✓ ✓ (کشور لازم است) | ✓ ✓ ✓ | ✓ - ✓ | ✓ - - (نام کاربری) | ✓ - - |
 | `proxy.own` | `external` | `proxyUrl` | `proxyServer` (Enterprise) | `externalProxyServer` (پولی) | - | - |
 | `captcha` | `solveCaptchas` (به‌طور پیش‌فرض روشن) | `solveCaptcha` | `solveCaptchas` | `solveCaptchas` | `Captcha.setAutoSolve` | - |
-| `stealth` | `verified` (Scale) | ورودی انسان‌گونه | `useStealth` | مسیر `/stealth` | داخلی | داخلی |
-| `region` | us-west-2 · us-east-1 · eu-central-1 · ap-southeast-1 | - | us · us-central · us-west · us-east · asia-south · europe-west | sfo · lon · ams | - | - |
-| `timeout` | ۶۰ ثانیه تا ۶ ساعت | ۱۵ ثانیه تا ۲۴ ساعت | ۱ دقیقه تا ۱۲ ساعت | مال اتصال | - (۵ دقیقه بیکاری، حداکثر ۶۰) | ۱ تا ۱۵ دقیقه |
+| `stealth` | `verified` (Scale) | `stealth` (حساب‌های تأییدشده) | `useStealth` | مسیر `/stealth` | داخلی | داخلی |
+| `region` | us-west-2 · us-east-1 · eu-central-1 · ap-southeast-1 | us-east · us-west · us-central · eu-west · eu-central · ap-northeast · ap-southeast · sa-east | us · us-central · us-west · us-east · asia-south · europe-west | sfo · lon · ams | - | - |
+| `timeout` | ۶۰ ثانیه تا ۶ ساعت | ۱۵ ثانیه تا ۲۴ ساعت | ۱ دقیقه تا ۲۴ ساعت | مال اتصال، حداکثر ۶۰ دقیقه | - (۵ دقیقه بیکاری، حداکثر ۶۰) | ۱ تا ۱۵ دقیقه |
 | `keep` | یک context | یک profile | یک profile | - | - | - |
-| `record` | `recordSession` (به‌طور پیش‌فرض روشن) | - | `enableWebRecording` | - | - | - |
+| `record` | `recordSession` (به‌طور پیش‌فرض روشن) | `recording` (به‌طور پیش‌فرض روشن) | `enableWebRecording` | - | - | - |
 | `block` | ads | ads | ads · trackers · cookies | ads | ads · cookies | - |
 | `options` | داخل درخواست | داخل درخواست | داخل درخواست | پارامترهای query | - | پارامترهای query |
 
