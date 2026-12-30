@@ -13,7 +13,7 @@ rest of the CLI is in the [CLI reference](cli).
 
 `npm i -g foldrun` installs the `foldrun` command, and so does
 `curl -fsSL https://foldrun.io/install.sh | sh`. `foldrun code` opens the
-coding agent; every other verb is the platform's. Node.js 22 or newer.
+coding agent; every other verb is the platform's. Node.js 26 or newer.
 
 <!-- /brand -->
 <!-- brand: cloudagent
@@ -22,7 +22,7 @@ coding agent; every other verb is the platform's. Node.js 22 or newer.
 {{site}} itself, never from npm's registry: the release is one file with
 every dependency inside, checked against its sha256 before it is installed,
 and {{cli}}'s daily update comes from the same place. It needs
-Node.js 22 or newer. In a script, `{{env}}_TOKEN` is the API key a command
+Node.js 26 or newer. In a script, `{{env}}_TOKEN` is the API key a command
 uses and `{{env}}_URL` the address, the same as `--token` and `--url`.
 -->
 
