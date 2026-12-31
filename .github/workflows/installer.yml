@@ -1,0 +1,72 @@
+name: self-hosting install
+
+# The one-line install as a stranger runs it: foldrun.io's installer, the
+# published images, sign-up, deploy, a run, against a fake model. It lives here
+# with the files it installs (self-hosting/, moved from foldrun-web on 31 Dec
+# 2026, when that repository became private). On both machines people have:
+# the arm64 images are made on an amd64 one (foldrun-infra selfhost-images.yml,
+# under QEMU), so this is where they first run on real arm64.
+on:
+  push:
+    branches: [main]
+    paths: ["self-hosting/**", ".github/workflows/installer.yml"]
+  schedule:
+    - cron: "17 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # A push tests the files it carries; the nightly run tests what
+      # foldrun.io serves.
+      - name: install and run a flow
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            export QUALITY_INSTALL_URL="file://$PWD/self-hosting/install.sh" FOLDRUN_RAW="file://$PWD/self-hosting"
+          fi
+          bash self-hosting/test/installer.sh
+
+  # A failed nightly run mails the owner (foldrun-infra scheduled-alert.yml).
+  alert:
+    needs: installer
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: bot
+        with:
+          client-id: ${{ vars.FOLDRUN_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.FOLDRUN_BOT_PRIVATE_KEY }}
+          owner: foldrun-io
+          repositories: foldrun-infra
+          permission-contents: write
+      - name: tell foldrun-infra
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WHICH: self-hosting install
+        run: |
+          for n in 1 2 3; do
+            jq -n --arg url "$URL" --arg w "$WHICH" \
+              '{event_type: "scheduled-failure", client_payload: {repo: "foldrun-docs", workflow: $w, url: $url, result: "failure"}}' \
+              | gh api repos/foldrun-io/foldrun-infra/dispatches --input - && exit 0
+            sleep $((n * 10))
+          done
+          echo "::error::could not reach foldrun-infra to send the alert"; exit 1
