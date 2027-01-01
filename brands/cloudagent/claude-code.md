@@ -234,6 +234,10 @@ settings file.
   the pricing page; one your plan does not include is refused with what to
   do.
 - **Spend:** the line under the input box shows what this key has used.
+- **Your own instructions:** put them in `CLAUDE.md` or in the message. In the
+  terminal, Claude works with Claude Code's own system prompt only: text added
+  with `--append-system-prompt` is left out, and `--system-prompt` or `--agent`
+  is refused with a message. Sub-agents and output styles work as usual.
 - **Weekly limit reached:** work goes on from your top-ups at the standard
   price, and you are told once. With no top-ups it stops, and the message says
   when the limit resets. You can wait, top up, or move to a bigger plan.
@@ -251,6 +255,7 @@ settings file.
 | `402` in fast mode | Top up your credits or switch back to standard speed. |
 | `402` at standard speed or "move up to a bigger plan" | A plan limit is full and there are no top-ups, or the model is not in your plan. The message says which, and when a limit resets. Wait, top up or move to a bigger plan. |
 | `503` `supply_busy` | Claude is busy and there are no top-ups to pay for another route. Try again shortly, or top up. |
+| `system_prompt_not_accepted` or "your own system prompt is not accepted here" | Start Claude Code without `--system-prompt` or `--agent`, and put your instructions in `CLAUDE.md`. |
 | `401` | The key was revoked or replaced. Create a new key with the setup command. |
 | Anything else | Run `{{cli}} doctor`: it checks the road from this computer and names the cause and the fix. |
 
