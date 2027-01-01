@@ -517,7 +517,7 @@ frontmatter با یک خط `---` تنها باز می‌شود (فاصله در 
 | flow | `budget` | بررسی بودجه در اجرا | بررسی بودجه در اجرا |
 | flow | `kind`, `type` | فیلد سازگاری؛ شرح فیلد را ببینید | فیلد سازگاری؛ شرح فیلد را ببینید |
 | flow | `governance`, `guardrail`, `observability` | طبق فیلدهای داخل بلوک | طبق فیلدهای داخل بلوک |
-| tool | `name`, `description`, `owner`, `metadata`, `type`, `outward`, `base`, `headers`, `query`, `methods`, `openapi`, `operations`, `mutations`, `persisted`, `rate`, `timeout`, `run`, `args`, `interpreter`, `test_mode`, `code`, `command`, `env`, `url`, `protocols`, `target`, `proto`, `reflection`, `services`, `plaintext`, `max_messages` | خوانش مشترک فیلد | خوانش مشترک فیلد |
+| tool | `name`, `description`, `owner`, `metadata`, `type`, `outward`, `base`, `headers`, `query`, `methods`, `openapi`, `operations`, `mutations`, `persisted`, `rate`, `timeout`, `run`, `args`, `interpreter`, `test_mode`, `code`, `command`, `env`, `plugin`, `cwd`, `url`, `protocols`, `target`, `proto`, `reflection`, `services`, `plaintext`, `max_messages` | خوانش مشترک فیلد | خوانش مشترک فیلد |
 | tool | `transport`, `guide`, `kind` | فیلد سازگاری؛ شرح فیلد را ببینید | فیلد سازگاری؛ شرح فیلد را ببینید |
 | tool | `secrets` | دسترسی‌های اعلام‌شده؛ اسرار مقید به میزبان از طریق پراکسی | دسترسی‌های اعلام‌شده در فرایند میزبان؛ محدودسازی اسرار به سایت در سندباکس انجام می‌شود |
 | tool | `runtime` | بسته‌ها در محیط سندباکس | نصب محلی بسته‌ها؛ بسته‌های سیستم به کانتینر نیاز دارند |

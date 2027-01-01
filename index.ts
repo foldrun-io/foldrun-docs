@@ -57,7 +57,7 @@ export const GROUPS: DocGroup[] = [
     blurb:
       "Every field, on every kind of file. What a project, an agent, a flow, a " +
       "tool and an eval accept, and what each one does.",
-    slugs: ["projects", "four-jobs", "agents", "flows", "tools", "hooks", "knowledge-and-memory"],
+    slugs: ["projects", "four-jobs", "agents", "flows", "tools", "hooks", "plugins", "knowledge-and-memory"],
   },
   {
     title: "Quality",
