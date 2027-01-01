@@ -35,7 +35,7 @@ hooks: [no-force-push]
 ---
 on: tool.before          # tool.before | tool.after | agent.before | agent.after | webhook.before | run.before
                          # approval.before | approval.after | secret.before | network.before
-                         # notify.before | deploy.before | deploy.after
+                         # notify.before | deploy.before | deploy.after | plugin
 tool: Bash               # which tools; Write|Edit, mcp__*, a short name like web
 timeout: 30              # seconds, 1-120 (30 for tool.before/agent.before, 60 otherwise)
 description: Refuses force pushes and skipped git hooks.
@@ -57,8 +57,9 @@ Why this hook exists, for the next person who reads it.
 | `secret.before` | پیش از گذاشتن یک سکرت در یک درخواست | آن را رد کند؛ نام سکرت، سایت، متد و مسیر را می‌بیند، هرگز مقدار آن را |
 | `network.before` | وقتی سندباکس یک ایجنت برای نخستین بار به یک سایت می‌رسد | آن سایت را رد کند |
 | `notify.before` | پیش از فرستادن یک هشدار یا پیام `notify:` | آن را رد کند یا متنش را بازنویسی کند |
-| `deploy.before` | پیش از فعال شدن یک استقرار، import یک فایل `.zip` کامل پروژه، یک بازگردانی، یا جایگزینی پروژه از راه API (import یک مهارت و ویرایش تک‌فایل پرسیده نمی‌شوند: هر کدام بررسی‌های خودش را دارد) | آن را رد کند، با جمله‌ای که استقراردهنده می‌خواند |
+| `deploy.before` | پیش از فعال شدن یک استقرار، import یک فایل `.zip` کامل پروژه یا یک افزونه، یک بازگردانی، یا جایگزینی پروژه از راه API (import یک مهارت و ویرایش تک‌فایل پرسیده نمی‌شوند: هر کدام بررسی‌های خودش را دارد) | آن را رد کند، با جمله‌ای که استقراردهنده می‌خواند |
 | `deploy.after` | وقتی یک استقرار فعال شد | ببیند چه چیزی تغییر کرد؛ یادداشتی بگذارد |
+| `plugin` | رویدادهایی که `hooks.json` آن نام می‌برد | آنچه قالب باز Agent Plugins اجازه می‌دهد: این هوک‌ها همراه یک افزونه آمده‌اند و به جای `run.mjs` برنامه‌های خودشان را دارند ([افزونه‌ها](plugins#how-its-hooks-run)) |
 
 ## run.mjs {#runmjs}
 
@@ -321,7 +322,7 @@ export default function (what) {
 | `secret.before` | پروکسی خروجی در آستانه گذاشتن یکی از سکرت‌های شما در یک درخواست است (سکرتی که به سایت‌هایی بسته شده، `${NAME}`) | همان جاهای `network.before` | `secret` (فقط **نام**)، `host`، `method`، `path` (بدون query)، و `account`، `project`، `run_id`، `agent`، `target`، `test` اجرا | رد کند: درخواست با جمله شما رد می‌شود (403) |
 | `network.before` | سندباکس یک ایجنت از راه پروکسی خروجی به یک سایت می‌رسد، پس از آنکه `network:` اجازه داده | `AGENTS.md`، فلو، ایجنت | `host`، `port` و فیلدهای اجرا مانند بالا | آن سایت را رد کند |
 | `notify.before` | یک وب‌هوک یا ایمیل `notify:`، یا یک هشدار (اجرای شکست‌خورده یا گیرکرده، تریگری که متوقف شده) در آستانه فرستادن است | `AGENTS.md`، فلو؛ ایجنت، فقط برای اجراهای خودش | `kind` (run، alert)، `status`، `channel` (webhook، email)، `to` (سایت وب‌هوک یا نشانی ایمیل)، `run_id`، `flow`، `body`، `test`، `account`، `project` | آن را رد کند (فرستاده نمی‌شود)، یا با `{"body":{…}}` متن دیگری بفرستد. پیوندهای امضاشده درخواست تأیید هرگز به آن داده نمی‌شوند و نمی‌تواند جایشان را تعیین کند: پیام را بدون آن‌ها می‌خواند، و پلتفرم پس از آن، پیوندها را در جای خودشان می‌گذارد (انتهای ایمیل، فیلدهای پیوند در بدنه وب‌هوک)، هرچه هوک نوشته باشد |
-| `deploy.before` | یک استقرار، import یک فایل `.zip` کامل پروژه، یک بازگردانی، یا جایگزینی پروژه از راه API؛ import یک مهارت و ویرایش تک‌فایل پرسیده نمی‌شوند (هر کدام بررسی‌های خودش را دارد) | فقط `AGENTS.md` (سازمان، پروژه) | `door` (deploy، import، restore)، `by` (`name`، `role`، `person`)، `commit`، `isNew`، `files` (`added`، `updated`، `removed`، هر کدام حداکثر ۵۰۰ مسیر، `truncated`) | رد کند: چیزی مستقر نمی‌شود و استقراردهنده جمله هوک را می‌خواند |
+| `deploy.before` | یک استقرار، import یک فایل `.zip` کامل پروژه یا یک افزونه، یک بازگردانی، یا جایگزینی پروژه از راه API؛ import یک مهارت و ویرایش تک‌فایل پرسیده نمی‌شوند (هر کدام بررسی‌های خودش را دارد) | فقط `AGENTS.md` (سازمان، پروژه) | `door` (deploy، import، restore)، `by` (`name`، `role`، `person`)، `commit`، `isNew`، `files` (`added`، `updated`، `removed`، هر کدام حداکثر ۵۰۰ مسیر، `truncated`) | رد کند: چیزی مستقر نمی‌شود و استقراردهنده جمله هوک را می‌خواند |
 | `deploy.after` | استقرار فعال شده است | فقط `AGENTS.md` (سازمان، پروژه) | همان | یادداشت: در پاسخ استقرار و در گزارش ممیزی می‌آید |
 
 **هر چند وقت یک بار.** `network.before` برای هر تلاش یک ایجنت، برای هر سایت یک بار پرسیده می‌شود و `secret.before` برای هر سکرت، سایت و متد یک بار؛ پاسخ تا پایان همان تلاش نگه داشته می‌شود، پس هزینه هوک برای هر سایت چند میلی‌ثانیه است، نه برای هر درخواست. `approval.*`، `notify.before` و `deploy.*` برای هر تصمیم، پیام و استقرار یک بار پرسیده می‌شوند.
