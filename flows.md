@@ -101,6 +101,9 @@ one agent say when, and the next one wait for it:
 - **It never starts early.** A missing field, a value that is not a date and
   time, or a time more than 30 days away fails the agent and says why. A time
   that has passed starts at once.
+- **Leave `overlap:` unset** in such a flow. A sleeping run is a live one, so
+  `queue` would hold the next order until this one has woken, and `skip` would
+  drop it.
 - **The time is read once**, when the run reaches the agent. If somebody may
   cancel or move it meanwhile, have the agent check again before it acts, or
   stop the run and start another.
@@ -891,8 +894,8 @@ The rules, all of them:
   A text test takes one text, or a list any of which will do.
   There are no regular expressions: a sender controls the body, and a
   pattern it could make backtrack has no place before a run starts.
-- A file ending is the same in capitals: `ends_with: .mp4` matches
-  `VIDEO.MP4` too. Every other text keeps its case.
+- In a storage trigger's `paths`, a file ending is the same in capitals: `ends_with: .mp4`
+  matches `VIDEO.MP4` too. Every other text keeps its case.
 - Strings compare exactly and case-sensitively; numbers numerically (`1`
   equals `1.0`; the text `"1"` does not); `true`, `false` and `null` as
   themselves.
