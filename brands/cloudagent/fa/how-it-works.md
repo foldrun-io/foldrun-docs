@@ -227,7 +227,7 @@ agents:
 | قاعده | چه می‌کند |
 |---|---|
 | `approve: true` / `ask: <question>` | تا وقتی یک شخص آن را آزاد کند منتظر می‌ماند؛ پاسخی که در دروازه تایپ شود به prompt می‌رسد |
-| `wait: 3d` / `wait: event` | برای یک مدت صبر می‌کند، یا تا وقتی چیزی به URL رویداد اجرا POST کند |
+| `wait: 3d` / `wait: until publish_at` / `wait: event` | برای یک مدت یا تا یک زمان مشخص صبر می‌کند، یا تا وقتی چیزی به URL رویداد اجرا POST کند |
 | `retry: <n>` | تلاش‌ها پس از تلاش اول، حداکثر ۵ |
 | `on-fail: <agent>` | ایجنت دیگری کار را به دست می‌گیرد، با خطا به عنوان context |
 | `verify: <command>` | یک دستور shell، یا `contains:` / `matches:` / `file:` / `judge:` |
